@@ -19,7 +19,7 @@ def test_build_db_records_maps_standard_response_into_relational_rows():
         fair_dealing="Possible",
         licensing="Unknown",
         reasoning_steps="step one\nstep two",
-        search_results=[
+        searched_sources=[
             Search_Result(
                 url="https://example.com/a",
                 resolved_url="https://example.com/final-a",
@@ -30,6 +30,14 @@ def test_build_db_records_maps_standard_response_into_relational_rows():
             Search_Result(
                 url="https://example.com/b",
                 title="Example B",
+            ),
+        ],cited_sources=[
+            Search_Result(
+                url="https://example.com/a",
+                resolved_url="https://example.com/final-a",
+                title="Example A",
+                snippet="Snippet A",
+                published_date="2026-05-10",
             ),
         ],
         usage=Usage(
@@ -75,7 +83,7 @@ def test_build_db_records_maps_standard_response_into_relational_rows():
         {"step_no": 1, "content": "step one"},
         {"step_no": 2, "content": "step two"},
     ]
-    assert records["citations"] == [
+    assert records["searched_sources"] == [
         {
             "rank": 1,
             "url": "https://example.com/a",
@@ -91,6 +99,16 @@ def test_build_db_records_maps_standard_response_into_relational_rows():
             "title": "Example B",
             "snippet": None,
             "published_date": None,
+        },
+    ]
+    assert records["cited_sources"] == [
+        {
+            "rank": 1,
+            "url": "https://example.com/a",
+            "resolved_url": "https://example.com/final-a",
+            "title": "Example A",
+            "snippet": "Snippet A",
+            "published_date": "2026-05-10",
         },
     ]
     assert records["raw_response"] == {"id": "raw-1"}

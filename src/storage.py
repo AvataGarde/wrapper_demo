@@ -41,7 +41,7 @@ RUN_FIELD_ORDER = (
 QUERY_FIELD_ORDER = ("id", "topic", "framing", "text")
 
 
-CITATION_FIELD_ORDER = (
+SOURCE_FIELD_ORDER = (
     "rank",
     "url",
     "resolved_url",
@@ -76,6 +76,15 @@ def _split_reasoning_steps(reasoning_steps: str | None) -> list[dict[str, Any]]:
         parts = [line.strip() for line in reasoning_steps.splitlines() if line.strip()]
     return [{"step_no": idx, "content": part} for idx, part in enumerate(parts, start=1)]
 
+def _sr_to_dict(sr, idx: int) -> dict:
+        return {
+            "rank": idx,
+            "url": sr.url,
+            "resolved_url": sr.resolved_url,
+            "title": sr.title,
+            "snippet": sr.snippet,
+            "published_date": sr.published_date,
+        }
 
 def build_db_records(response: StandardResponse) -> dict[str, Any]:
     query = {
@@ -97,23 +106,16 @@ def build_db_records(response: StandardResponse) -> dict[str, Any]:
         "error": response.error,
     }
     answer = {field: getattr(response, field) for field in STRUCTURED_ANSWER_FIELDS}
-    citations = [
-        {
-            "rank": idx,
-            "url": sr.url,
-            "resolved_url": sr.resolved_url,
-            "title": sr.title,
-            "snippet": sr.snippet,
-            "published_date": sr.published_date,
-        }
-        for idx, sr in enumerate(response.searched_sources, start=1)
+    searched_sources = [_sr_to_dict(sr, idx) for idx, sr in enumerate(response.searched_sources, start=1)]
+    cited_sources = [_sr_to_dict(sr, idx) for idx, sr in enumerate(response.cited_sources, start=1)]
     ]
     return {
         "query": query,
         "run": run,
         "answer": answer,
         "reasoning_steps": _split_reasoning_steps(response.reasoning_steps),
-        "citations": citations,
+        "cited_sources": cited_sources,
+        "searched_sources": searched_sources,
         "raw_response": response.raw,
     }
 
@@ -211,22 +213,26 @@ def save_to_db(response: StandardResponse, conn=None) -> int:
                     (run_id, step["step_no"], step["content"]),
                 )
 
-            cur.execute("DELETE FROM citations WHERE run_id = %s", (run_id,))
-            for citation in records["citations"]:
+            cur.execute("DELETE FROM searched_sources WHERE run_id = %s", (run_id,))
+            for src in records["searched_sources"]:
+                cur.execute(
+                    """
+                    INSERT INTO searched_sources (run_id, url, resolved_url, title, snippet, published_date, rank)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s)
+                    """,
+                    (run_id, src["url"], src["resolved_url"], src["title"],
+                     src["snippet"], src["published_date"], src["rank"]),
+                )
+
+            cur.execute("DELETE FROM cited_sources WHERE run_id = %s", (run_id,))
+            for src in records["cited_sources"]:
                 cur.execute(
                     """
                     INSERT INTO citations (run_id, url, resolved_url, title, snippet, published_date, rank)
                     VALUES (%s, %s, %s, %s, %s, %s, %s)
                     """,
-                    (
-                        run_id,
-                        citation["url"],
-                        citation["resolved_url"],
-                        citation["title"],
-                        citation["snippet"],
-                        citation["published_date"],
-                        citation["rank"],
-                    ),
+                    (run_id, src["url"], src["resolved_url"], src["title"],
+                     src["snippet"], src["published_date"], src["rank"]),
                 )
         connection.commit()
         return run_id
