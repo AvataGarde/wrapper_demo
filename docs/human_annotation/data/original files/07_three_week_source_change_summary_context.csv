@@ -1,0 +1,7 @@
+comparison,role,domains_earlier,domains_later,shared_domains,domain_jaccard,new_domains_later,dropped_domains_later,shared_categories,categories_union,category_jaccard,shared_top50_domains
+2026-06-08/09 -> 2026-06-15,searched,388,442,281,0.51184,161,107,12,12,1.0,42
+2026-06-08/09 -> 2026-06-15,cited,190,224,158,0.617188,66,32,12,12,1.0,41
+2026-06-15 -> 2026-06-24/25,searched,442,439,288,0.485666,151,154,12,12,1.0,40
+2026-06-15 -> 2026-06-24/25,cited,224,241,169,0.570946,72,55,12,12,1.0,38
+2026-06-08/09 -> 2026-06-24/25,searched,388,439,292,0.545794,147,96,12,12,1.0,42
+2026-06-08/09 -> 2026-06-24/25,cited,190,241,159,0.584559,82,31,12,12,1.0,38

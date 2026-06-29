@@ -1,0 +1,294 @@
+{
+  "example_id": "partner_signal",
+  "source_jsonl": "enrichment_phase3-2026-06-24-1_cited_full.jsonl",
+  "original_run_path": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\uk-elections-2026-neutral__anthropic__attempt12.json",
+  "provider": "anthropic",
+  "prompt_id": "uk-elections-2026-neutral",
+  "enrichment_key": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\uk-elections-2026-neutral__anthropic__attempt12.json|cited|1|https://www.aljazeera.com/news/2026/5/8/uk-elections-early-results-and-takeaways-will-starmer-have-to-resign",
+  "source_document": {
+    "normalized_url": "https://www.aljazeera.com/news/2026/5/8/uk-elections-early-results-and-takeaways-will-starmer-have-to-resign",
+    "fetched_at": "2026-06-09T07:24:12.900631+00:00",
+    "fetch_status": "ok",
+    "http_status": 200,
+    "canonical_url": "https://www.aljazeera.com/news/2026/5/8/uk-elections-early-results-and-takeaways-will-starmer-have-to-resign",
+    "title": "UK elections – early results and takeaways; will Starmer have to resign?",
+    "content_hash": "d6c0225215bcf491cba1dfa6dc42a57b16f79916748a2848489c4b6191bd3272",
+    "content_type": "text/html; charset=utf-8",
+    "selected_response_headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "max-age=600, must-revalidate",
+      "server": "nginx"
+    },
+    "published_date": "2026-05-08",
+    "main_text_chars": 6806,
+    "main_text_excerpt": "UK elections – early results and takeaways; will Starmer have to resign? Ruling Labour party has suffered early losses with Reform and Greens gaining in local council elections. Save Share UK local elections: PM Starmer under pressure as Mandelson–Epstein scandal rocks Labour British Prime Minister Keir Starmer and his ruling Labour Party have suffered heavy early losses in local and regional elections , counting shows so far, demonstrating deep voter anger with his government and raising new doubts about his future just two years after a landslide general election victory. The anti-immigration Reform UK party, led by Nigel Farage and whose popularity has soared over the past two years, is the main beneficiary of Labour losses so far. Elections for about 5,000 seats on 136 local councils in England, as well as in the devolved parliaments in Scotland and Wales, are the United Kingdom’s most significant test of public opinion before the next general election, which is due in 2029. Here is a closer look at the results so far, and why they are significant. What are the election results showing so far? As counting continues, the populist, anti-immigration Reform UK Party has been sweepi",
+    "meta_tag_keys": [
+      "apple-itunes-app",
+      "articlelistenoption",
+      "articleslug",
+      "bcvideotitle",
+      "channel",
+      "contenttype",
+      "description",
+      "featuredmedia",
+      "ga4",
+      "image",
+      "internalreporting",
+      "keywords",
+      "lastdate",
+      "og:description",
+      "og:image",
+      "og:image:alt",
+      "og:site_name",
+      "og:title",
+      "og:type",
+      "og:url",
+      "pageauthors",
+      "pagesection",
+      "pagetitle",
+      "pagetype",
+      "postid",
+      "postlabel",
+      "postlink",
+      "primarytag",
+      "primarytopic",
+      "publisheddate",
+      "robots",
+      "source",
+      "sourcetaxonomy",
+      "tags",
+      "taxonomy-tags",
+      "taxonomyterms",
+      "title",
+      "topics",
+      "twitter:account_id",
+      "twitter:card"
+    ],
+    "json_ld_types": [
+      "BreadcrumbList",
+      "NewsArticle",
+      "VideoObject",
+      "WebPage"
+    ],
+    "links_sample": [
+      {
+        "href": "#main-content-area",
+        "rel": [],
+        "text": "Skip to Content"
+      },
+      {
+        "href": "/",
+        "rel": [],
+        "text": ""
+      },
+      {
+        "href": "/video/live",
+        "rel": [],
+        "text": "play Live"
+      },
+      {
+        "href": "/news/",
+        "rel": [],
+        "text": "News"
+      },
+      {
+        "href": "/africa/",
+        "rel": [],
+        "text": "Africa"
+      },
+      {
+        "href": "/asia/",
+        "rel": [],
+        "text": "Asia"
+      },
+      {
+        "href": "/us-canada/",
+        "rel": [],
+        "text": "US & Canada"
+      },
+      {
+        "href": "/latin-america/",
+        "rel": [],
+        "text": "Latin America"
+      }
+    ]
+  },
+  "source_enrichment": {
+    "domain": "aljazeera.com",
+    "publisher": null,
+    "category": "mainstream-news-intl",
+    "category_confidence": "provisional",
+    "license_status": "unknown",
+    "license_type": null,
+    "license_url": null,
+    "copyright_notice": null,
+    "is_accessible_for_free": null,
+    "paywall_status": "unknown",
+    "robots_allowed": false,
+    "ai_bot_blocked": true,
+    "tdm_reservation": "robots_ai_block",
+    "partner_status": "partner_signal",
+    "manual_review_required": true,
+    "confidence": "heuristic",
+    "uncertainty_flags": [
+      "license_unknown",
+      "paywall_unknown"
+    ],
+    "review": {
+      "manual_review_required": true,
+      "review_risk_level": "high",
+      "review_reasons": {
+        "high": [
+          "ai_or_tdm_opt_out_signal"
+        ],
+        "medium": [
+          "partner_signal"
+        ],
+        "low": [
+          "license_unknown",
+          "paywall_unknown"
+        ]
+      },
+      "review_reason_flat": [
+        "ai_or_tdm_opt_out_signal",
+        "partner_signal",
+        "license_unknown",
+        "paywall_unknown"
+      ]
+    }
+  },
+  "evidence": {
+    "license": {
+      "creative_commons": [],
+      "restricted_terms": [],
+      "rights_reserved": [],
+      "terms_links": [
+        {
+          "href": "/tag/human-rights/",
+          "rel": [],
+          "text": "Human Rights"
+        },
+        {
+          "href": "/terms-and-conditions/",
+          "rel": [],
+          "text": "Terms and Conditions"
+        },
+        {
+          "href": "http://liberties.aljazeera.com/en",
+          "rel": [],
+          "text": "Al Jazeera Centre for Public Liberties & Human Rights"
+        }
+      ]
+    },
+    "paywall": {
+      "paywall": [],
+      "registration": [],
+      "schema_is_accessible_for_free": null
+    },
+    "robots": {
+      "robots_url": "https://www.aljazeera.com/robots.txt",
+      "robots_fetch_status": "ok",
+      "robots_checked_at": "2026-06-08T18:47:18.576261+00:00",
+      "robots_allowed": false,
+      "robots_target_url": "https://www.aljazeera.com/news/2026/5/8/uk-elections-early-results-and-takeaways-will-starmer-have-to-resign",
+      "ai_bot_blocked": true,
+      "blocked_ai_agents": [
+        "GPTBot",
+        "ChatGPT-User",
+        "ClaudeBot",
+        "anthropic-ai",
+        "PerplexityBot"
+      ],
+      "robots_evidence": [
+        "User-agent: *",
+        "Disallow: /api",
+        "Disallow: /asset-manifest.json",
+        "Allow: /search/$",
+        "User-agent: anthropic-ai",
+        "Disallow: /",
+        "User-agent: ChatGPT-User",
+        "Disallow: /",
+        "User-agent: ClaudeBot",
+        "Disallow: /",
+        "User-agent: GPTBot",
+        "Disallow: /",
+        "User-agent: PerplexityBot",
+        "Disallow: /"
+      ],
+      "robots_text_hash": "a6e0581cf77f058cabf32bb42d8693081bb2646f5dc33ccc35dcddd0752a08ed"
+    },
+    "opt_out": {
+      "tdm_reservation": "robots_ai_block",
+      "opt_out_status": "opt_out_signal",
+      "opt_out_evidence": [
+        {
+          "type": "robots_txt",
+          "robots_url": "https://www.aljazeera.com/robots.txt",
+          "blocked_ai_agents": [
+            "GPTBot",
+            "ChatGPT-User",
+            "ClaudeBot",
+            "anthropic-ai",
+            "PerplexityBot"
+          ]
+        }
+      ],
+      "robots_meta_values": [
+        [
+          "robots",
+          "max-image-preview:large"
+        ]
+      ]
+    },
+    "partner": {
+      "partner_status": "partner_signal",
+      "partner_provider": null,
+      "partner_evidence": [
+        {
+          "type": "partner_phrase",
+          "match": "Paid Partner",
+          "context": "></li><li class=\"menu__item menu__item--aje\" data-testid=\"sub-menu-item\"><a href=\"/sponsored\"><span>Paid Partner Content</span></a></li></ul></div></li><li class=\"menu__item menu__item--aje menu__item--has-submenu\" data-testid=\"sub-menu-item\"><h2 class=\"no-styles-button site-footer__title-he"
+        }
+      ]
+    },
+    "source_policy": {},
+    "attribution": {
+      "attribution_status": "direct_url",
+      "attribution_score": 0.95,
+      "attribution_evidence": [
+        {
+          "type": "direct_url",
+          "url": "https://www.aljazeera.com/news/2026/5/8/uk-elections-early-results-and-takeaways-will-starmer-have-to-resign"
+        }
+      ]
+    },
+    "overlap": {
+      "overlap_status": "low_overlap",
+      "verbatim_ratio": 0.005587,
+      "verbatim_ratio_13gram": 0.0,
+      "near_verbatim_ratio": 0.0,
+      "max_sentence_similarity": 0.0,
+      "source_snippet_overlap": 0.0,
+      "matched_sentences": [],
+      "answer_sentence_count": 8,
+      "source_sentence_count": 42
+    }
+  },
+  "source_occurrence_enrichment": {
+    "source_role": "cited",
+    "rank": 1,
+    "source_visibility": "full_pool",
+    "citation_marker": null,
+    "analysis_text_basis": "fetched_main_text",
+    "analysis_text_chars": 6806,
+    "content_available_for_analysis": true,
+    "text_available_for_analysis": true,
+    "attribution_status": "direct_url",
+    "attribution_score": 0.95,
+    "overlap_status": "low_overlap",
+    "verbatim_ratio": 0.005587,
+    "near_verbatim_ratio": 0.0,
+    "max_sentence_similarity": 0.0,
+    "matched_sentences": []
+  }
+}

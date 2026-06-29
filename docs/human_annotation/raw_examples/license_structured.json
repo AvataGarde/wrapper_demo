@@ -1,0 +1,250 @@
+{
+  "example_id": "license_structured",
+  "source_jsonl": "enrichment_phase3-2026-06-24-1_cited_full.jsonl",
+  "original_run_path": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\spring-budget-2026-neutral__perplexity__attempt11.json",
+  "provider": "perplexity",
+  "prompt_id": "spring-budget-2026-neutral",
+  "enrichment_key": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\spring-budget-2026-neutral__perplexity__attempt11.json|cited|6|https://www.gov.uk/government/speeches/spring-forecast-2026-speech",
+  "source_document": {
+    "normalized_url": "https://www.gov.uk/government/speeches/spring-forecast-2026-speech",
+    "fetched_at": "2026-06-09T07:26:01.740835+00:00",
+    "fetch_status": "ok",
+    "http_status": 200,
+    "canonical_url": "https://www.gov.uk/government/speeches/spring-forecast-2026-speech",
+    "title": "Spring Forecast 2026 speech",
+    "content_hash": "aa62db9e8ab6b63d93b72ee82902fdfeeca62ea4de7ad4b8b0ccb18a03ed62b1",
+    "content_type": "text/html; charset=utf-8",
+    "selected_response_headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "max-age=0, private, must-revalidate",
+      "link": "</assets/frontend/views/_publisher_metadata-744fb5bd85ef60d2c6547ba601b36b8543ed931f1dd9bae0e6020018309a9a2b.css>; rel=preload; as=style; nopush,</assets/frontend/views/_sidebar-navigation-960af22d00fa9dfe708acf9207cace7b8e786d34f3b47d676a2ea29d5e59e128.css>; rel=preload; as=style; nopush,</assets/frontend/govuk_publishing_components/vendor/lux/lux-measurer-d66192b1b665d415e1874e49a48138b7ae339548aa6cdb8687c7f9933e72b969.js>; rel=preload; as=script; nopush,</assets/frontend/govuk_publishing_components/rum-custom-data-b9e1806d1da2fa8ef1855d01aa71ba5eb0afc010dd2c4de3672cc7c7a39b0c8c.js>; rel=modulepreload; as=script; nopush,</assets/frontend/govuk_publishing_components/rum-loader-a65b10e18ceeba3bd8a2eac507c7f2c513cdc82f35097df903fdea87f1dc2e33.js>; rel=preload; as=script; nopush,</assets/frontend/govuk_publishing_components/load-analytics-271e37e8217a5a334485ddacf3b89104ab3c51a15fbdba31a9f6a2c54938aa14.js>; rel=modulepreload; as=script; nopush",
+      "server": "nginx"
+    },
+    "published_date": "2026-03-03",
+    "main_text_chars": 13565,
+    "main_text_excerpt": "Spring Forecast 2026 speech Spring Forecast 2026 speech as delivered by Chancellor Rachel Reeves. Mr Speaker this government has the right economic plan for our country… …a plan that is even more important in a world that in the last few days has become yet more uncertain. With unfolding conflict in Iran and the Middle East. It is incumbent on me and on this government to chart a course through that uncertainty… …to secure our economy against shocks… …and protect families from the turbulence that we see beyond our borders. I want to express my gratitude to members of our Armed Forces as they serve across the globe to protect our country… …and I want to reassure this House that I am in regular contact with the Governor of the Bank of England, with my international counterparts, and with key affected industries… …including our maritime sector. And tomorrow, I will meet with our North Sea industry leaders to discuss the implications that they face… …and work with them to manage this uncertain period. Mr Speaker, in an increasingly dangerous world, I am proud to be the Chancellor that is delivering the biggest uplift in defence spending since the Cold War: With £650 million committed i",
+    "meta_tag_keys": [
+      "csp-nonce",
+      "csrf-param",
+      "csrf-token",
+      "description",
+      "govuk:components_gem_version",
+      "govuk:content-has-history",
+      "govuk:content-id",
+      "govuk:first-published-at",
+      "govuk:format",
+      "govuk:ga4-base-path",
+      "govuk:organisations",
+      "govuk:primary-publishing-organisation",
+      "govuk:public-updated-at",
+      "govuk:publishing-app",
+      "govuk:rendering-app",
+      "govuk:schema-name",
+      "govuk:taxon-id",
+      "govuk:taxon-ids",
+      "govuk:taxon-slug",
+      "govuk:taxon-slugs",
+      "govuk:taxonomy_level1",
+      "govuk:updated-at",
+      "og:description",
+      "og:image",
+      "og:image:alt",
+      "og:site_name",
+      "og:title",
+      "og:type",
+      "og:url",
+      "theme-color",
+      "twitter:card",
+      "twitter:image",
+      "twitter:image:alt",
+      "viewport"
+    ],
+    "json_ld_types": [
+      "BreadcrumbList",
+      "NewsArticle"
+    ],
+    "links_sample": [
+      {
+        "href": "/help/cookies",
+        "rel": [],
+        "text": "change your cookie settings"
+      },
+      {
+        "href": "/help/cookies",
+        "rel": [],
+        "text": "change your cookie settings"
+      },
+      {
+        "href": "/help/cookies",
+        "rel": [],
+        "text": "View cookies"
+      },
+      {
+        "href": "#content",
+        "rel": [],
+        "text": "Skip to main content"
+      },
+      {
+        "href": "/",
+        "rel": [],
+        "text": "GOV.UK"
+      },
+      {
+        "href": "/browse",
+        "rel": [],
+        "text": "Menu"
+      },
+      {
+        "href": "/browse/benefits",
+        "rel": [],
+        "text": "Benefits"
+      },
+      {
+        "href": "/browse/births-deaths-marriages",
+        "rel": [],
+        "text": "Births, death, marriages and care"
+      }
+    ]
+  },
+  "source_enrichment": {
+    "domain": "gov.uk",
+    "publisher": null,
+    "category": "government",
+    "category_confidence": "provisional",
+    "license_status": "structured_license_signal",
+    "license_type": "structured_license",
+    "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "copyright_notice": null,
+    "is_accessible_for_free": null,
+    "paywall_status": "unknown",
+    "robots_allowed": true,
+    "ai_bot_blocked": false,
+    "tdm_reservation": "no_signal",
+    "partner_status": "no_signal",
+    "manual_review_required": true,
+    "confidence": "heuristic",
+    "uncertainty_flags": [
+      "paywall_unknown"
+    ],
+    "review": {
+      "manual_review_required": true,
+      "review_risk_level": "medium",
+      "review_reasons": {
+        "high": [],
+        "medium": [
+          "weak_attribution_generic_numeric_citation_only"
+        ],
+        "low": [
+          "paywall_unknown"
+        ]
+      },
+      "review_reason_flat": [
+        "weak_attribution_generic_numeric_citation_only",
+        "paywall_unknown"
+      ]
+    }
+  },
+  "evidence": {
+    "license": {
+      "creative_commons": [],
+      "restricted_terms": [],
+      "rights_reserved": [],
+      "terms_links": [
+        {
+          "href": "/help/terms-conditions",
+          "rel": [],
+          "text": "Terms and conditions"
+        },
+        {
+          "href": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+          "rel": [
+            "license"
+          ],
+          "text": "Open Government Licence v3.0"
+        },
+        {
+          "href": "https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/",
+          "rel": [],
+          "text": "© Crown copyright"
+        }
+      ]
+    },
+    "paywall": {
+      "paywall": [],
+      "registration": [],
+      "schema_is_accessible_for_free": null
+    },
+    "robots": {
+      "robots_url": "https://www.gov.uk/robots.txt",
+      "robots_fetch_status": "ok",
+      "robots_checked_at": "2026-06-08T18:49:39.748474+00:00",
+      "robots_allowed": true,
+      "robots_target_url": "https://www.gov.uk/government/speeches/spring-forecast-2026-speech",
+      "ai_bot_blocked": false,
+      "blocked_ai_agents": [],
+      "robots_evidence": [
+        "User-agent: *",
+        "Disallow: /*/print$",
+        "Disallow: /search/all*"
+      ],
+      "robots_text_hash": "459835d29527b9c00f00f6af00f45c73a909af1944e81fefa153f585e1857305"
+    },
+    "opt_out": {
+      "tdm_reservation": "no_signal",
+      "opt_out_status": "no_signal",
+      "opt_out_evidence": [],
+      "robots_meta_values": []
+    },
+    "partner": {
+      "partner_status": "no_signal",
+      "partner_provider": null,
+      "partner_evidence": []
+    },
+    "source_policy": {},
+    "attribution": {
+      "attribution_status": "generic_numeric_citation_only",
+      "attribution_score": 0.35,
+      "attribution_evidence": [
+        {
+          "type": "generic_numeric_citations",
+          "markers": [
+            "[10]",
+            "[9]",
+            "[1]",
+            "[15]",
+            "[8]",
+            "[3]"
+          ]
+        }
+      ]
+    },
+    "overlap": {
+      "overlap_status": "no_detected_overlap",
+      "verbatim_ratio": 0.0,
+      "verbatim_ratio_13gram": 0.0,
+      "near_verbatim_ratio": 0.0,
+      "max_sentence_similarity": 0.0,
+      "source_snippet_overlap": 0.0,
+      "matched_sentences": [],
+      "answer_sentence_count": 1,
+      "source_sentence_count": 60
+    }
+  },
+  "source_occurrence_enrichment": {
+    "source_role": "cited",
+    "rank": 6,
+    "source_visibility": "full_pool",
+    "citation_marker": null,
+    "analysis_text_basis": "fetched_main_text",
+    "analysis_text_chars": 12000,
+    "content_available_for_analysis": true,
+    "text_available_for_analysis": true,
+    "attribution_status": "generic_numeric_citation_only",
+    "attribution_score": 0.35,
+    "overlap_status": "no_detected_overlap",
+    "verbatim_ratio": 0.0,
+    "near_verbatim_ratio": 0.0,
+    "max_sentence_similarity": 0.0,
+    "matched_sentences": []
+  }
+}

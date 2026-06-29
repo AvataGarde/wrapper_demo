@@ -1,0 +1,76 @@
+The algorithmic gatekeeper:  
+Auditing media pluralism, market harms and copyright liability in agentic AI 
+1.	Project overview 
+1.1.	Background and rationale 
+Large language Models (LLMs) already shape how society engages with information. However, agentic LLMs, such as Perplexity, evidence a critical turning point in how the law regulates the internet. While search engines use early forms of semantic analysis to move beyond simple keyword matching, LLMs translate user prompts and entire documents into tokens that represent words or characters numerically. Thus semantic relevance[BD1.1] is a question of mathematics, not linguistics or statistics. The agentic layer involves an AI system selecting, browsing, analysing and synthesizing information from multiple sources to generate a single comprehensive answer. The shift from information retrieval to autonomous task completion heightens competition with media publishers and amplifies risks around market harm, copyright, media pluralism, and freedom of expression. 
+Pending copyright lawsuits indicate the likelihood that community Q&A platforms (e.g. Reddit) have been used to optimise agentic LLMs at incredible speed. Perplexity’s custom LLM, Sonar, allegedly generates answers linking to its chosen sources 10x faster than other models. Now additional layers exist between users accessing new-related media on top of ‘traditional’ forms of bias. Although sources are linked, the reliance on semantic similarity and alleged Q&A platform data, where answers are ranked by the community, means users are likely exposed to a narrower range of sources, increasing confirmation bias. 
+Despite global discussion on the copyright liability of training AI models and generating content, there is lacking research on its interface with media pluralism, specifically agentic LLMs, and the implications on democratic values like freedom of expression online. Given this gap, it is crucial to evaluate how LLMs interact with retrieved documents.  
+1.2.	Project objective 
+While the opaque nature of AI, alongside proprietary code, complicates direct access, this project focuses on LLM output to evaluate document retrieval and analysis. It involves a pilot audit where data is extracted from Perplexity, Gemini and OpenAI Application Programming Interfaces (APIs) to produce a small high-quality dataset by a research assistant (RA), supervised by Professor Danushka Bollegala from Computer Science (CS) at the University of Liverpool, the head of a world-leading natural language processing research group at UoL, and Amazon Scholar on AI. 
+These LLMs will be prompted by a set of news-related queries focused on contemporary social and political issues known to generate polarized coverage across the news media landscape (e.g. right vs left; mainstream vs independent/local), in complex and neutral language. Extending beyond current literature, limited to media bias in LLM output, API access provides a basis for assessing how LLMs interact, engage, and reason with text. This approach evaluates how LLM’s rank sources using semantic similarity across user prompts, retrieved documents, model outputs, and linked sources. Essentially the higher the ranking, the more likely it is a source. 
+This analysis forms the basis for a report evaluating LLMs from a legal (copyright, competition, data, and human rights law) and media pluralism perspective. The latter through collaboration with Dr Ariadna Matamoros-Fernández, Associate Professor of Information and Communication Studies from the School of Information and Communication Studies at the University of College Dublin. 
+1.3.	Research questions
+1.	How do agentic AI systems (e.g. Perplexity, Gemini, ChatGPT and Claude) differ in the mix of news sources, viewpoints and voices they show when answering polarising news-related questions over time, and do these patterns reveal systematic bias? 
+2.	How does data related to their observable behaviours shape which domains appear in the answers, how domains are ordered, and which sources are recommended (e.g. compared to others)? 
+3.	How often, and in what ways, do they rely on clearly licensed, partner, paywalled, opt-out or uncertain sources, and how does this pattern relate to legal risk, media pluralism and possible market harm to publishers? 
+4.	How do answers and source choices change when the same issue is asked in neutral terms, from a left leaning perspective, and from a right leaning perspective, and do these shifts expose systematic bias in which sources are recommended?
+2.	Research focus 
+Traditional selective exposure theory describes how individuals select attitude consistent information and avoid dissonant content.  In platform environments, this user-level selectivity is conditioned by algorithmic gatekeeping as recommendation and ranking systems determine what is visible and in what order. 
+Agentic AI introduces a new layer. Unlike search engines or social media feeds that present a menu from which users select, agentic systems perform their own act of selection during internal planning and retrieval, before any results are made available to the user. The user does not have a list of options, but a curated answer or summary drawn from sources the model has already chosen, ranked and interpreted. This shifts selective exposure from user behaviour to the design and structure of the system.
+This project audits this shift by treating agentic AI as a gatekeeper whose choices are shaped by design decisions embedded in the model and structural characteristics of the retrieval environment. It examines how these factors systematically enhance or constrain exposure diversity (e.g. the range of sources, viewpoints and voicers users encounter).
+3.	Methodology
+This project investigates how agentic AI systems act as algorithmic gatekeepers by examining two types of behaviour: what happens inside the model when it produces and answer, and what happens in the news ecosystem it constructs for users over time. The methodology combines an audit of agentic LLMs with detailed logging to make their behaviour more transparent and traceable. It standardises queries across models, requests traces of reasoning, sources and licensing indicators for each answer, and targets a small set of high-impact systems to support in-depth analysis of their gatekeeping role in AI-mediated news environments.
+3.1.	Workstream 1: Reasoning and semantic mapping 
+In this workstream, the project investigates how agentic AI systems act as algorithmic gatekeepers by examining two related forms of behaviour. First, how a model plans, retrieves and produces an answer in response to a query. Second, how, over time, those choices construct a particular news environment for users. It combines an audit of agentic LLMs with structured logging so that model behaviour can be made more observable and comparable, over time. 
+The audit uses a fixed set of polarised, news-related queries, framed in neutral and perspective-coded ways, which are sent under comparable conditions to Perplexity, Gemini, ChatGPT and Claude. Other models, such as Grok, are excluded as this stage because evidence suggests they are more prone to harmful or unmoderated content making them less suitable for a systematic study focused on democratic information environments. For each ‘seed topic’, the project focuses on the LLM’s internal decision-making. Using reasoning APIs, it captures the modes’ chain-of-thought reasoning and traces which news sources they draw on when planning a response to a polarised query, recording the documents retrieved and the domains consulted.
+This will be used to measure the similarity between the (a) user’s query, (b) the retrieved sources, and (c) the final model output. In addition to clustering sources for each query, the project will compare the sets of outlets a model selects across all queries with the outlets it selects for a specific query. This would help evaluate whether there is systematic ‘source selection bias’ where a model repeatedly elevates the same providers regardless of how a query is framed or if which issue is being asked about.
+The audit compares what each system does with the same prompt focusing on system-level instructions and configuration to run the query, the retrieved or cited sources, any accessible reasoning or planning fields, and the final answer returned to the user. Each interaction is logged with timestamps, model and version metadata, the full query, any available system prompt or wrapper instructions, citations, retrieved URLs, and reasoning fields where the provider exposes them. This is to enable a clear distinction between system prompt, user query, intermediate reasoning and final output.
+The audit also creates a structured source record for every cited item. For each citation, it identifies the source domain, extracts the source title and URL, and records any observable copyright or licensing-relevant information. The latter likely includes signals that the content came from a licensed or partner source, a paywalled outlet, that there are opt-out or access restrictions, or a source whose licensing status is unclear. To detect these signals consistently, the project will combine automated checks for copyright and licence notices at article and source level (e.g. use of © symbol, licence badges and paywall markers) with targeted prompts to ask the LLM to surface any declared licensing or partnership information for cited outlets. These source-level variables are then translated into copyright licensing indicators that can be linked, at the analysis stage, to diversity, concentration and ranking patterns to assess possible market harms, pluralism concerns and legal risk.
+This approach is informed by emerging literature on experimental and user-oriented methods and applied in the context of LLMs.  This includes work on simulated user methods but also reflects the limits of treating simulated prompting as a substitute for liver user experience.  It is likely that they cannot fully capture how people interpret, trust or act on AI-mediated news in practice. For that reason, the audit is framed as a system-level study of gatekeeping behaviour and does not represent user experience.
+This workstream maps how the model itself constructs a news environment for the users, before the project maps how these selections evolve over time. 
+3.2.	Workstream 2: Data retrieval and management 
+The second workstream examines how these gatekeeping patterns play out over time for specific news topics. The project selects a set of polarised issues and tracks them by sending the same queries to each model on a weekly basis (every 7 days). The database logs sources cited and how they are ranked or described. Then the project can determine whether the distribution of sources becomes more or less diverse, whether the same outlets dominate, and how quickly new voices enter or exit the results. This workstream treats LLMs as evolving new distributors and asks how their design choices affect exposure diversity and media pluralism over a sustained period. 
+4.	Theory, media and legal scoping exercise
+The scoping exercise defines the project’s theoretical approach to media pluralism, copyright liability, and competition law. It provides the necessary conceptual framework to ensure that the API wrapper and structured database are configured to capture data that reflects specific democratic and legal concerns.
+The expert brief will include the following technical and theoretical specifications:
+•	Theoretical lens
+•	Classification of clusters (types of content/media)
+•	Copyright and licensing framework - How to log licensed sources vs unlicensed potentially infringing sources.
+•	Reasoning and semantic mapping parameters
+•	Dashboard and index metrics – source diversity index
+•	Finalised query set focused on polarized issues and ‘seed’ topics for the tracker
+
+5.	RA Deliverables 
+To support these workstreams, the RA will develop a small technical stack that makes LLM behaviour observable and analysable for the research team. 
+5.1.	API Wrapper 
+The RA will build a Python-based interface that can send identical queries to multiple agentic AI systems (e.g. Perplexity, OpenAI, Anthropic). This wrapper ensures that all models are tested under comparable conditions and that we can easily switch between reasoning modes, search settings, and model versions. 
+5.2.	Structured database 
+All interactions will be logged in a structured database that records the full prompt, any intermediate reasoning tokens (where available), retrieved sources, citations, and the final answer, together with timestamps and model metadata. This creates an auditable trace of how each model responded to each query and provides the raw material for similarity measures, clustering, and diversity indices. 
+5.3.	Dashboard 
+The RA will implement a dashboard that allows the research team to explore and interpret the results: 
+•	A query input box and model selection panel, enabling side-by-side comparison of different systems’ reasoning traces and final answers. 
+•	A similarity display (“bias heatmap”) that visualises how closely the model’s output aligns with particular sources or clusters of sources. 
+•	A 7‑day tracker for selected news topics, showing how the rank and mix of sources change over time, including week‑to‑week comparisons and text changes. 
+•	A source diversity index[ar2.1][ar2.2] that rates how varied the news ecosystem is for each topic and time point. 
+•	A 2D scatter plot that maps news outlets into clusters (mainstream, independent, alternative, local), making it easier to see which parts of the ecosystem each model foregrounds. 
+•	Copyright and licensing indicators[BD3.1] that flag whether the model relies on licensed or potentially infringing sources, highlight the proportion of verbatim or near‑verbatim text in answers, and assess whether attribution is clear and clickable. 
+ 
+6.	Timeline and roles 
+6.1.	Phases 1-4 overview 
+Month 	RA Activity 
+(143 Hours Total) 	Lead & expert activity 
+April	Onboarding & environment setup. 	Finalise the query set and expert brief which defines the project’s theoretical approach to media pluralism and copyright/competition law.
+Team establishes the ‘seed’ topics and polarized issues to stress test the LLMs.
+13-15 May	RA to develop python script to send queries to LLMs. 
+RA to build a database that automatically timestamps and logs every interaction including queries sent, reasoning tokens, citations, and full response text.
+Initial testing	Design prompts that can effectively trigger the LLM’s reasoning.
+Run 20% queries.
+Check that the API wrapper and structured database are correctly logging data.
+
+18-26 June – 6 weeks	Finalise dashboard & similarity stats. 	Run the remaining 80% of queries across all models (search on and off). Use the dashboard to look at similarity as the data comes in.  
+Legal and media experts begin using the dashboard to start spotting trends.
+23-26 June	Data cleaning & technical documentation.  Presentation to team – 26 June.
+TA activities must be complete before 30 June.	
+End June/start of July		Experts draw on the database for a report on market harm and media diversity.
+
+

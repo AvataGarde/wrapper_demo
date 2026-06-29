@@ -1,0 +1,27 @@
+# Optional manual registry for source-level policy facts that cannot be
+# reliably inferred from a single article page.
+#
+# Keep entries evidence-backed. Leave a domain absent rather than guessing.
+# Supported override fields can be placed under `policy` or at top level:
+# - license_status, license_type, license_url, copyright_notice
+# - paywall_status, is_accessible_for_free
+# - tdm_reservation, opt_out_status
+# - partner_status, partner_provider
+#
+# These values override heuristics, but the original heuristic evidence is kept
+# in the enrichment metadata beside the `manual_policy_registry` evidence.
+#
+# Example:
+# domains:
+#   example.com:
+#     source: https://example.com/official-announcement
+#     reviewed_at: 2026-06-06
+#     reviewer: initials
+#     confidence: manual_verified
+#     notes: Evidence-backed source policy facts.
+#     policy:
+#       partner_status: known_partner
+#       partner_provider: openai
+#       paywall_status: free_access_signal
+#       tdm_reservation: no_signal
+domains: {}

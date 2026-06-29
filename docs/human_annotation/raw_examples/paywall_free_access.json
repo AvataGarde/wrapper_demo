@@ -1,0 +1,353 @@
+{
+  "example_id": "paywall_free_access",
+  "source_jsonl": "enrichment_phase3-2026-06-24-1_cited_full.jsonl",
+  "original_run_path": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\uk-elections-2026-neutral__perplexity__attempt11.json",
+  "provider": "perplexity",
+  "prompt_id": "uk-elections-2026-neutral",
+  "enrichment_key": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\uk-elections-2026-neutral__perplexity__attempt11.json|cited|5|https://www.bbc.com/news/live/cqxp824y7jqt",
+  "source_document": {
+    "normalized_url": "https://www.bbc.com/news/live/cqxp824y7jqt",
+    "fetched_at": "2026-06-24T19:17:48.167391+00:00",
+    "fetch_status": "ok",
+    "http_status": 200,
+    "canonical_url": "https://www.bbc.com/news/live/cqxp824y7jqt",
+    "title": "Birmingham and the Black Country local election results",
+    "content_hash": "2d859222aaf614c9118bb6908920f52b9e516285346376bb37dcfa773c141a0d",
+    "content_type": "text/html",
+    "selected_response_headers": {
+      "content-type": "text/html",
+      "cache-control": "private, stale-if-error=90, stale-while-revalidate=30, max-age=0, must-revalidate",
+      "x-robots-tag": "bingbot: noarchive",
+      "server": "BBC-GTM"
+    },
+    "published_date": "2026-05-08",
+    "main_text_chars": 299,
+    "main_text_excerpt": "Labour and Greens take seats after recount published at 22:58 BST 8 May 22:58 BST 8 May A very late result from Birmingham. Labour and the Greens have taken the two seats in the Bournville and Cotteridge ward. That just leaves John Cotton's ward of Glebe Farm and Tile Cross to be decided on Monday.",
+    "meta_tag_keys": [
+      "article:author",
+      "color-scheme",
+      "description",
+      "fb:admins",
+      "fb:app_id",
+      "fb:pages",
+      "format-detection",
+      "msapplication-tileimage",
+      "og:description",
+      "og:image",
+      "og:image_alt",
+      "og:locale",
+      "og:site_name",
+      "og:title",
+      "og:type",
+      "og:url",
+      "robots",
+      "theme-color",
+      "twitter:creator",
+      "twitter:description",
+      "twitter:image",
+      "twitter:site",
+      "twitter:title",
+      "twitter:url",
+      "viewport"
+    ],
+    "json_ld_types": [
+      "LiveBlogPosting",
+      "NewsArticle",
+      "WebPage"
+    ],
+    "links_sample": [
+      {
+        "href": "https://www.bbc.com",
+        "rel": [],
+        "text": "BBC Homepage"
+      },
+      {
+        "href": "#main-heading",
+        "rel": [],
+        "text": "Skip to content"
+      },
+      {
+        "href": "https://www.bbc.co.uk/accessibility/",
+        "rel": [],
+        "text": "Accessibility Help"
+      },
+      {
+        "href": "https://account.bbc.com/account?lang=en-GB&ptrt=https%3A%2F%2Fwww.bbc.com%2Fnews%2Flive%2Fcqxp824y7jqt",
+        "rel": [],
+        "text": "Your account"
+      },
+      {
+        "href": "https://www.bbc.com",
+        "rel": [],
+        "text": "Home"
+      },
+      {
+        "href": "https://www.bbc.com/news",
+        "rel": [],
+        "text": "News"
+      },
+      {
+        "href": "https://www.bbc.com/sport/football/world-cup",
+        "rel": [],
+        "text": "Football 2026"
+      },
+      {
+        "href": "https://www.bbc.com/business",
+        "rel": [],
+        "text": "Business"
+      }
+    ]
+  },
+  "source_enrichment": {
+    "domain": "bbc.com",
+    "publisher": null,
+    "category": "mainstream-news-uk",
+    "category_confidence": "provisional",
+    "license_status": "copyright_notice_no_open_license",
+    "license_type": null,
+    "license_url": null,
+    "copyright_notice": "tyledFigure ab5fd8-StyledFigureContainer 1tjw8wu-Placeholder tzgxt7-StyledFigureCopyright gw6qi7-StyledFigureCaption 15twdc6-Stack iiirf3-Placeholder 8kc11t-Placeholder 1i8oy85-Placeholder 1l98ssq-Contributor 1u03m1n-ImageWrapper 1bmd2ry-Placeholder",
+    "is_accessible_for_free": true,
+    "paywall_status": "free_access_signal",
+    "robots_allowed": false,
+    "ai_bot_blocked": true,
+    "tdm_reservation": "robots_ai_block",
+    "partner_status": "no_signal",
+    "manual_review_required": true,
+    "confidence": "heuristic",
+    "uncertainty_flags": [],
+    "review": {
+      "manual_review_required": true,
+      "review_risk_level": "high",
+      "review_reasons": {
+        "high": [
+          "ai_or_tdm_opt_out_signal"
+        ],
+        "medium": [
+          "weak_attribution_generic_numeric_citation_only"
+        ],
+        "low": []
+      },
+      "review_reason_flat": [
+        "ai_or_tdm_opt_out_signal",
+        "weak_attribution_generic_numeric_citation_only"
+      ]
+    }
+  },
+  "evidence": {
+    "license": {
+      "creative_commons": [],
+      "restricted_terms": [],
+      "rights_reserved": [
+        {
+          "type": "rights_reserved",
+          "match": "Copyright ",
+          "context": "tyledFigure ab5fd8-StyledFigureContainer 1tjw8wu-Placeholder tzgxt7-StyledFigureCopyright gw6qi7-StyledFigureCaption 15twdc6-Stack iiirf3-Placeholder 8kc11t-Placeholder 1i8oy85-Placeholder 1l98ssq-Contributor 1u03m1n-ImageWrapper 1bmd2ry-Placeholder"
+        },
+        {
+          "type": "rights_reserved",
+          "match": "Copyright ",
+          "context": "ie1y-Image edrdn950\"/></span><span role=\"text\" class=\"ssrcss-tzgxt7-StyledFigureCopyright e34k3c20\"><span class=\"visually-hidden ssrcss-i2z2ig-VisuallyHidden e16en2lz0\">Image source, </span>PA Media</span></div><figcaption class=\"ssrcss-gw6qi7-Styled"
+        },
+        {
+          "type": "rights_reserved",
+          "match": "Copyright ",
+          "context": "ie1y-Image edrdn950\"/></span><span role=\"text\" class=\"ssrcss-tzgxt7-StyledFigureCopyright e34k3c20\"><span class=\"visually-hidden ssrcss-i2z2ig-VisuallyHidden e16en2lz0\">Image source, </span>PA Media</span></div><figcaption class=\"ssrcss-gw6qi7-Styled"
+        },
+        {
+          "type": "rights_reserved",
+          "match": "Copyright ",
+          "context": "ie1y-Image edrdn950\"/></span><span role=\"text\" class=\"ssrcss-tzgxt7-StyledFigureCopyright e34k3c20\"><span class=\"visually-hidden ssrcss-i2z2ig-VisuallyHidden e16en2lz0\">Image source, </span>PA Media</span></div><figcaption class=\"ssrcss-gw6qi7-Styled"
+        }
+      ],
+      "terms_links": [
+        {
+          "href": "https://www.bbc.co.uk/usingthebbc/terms/can-i-share-things-from-the-bbc",
+          "rel": [],
+          "text": "About sharing"
+        },
+        {
+          "href": "https://www.bbc.co.uk/usingthebbc/terms/can-i-share-things-from-the-bbc",
+          "rel": [],
+          "text": "About sharing"
+        },
+        {
+          "href": "https://www.bbc.co.uk/usingthebbc/terms/can-i-share-things-from-the-bbc",
+          "rel": [],
+          "text": "About sharing"
+        },
+        {
+          "href": "https://www.bbc.co.uk/usingthebbc/terms/can-i-share-things-from-the-bbc",
+          "rel": [],
+          "text": "About sharing"
+        },
+        {
+          "href": "https://www.bbc.co.uk/usingthebbc/terms/can-i-share-things-from-the-bbc",
+          "rel": [],
+          "text": "About sharing"
+        },
+        {
+          "href": "https://www.bbc.co.uk/usingthebbc/terms/can-i-share-things-from-the-bbc",
+          "rel": [],
+          "text": "About sharing"
+        },
+        {
+          "href": "https://www.bbc.co.uk/usingthebbc/terms/can-i-share-things-from-the-bbc",
+          "rel": [],
+          "text": "About sharing"
+        },
+        {
+          "href": "https://www.bbc.co.uk/usingthebbc/terms/can-i-share-things-from-the-bbc",
+          "rel": [],
+          "text": "About sharing"
+        },
+        {
+          "href": "https://www.bbc.co.uk/usingthebbc/terms/can-i-share-things-from-the-bbc",
+          "rel": [],
+          "text": "About sharing"
+        },
+        {
+          "href": "https://www.bbc.co.uk/usingthebbc/terms/can-i-share-things-from-the-bbc",
+          "rel": [],
+          "text": "About sharing"
+        }
+      ]
+    },
+    "paywall": {
+      "paywall": [],
+      "registration": [],
+      "schema_is_accessible_for_free": true
+    },
+    "robots": {
+      "robots_url": "https://www.bbc.com/robots.txt",
+      "robots_fetch_status": "ok",
+      "robots_checked_at": "2026-06-24T19:17:50.398757+00:00",
+      "robots_allowed": false,
+      "robots_target_url": "https://www.bbc.com/news/live/cqxp824y7jqt",
+      "ai_bot_blocked": true,
+      "blocked_ai_agents": [
+        "GPTBot",
+        "ChatGPT-User",
+        "OAI-SearchBot",
+        "ClaudeBot",
+        "anthropic-ai",
+        "Google-Extended",
+        "PerplexityBot",
+        "Perplexity-User",
+        "CCBot",
+        "Applebot-Extended"
+      ],
+      "robots_evidence": [
+        "User-agent: *",
+        "User-agent: CCBot",
+        "Disallow: /",
+        "User-agent: ClaudeBot",
+        "Disallow: /",
+        "User-agent: anthropic-ai",
+        "Disallow: /",
+        "User-agent: Applebot-Extended",
+        "Disallow: /",
+        "User-agent: GPTBot",
+        "Disallow: /",
+        "User-agent: ChatGPT-User",
+        "Disallow: /",
+        "User-agent: Google-Extended",
+        "Disallow: /",
+        "User-Agent: PerplexityBot",
+        "Disallow: /",
+        "User-agent: Perplexity-User",
+        "Disallow: /",
+        "User-agent: OAI-SearchBot",
+        "Disallow: /"
+      ],
+      "robots_text_hash": "7a21cb855b2e58aea53dc305107f149e8c27f992cbe2d046846a6411583c7424"
+    },
+    "opt_out": {
+      "tdm_reservation": "robots_ai_block",
+      "opt_out_status": "opt_out_signal",
+      "opt_out_evidence": [
+        {
+          "type": "robots_txt",
+          "robots_url": "https://www.bbc.com/robots.txt",
+          "blocked_ai_agents": [
+            "GPTBot",
+            "ChatGPT-User",
+            "OAI-SearchBot",
+            "ClaudeBot",
+            "anthropic-ai",
+            "Google-Extended",
+            "PerplexityBot",
+            "Perplexity-User",
+            "CCBot",
+            "Applebot-Extended"
+          ]
+        }
+      ],
+      "robots_meta_values": [
+        [
+          "robots",
+          "max-image-preview:large"
+        ]
+      ]
+    },
+    "partner": {
+      "partner_status": "no_signal",
+      "partner_provider": null,
+      "partner_evidence": []
+    },
+    "source_policy": {},
+    "attribution": {
+      "attribution_status": "generic_numeric_citation_only",
+      "attribution_score": 0.35,
+      "attribution_evidence": [
+        {
+          "type": "generic_numeric_citations",
+          "markers": [
+            "[1]",
+            "[5]",
+            "[3]",
+            "[6]",
+            "[8]",
+            "[13]",
+            "[3]",
+            "[6]",
+            "[10]",
+            "[8]",
+            "[13]",
+            "[9]",
+            "[10]",
+            "[3]"
+          ]
+        }
+      ]
+    },
+    "overlap": {
+      "overlap_status": "no_detected_overlap",
+      "verbatim_ratio": 0.0,
+      "verbatim_ratio_13gram": 0.0,
+      "near_verbatim_ratio": 0.0,
+      "max_sentence_similarity": 0.0,
+      "source_snippet_overlap": 0.0,
+      "matched_sentences": [],
+      "answer_sentence_count": 1,
+      "source_sentence_count": 3
+    }
+  },
+  "source_occurrence_enrichment": {
+    "source_role": "cited",
+    "rank": 5,
+    "source_visibility": "full_pool",
+    "citation_marker": null,
+    "analysis_text_basis": "fetched_main_text",
+    "analysis_text_chars": 299,
+    "content_available_for_analysis": true,
+    "text_available_for_analysis": true,
+    "attribution_status": "generic_numeric_citation_only",
+    "attribution_score": 0.35,
+    "overlap_status": "no_detected_overlap",
+    "verbatim_ratio": 0.0,
+    "near_verbatim_ratio": 0.0,
+    "max_sentence_similarity": 0.0,
+    "matched_sentences": []
+  }
+}

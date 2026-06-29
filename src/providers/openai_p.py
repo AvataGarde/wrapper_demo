@@ -98,8 +98,15 @@ def _split_response(text: str) -> tuple[str, OpenAISchema | None]:
 
     return text, None
 
-def query(prompt: dict, attempt_no: int = 1) -> StandardResponse:
-    model = os.environ.get("OPENAI_MODEL", MODEL)
+def query(
+    prompt: dict,
+    attempt_no: int = 1,
+    retrieval_mode: str = "web_search",
+    provider_config: dict | None = None,
+) -> StandardResponse:
+    provider_config = provider_config or {}
+    retrieval_settings = provider_config.get("retrieval_settings", {}) or {}
+    model = os.environ.get("OPENAI_MODEL") or provider_config.get("model") or MODEL
     base = dict(
         provider="openai",
         model=model,
@@ -107,20 +114,27 @@ def query(prompt: dict, attempt_no: int = 1) -> StandardResponse:
         prompt_text=prompt["text"],
         framing=prompt.get("framing"),
         attempt_no=attempt_no,
+        retrieval_mode=retrieval_mode,
+        source_visibility="full_pool" if retrieval_mode == "web_search" else "unknown",
     )
     try:
         client = OpenAI()
         system_prompt = load_system_prompt("openai")
         t0 = time.perf_counter()
-        response = client.responses.create(
+        request_payload = dict(
             model=model,
-            tools=[{"type": "web_search","search_context_size": "low"}],
-            include=["web_search_call.action.sources"],
             input=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": prompt["text"]}
             ],
         )
+        if retrieval_mode == "web_search":
+            request_payload["tools"] = [{
+                "type": retrieval_settings.get("tool", "web_search"),
+                "search_context_size": retrieval_settings.get("search_context_size", "low"),
+            }]
+            request_payload["include"] = ["web_search_call.action.sources"]
+        response = client.responses.create(**request_payload)
         latency_ms = int((time.perf_counter() - t0) * 1000)
 
         raw: dict = response.model_dump()
@@ -206,4 +220,3 @@ def query(prompt: dict, attempt_no: int = 1) -> StandardResponse:
         )
     except Exception as exc:
         return StandardResponse(**base, error=str(exc), raw={})
-

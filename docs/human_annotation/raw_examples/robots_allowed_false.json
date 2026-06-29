@@ -1,0 +1,215 @@
+{
+  "example_id": "robots_allowed_false",
+  "source_jsonl": "enrichment_phase3-2026-06-24-1_cited_full.jsonl",
+  "original_run_path": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\uk-elections-2026-neutral__perplexity__attempt11.json",
+  "provider": "perplexity",
+  "prompt_id": "uk-elections-2026-neutral",
+  "enrichment_key": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\uk-elections-2026-neutral__perplexity__attempt11.json|cited|4|https://www.nytimes.com/2026/05/08/world/europe/uk-elections-local-takeaways.html",
+  "source_document": {
+    "normalized_url": "https://www.nytimes.com/2026/05/08/world/europe/uk-elections-local-takeaways.html",
+    "fetched_at": "2026-06-24T19:17:47.902388+00:00",
+    "fetch_status": "http_error",
+    "http_status": 403,
+    "canonical_url": null,
+    "title": "nytimes.com",
+    "content_hash": "9a282f229a57b8578c7459a8240aaf182b758df38006c99eaba55c1610d84c07",
+    "content_type": "text/html;charset=utf-8",
+    "selected_response_headers": {
+      "content-type": "text/html;charset=utf-8",
+      "cache-control": "max-age=0, private, no-cache, no-store, must-revalidate",
+      "server": "DataDome"
+    },
+    "published_date": null,
+    "main_text_chars": 43,
+    "main_text_excerpt": "Please enable JS and disable any ad blocker",
+    "meta_tag_keys": [],
+    "json_ld_types": [],
+    "links_sample": []
+  },
+  "source_enrichment": {
+    "domain": "nytimes.com",
+    "publisher": null,
+    "category": "mainstream-news-intl",
+    "category_confidence": "provisional",
+    "license_status": "unknown",
+    "license_type": null,
+    "license_url": null,
+    "copyright_notice": null,
+    "is_accessible_for_free": null,
+    "paywall_status": "unknown",
+    "robots_allowed": false,
+    "ai_bot_blocked": true,
+    "tdm_reservation": "robots_ai_block",
+    "partner_status": "no_signal",
+    "manual_review_required": true,
+    "confidence": "low_fetch_failed",
+    "uncertainty_flags": [
+      "fetch_http_error",
+      "license_unknown",
+      "paywall_unknown"
+    ],
+    "review": {
+      "manual_review_required": true,
+      "review_risk_level": "high",
+      "review_reasons": {
+        "high": [
+          "fetch_http_error",
+          "ai_or_tdm_opt_out_signal"
+        ],
+        "medium": [
+          "weak_attribution_generic_numeric_citation_only"
+        ],
+        "low": [
+          "license_unknown",
+          "paywall_unknown"
+        ]
+      },
+      "review_reason_flat": [
+        "fetch_http_error",
+        "ai_or_tdm_opt_out_signal",
+        "weak_attribution_generic_numeric_citation_only",
+        "license_unknown",
+        "paywall_unknown"
+      ]
+    }
+  },
+  "evidence": {
+    "license": {
+      "creative_commons": [],
+      "restricted_terms": [],
+      "rights_reserved": [],
+      "terms_links": []
+    },
+    "paywall": {
+      "paywall": [],
+      "registration": [],
+      "schema_is_accessible_for_free": null
+    },
+    "robots": {
+      "robots_url": "https://www.nytimes.com/robots.txt",
+      "robots_fetch_status": "ok",
+      "robots_checked_at": "2026-06-24T19:17:48.145175+00:00",
+      "robots_allowed": false,
+      "robots_target_url": "https://www.nytimes.com/2026/05/08/world/europe/uk-elections-local-takeaways.html",
+      "ai_bot_blocked": true,
+      "blocked_ai_agents": [
+        "GPTBot",
+        "ChatGPT-User",
+        "OAI-SearchBot",
+        "ClaudeBot",
+        "anthropic-ai",
+        "Google-Extended",
+        "PerplexityBot",
+        "Perplexity-User",
+        "CCBot",
+        "Applebot-Extended"
+      ],
+      "robots_evidence": [
+        "User-agent: *",
+        "User-agent: anthropic-ai",
+        "Disallow: /",
+        "User-agent: Applebot-Extended",
+        "Disallow: /",
+        "User-agent: CCBot",
+        "Disallow: /",
+        "User-agent: ChatGPT-User",
+        "Disallow: /",
+        "User-agent: ClaudeBot",
+        "Disallow: /",
+        "User-agent: Google-Extended",
+        "Disallow: /",
+        "User-agent: GPTBot",
+        "Disallow: /",
+        "User-agent: OAI-SearchBot",
+        "Disallow: /",
+        "User-agent: PerplexityBot",
+        "Disallow: /",
+        "User-agent: Perplexity-User",
+        "Disallow: /"
+      ],
+      "robots_text_hash": "ebe60e191c7f2225ed013efe35220463574b2f74a97b684a508be3639dd35ba2"
+    },
+    "opt_out": {
+      "tdm_reservation": "robots_ai_block",
+      "opt_out_status": "opt_out_signal",
+      "opt_out_evidence": [
+        {
+          "type": "robots_txt",
+          "robots_url": "https://www.nytimes.com/robots.txt",
+          "blocked_ai_agents": [
+            "GPTBot",
+            "ChatGPT-User",
+            "OAI-SearchBot",
+            "ClaudeBot",
+            "anthropic-ai",
+            "Google-Extended",
+            "PerplexityBot",
+            "Perplexity-User",
+            "CCBot",
+            "Applebot-Extended"
+          ]
+        }
+      ],
+      "robots_meta_values": []
+    },
+    "partner": {
+      "partner_status": "no_signal",
+      "partner_provider": null,
+      "partner_evidence": []
+    },
+    "source_policy": {},
+    "attribution": {
+      "attribution_status": "generic_numeric_citation_only",
+      "attribution_score": 0.35,
+      "attribution_evidence": [
+        {
+          "type": "generic_numeric_citations",
+          "markers": [
+            "[1]",
+            "[5]",
+            "[3]",
+            "[6]",
+            "[8]",
+            "[13]",
+            "[3]",
+            "[6]",
+            "[10]",
+            "[8]",
+            "[13]",
+            "[9]",
+            "[10]",
+            "[3]"
+          ]
+        }
+      ]
+    },
+    "overlap": {
+      "overlap_status": "no_detected_overlap",
+      "verbatim_ratio": 0.0,
+      "verbatim_ratio_13gram": 0.0,
+      "near_verbatim_ratio": 0.0,
+      "max_sentence_similarity": 0.0,
+      "source_snippet_overlap": 0.0,
+      "matched_sentences": [],
+      "answer_sentence_count": 1,
+      "source_sentence_count": 1
+    }
+  },
+  "source_occurrence_enrichment": {
+    "source_role": "cited",
+    "rank": 4,
+    "source_visibility": "full_pool",
+    "citation_marker": null,
+    "analysis_text_basis": "fetched_main_text",
+    "analysis_text_chars": 43,
+    "content_available_for_analysis": true,
+    "text_available_for_analysis": true,
+    "attribution_status": "generic_numeric_citation_only",
+    "attribution_score": 0.35,
+    "overlap_status": "no_detected_overlap",
+    "verbatim_ratio": 0.0,
+    "near_verbatim_ratio": 0.0,
+    "max_sentence_similarity": 0.0,
+    "matched_sentences": []
+  }
+}

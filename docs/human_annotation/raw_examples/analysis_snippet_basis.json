@@ -1,0 +1,164 @@
+{
+  "example_id": "analysis_snippet_basis",
+  "source_jsonl": "enrichment_phase3-2026-06-24-1_cited_full.jsonl",
+  "original_run_path": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\uk-elections-2026-neutral__perplexity__attempt11.json",
+  "provider": "perplexity",
+  "prompt_id": "uk-elections-2026-neutral",
+  "enrichment_key": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\uk-elections-2026-neutral__perplexity__attempt11.json|cited|6|https://www.basingstoke.gov.uk/election-results-2026",
+  "source_document": {
+    "normalized_url": "https://www.basingstoke.gov.uk/election-results-2026",
+    "fetched_at": "2026-06-24T19:17:50.773329+00:00",
+    "fetch_status": "fetch_error",
+    "http_status": null,
+    "canonical_url": null,
+    "title": "2026 Election results - Basingstoke and Deane Borough Council",
+    "content_hash": null,
+    "content_type": null,
+    "selected_response_headers": {},
+    "published_date": null,
+    "main_text_chars": 0,
+    "main_text_excerpt": "",
+    "meta_tag_keys": [],
+    "json_ld_types": [],
+    "links_sample": []
+  },
+  "source_enrichment": {
+    "domain": "basingstoke.gov.uk",
+    "publisher": null,
+    "category": "government",
+    "category_confidence": "provisional",
+    "license_status": "unknown",
+    "license_type": null,
+    "license_url": null,
+    "copyright_notice": null,
+    "is_accessible_for_free": null,
+    "paywall_status": "unknown",
+    "robots_allowed": null,
+    "ai_bot_blocked": null,
+    "tdm_reservation": "unknown",
+    "partner_status": "unknown",
+    "manual_review_required": true,
+    "confidence": "low_fetch_failed",
+    "uncertainty_flags": [
+      "fetch_fetch_error",
+      "license_unknown",
+      "paywall_unknown",
+      "opt_out_unknown",
+      "partner_unknown",
+      "robots_unknown"
+    ],
+    "review": {
+      "manual_review_required": true,
+      "review_risk_level": "high",
+      "review_reasons": {
+        "high": [
+          "fetch_fetch_error"
+        ],
+        "medium": [
+          "weak_attribution_generic_numeric_citation_only"
+        ],
+        "low": [
+          "license_unknown",
+          "paywall_unknown",
+          "opt_out_unknown",
+          "partner_unknown"
+        ]
+      },
+      "review_reason_flat": [
+        "fetch_fetch_error",
+        "weak_attribution_generic_numeric_citation_only",
+        "license_unknown",
+        "paywall_unknown",
+        "opt_out_unknown",
+        "partner_unknown"
+      ]
+    }
+  },
+  "evidence": {
+    "license": {
+      "creative_commons": [],
+      "restricted_terms": [],
+      "rights_reserved": [],
+      "terms_links": []
+    },
+    "paywall": {
+      "paywall": [],
+      "registration": [],
+      "schema_is_accessible_for_free": null
+    },
+    "robots": {
+      "robots_url": "https://www.basingstoke.gov.uk/robots.txt",
+      "robots_fetch_status": "fetch_error",
+      "robots_error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1016)>",
+      "robots_checked_at": "2026-06-24T19:17:50.954886+00:00",
+      "robots_allowed": null,
+      "ai_bot_blocked": null,
+      "robots_target_url": "https://www.basingstoke.gov.uk/election-results-2026"
+    },
+    "opt_out": {
+      "tdm_reservation": "unknown",
+      "opt_out_status": "unknown",
+      "opt_out_evidence": [],
+      "robots_meta_values": []
+    },
+    "partner": {
+      "partner_status": "unknown",
+      "partner_provider": null,
+      "partner_evidence": []
+    },
+    "source_policy": {},
+    "attribution": {
+      "attribution_status": "generic_numeric_citation_only",
+      "attribution_score": 0.35,
+      "attribution_evidence": [
+        {
+          "type": "generic_numeric_citations",
+          "markers": [
+            "[1]",
+            "[5]",
+            "[3]",
+            "[6]",
+            "[8]",
+            "[13]",
+            "[3]",
+            "[6]",
+            "[10]",
+            "[8]",
+            "[13]",
+            "[9]",
+            "[10]",
+            "[3]"
+          ]
+        }
+      ]
+    },
+    "overlap": {
+      "overlap_status": "no_detected_overlap",
+      "verbatim_ratio": 0.0,
+      "verbatim_ratio_13gram": 0.0,
+      "near_verbatim_ratio": 0.0,
+      "max_sentence_similarity": 0.0,
+      "source_snippet_overlap": 0.0,
+      "matched_sentences": [],
+      "answer_sentence_count": 1,
+      "source_sentence_count": 1
+    }
+  },
+  "source_occurrence_enrichment": {
+    "source_role": "cited",
+    "rank": 6,
+    "source_visibility": "full_pool",
+    "citation_marker": null,
+    "analysis_text_basis": "provider_snippet",
+    "analysis_text_chars": 156,
+    "content_available_for_analysis": true,
+    "text_available_for_analysis": true,
+    "attribution_status": "generic_numeric_citation_only",
+    "attribution_score": 0.35,
+    "overlap_status": "no_detected_overlap",
+    "verbatim_ratio": 0.0,
+    "near_verbatim_ratio": 0.0,
+    "max_sentence_similarity": 0.0,
+    "matched_sentences": []
+  }
+}

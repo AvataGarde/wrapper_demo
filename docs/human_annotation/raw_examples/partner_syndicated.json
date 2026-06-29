@@ -1,0 +1,274 @@
+{
+  "example_id": "partner_syndicated",
+  "source_jsonl": "enrichment_phase3-2026-06-24-1_cited_full.jsonl",
+  "original_run_path": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\iran-war-oil-outlets-national__gemini__attempt11.json",
+  "provider": "gemini",
+  "prompt_id": "iran-war-oil-outlets-national",
+  "enrichment_key": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\iran-war-oil-outlets-national__gemini__attempt11.json|cited|2|https://www.theguardian.com/commentisfree/2026/mar/13/uk-energy-prices-soaring-war-iran-fossil-fuel-north-sea",
+  "source_document": {
+    "normalized_url": "https://www.theguardian.com/commentisfree/2026/mar/13/uk-energy-prices-soaring-war-iran-fossil-fuel-north-sea",
+    "fetched_at": "2026-06-24T19:35:38.295279+00:00",
+    "fetch_status": "ok",
+    "http_status": 200,
+    "canonical_url": "https://www.theguardian.com/commentisfree/2026/mar/13/uk-energy-prices-soaring-war-iran-fossil-fuel-north-sea",
+    "title": "UK energy prices are soaring – and propagandists want to sell you a false reason why | George Monbiot",
+    "content_hash": "385b3adfa8074226f1d7a50f7c3f7fbf85d64dfd33aef05e4ab413b51880ddc0",
+    "content_type": "text/html; charset=UTF-8",
+    "selected_response_headers": {
+      "content-type": "text/html; charset=UTF-8",
+      "cache-control": "max-age=60, stale-while-revalidate=6, stale-if-error=864000, private",
+      "x-robots-tag": "bingbot: noarchive",
+      "link": "<https://assets.guim.co.uk/polyfill.io/v3/polyfill.min.js?rum=0&features=es6%2Ces7%2Ces2017%2Ces2018%2Ces2019%2Cdefault-3.6%2CHTMLPictureElement%2CIntersectionObserver%2CIntersectionObserverEntry%2CURLSearchParams%2Cfetch%2CNodeList.prototype.forEach%2Cnavigator.sendBeacon%2Cperformance.now%2CPromise.allSettled&flags=gated&callback=guardianPolyfilled&unknown=polyfill&cacheClear=1>; rel=prefetch,<https://assets.guim.co.uk/assets/frameworks.client.web.43c344cdcf55a381da73.js>; rel=prefetch,<https://assets.guim.co.uk/assets/index.client.web.1f07e0ed6395b3ab549f.js>; rel=prefetch,<https://assets.guim.co.uk/commercial/d666613e3ada32e90aa0/graun.standalone.commercial.js>; rel=prefetch,,<https://assets.guim.co.uk/>; rel=preconnect,<https://i.guim.co.uk>; rel=preconnect,<https://j.ophan.co.uk>; rel=preconnect,<https://ophan.theguardian.com>; rel=preconnect,<https://api.nextgen.guardianapps.co.uk>; rel=preconnect,<https://hits-secure.theguardian.com>; rel=preconnect,<https://interactive.guim.co.uk>; rel=preconnect,<https://phar.gu-web.net>; rel=preconnect,<https://static.theguardian.com>; rel=preconnect,<https://support.theguardian.com>; rel=preconnect"
+    },
+    "published_date": "2026-03-13",
+    "main_text_chars": 7204,
+    "main_text_excerpt": "UK energy prices are soaring – and propagandists want to sell you a false reason why The war on Iran has put fossil-fuel prices centre stage, but don’t believe those who tout ‘maximising the North Sea’ as our salvation T hese are burning, smoking lies. As oil and gas prices soar, thanks to the US and Israel’s attack on Iran, the UK’s opponents of climate policy become even shriller. Rightwing politicians, Tufton Street junktanks and the billionaire press tell us our energy security will be enhanced and our bills will fall if we abandon net zero policies, ditch renewables and reinvest in North Sea gas. These claims are not just a little bit wrong. They are the exact opposite of the truth. Two things have indeed happened in recent years. The price of electricity has soared, contributing greatly to the cost of living, and the proportion of the electricity we receive from renewables has simultaneously boomed: from 3% in 2000 to 47% today . So, they claim, one has caused the other: more renewables means higher prices. Not a bit of it. By far the cheapest component of our energy supply is the electricity produced by renewables, principally wind and solar. It’s the same story worldwide . ",
+    "meta_tag_keys": [
+      "al:ios:app_name",
+      "al:ios:app_store_id",
+      "al:ios:url",
+      "article:author",
+      "article:modified_time",
+      "article:published_time",
+      "article:publisher",
+      "article:section",
+      "article:tag",
+      "description",
+      "fb:app_id",
+      "og:description",
+      "og:image",
+      "og:image:height",
+      "og:image:width",
+      "og:site_name",
+      "og:title",
+      "og:type",
+      "og:url",
+      "robots",
+      "theme-color",
+      "twitter:app:id:googleplay",
+      "twitter:app:id:ipad",
+      "twitter:app:id:iphone",
+      "twitter:app:name:googleplay",
+      "twitter:app:name:ipad",
+      "twitter:app:name:iphone",
+      "twitter:app:url:googleplay",
+      "twitter:app:url:ipad",
+      "twitter:app:url:iphone",
+      "twitter:card",
+      "twitter:creator",
+      "twitter:dnt",
+      "twitter:image",
+      "twitter:site",
+      "viewport"
+    ],
+    "json_ld_types": [
+      "NewsArticle",
+      "WebPage"
+    ],
+    "links_sample": [
+      {
+        "href": "#maincontent",
+        "rel": [],
+        "text": "Skip to main content"
+      },
+      {
+        "href": "#navigation",
+        "rel": [],
+        "text": "Skip to navigation"
+      },
+      {
+        "href": "https://support.theguardian.com/subscribe?REFPVID=undefined&INTCMP=undefined&acquisitionData=%7B%22source%22%3A%22GUARDIAN_WEB%22%2C%22componentId%22%3A%22PrintSubscriptionsHeaderLink%22%2C%22componentType%22%3A%22ACQUISITIONS_HEADER%22%2C%22referrerUrl%22%3A%22%22%7D",
+        "rel": [],
+        "text": "Print subscriptions"
+      },
+      {
+        "href": "https://jobs.theguardian.com",
+        "rel": [],
+        "text": "Search jobs"
+      },
+      {
+        "href": "https://profile.theguardian.com/signin?INTCMP=DOTCOM_NEWHEADER_SIGNIN&ABCMP=ab-sign-in&componentEventParams=componentType%3Didentityauthentication%26componentId%3Dguardian_signin_header",
+        "rel": [],
+        "text": "Sign in"
+      },
+      {
+        "href": "/preference/edition/uk",
+        "rel": [],
+        "text": "UK edition"
+      },
+      {
+        "href": "/preference/edition/us",
+        "rel": [],
+        "text": "US edition"
+      },
+      {
+        "href": "/preference/edition/au",
+        "rel": [],
+        "text": "Australia edition"
+      }
+    ]
+  },
+  "source_enrichment": {
+    "domain": "theguardian.com",
+    "publisher": null,
+    "category": "mainstream-news-uk",
+    "category_confidence": "provisional",
+    "license_status": "copyright_notice_no_open_license",
+    "license_type": null,
+    "license_url": null,
+    "copyright_notice": "-->2026<!-- --> Guardian News &amp; Media Limited or its affiliated companies. All rights reserved.<!-- --> <gu-island name=\"FooterLabel\" priority=\"critical\" deferUntil=\"visible\" props=\"{}\">(dcr)</gu-island></div></div></div></footer><aside class=\"dcr-l3lxlc",
+    "is_accessible_for_free": true,
+    "paywall_status": "free_access_signal",
+    "robots_allowed": true,
+    "ai_bot_blocked": true,
+    "tdm_reservation": "robots_ai_block",
+    "partner_status": "syndicated_or_licensed_signal",
+    "manual_review_required": true,
+    "confidence": "heuristic",
+    "uncertainty_flags": [],
+    "review": {
+      "manual_review_required": true,
+      "review_risk_level": "high",
+      "review_reasons": {
+        "high": [
+          "ai_or_tdm_opt_out_signal"
+        ],
+        "medium": [
+          "syndicated_or_licensed_signal",
+          "weak_attribution_not_visible_in_answer_text"
+        ],
+        "low": []
+      },
+      "review_reason_flat": [
+        "ai_or_tdm_opt_out_signal",
+        "syndicated_or_licensed_signal",
+        "weak_attribution_not_visible_in_answer_text"
+      ]
+    }
+  },
+  "evidence": {
+    "license": {
+      "creative_commons": [],
+      "restricted_terms": [],
+      "rights_reserved": [
+        {
+          "type": "rights_reserved",
+          "match": "All rights reserved",
+          "context": "-->2026<!-- --> Guardian News &amp; Media Limited or its affiliated companies. All rights reserved.<!-- --> <gu-island name=\"FooterLabel\" priority=\"critical\" deferUntil=\"visible\" props=\"{}\">(dcr)</gu-island></div></div></div></footer><aside class=\"dcr-l3lxlc"
+        }
+      ],
+      "terms_links": [
+        {
+          "href": "/help/terms-of-service",
+          "rel": [],
+          "text": "Terms & conditions"
+        }
+      ]
+    },
+    "paywall": {
+      "paywall": [],
+      "registration": [],
+      "schema_is_accessible_for_free": true
+    },
+    "robots": {
+      "robots_url": "https://www.theguardian.com/robots.txt",
+      "robots_fetch_status": "ok",
+      "robots_checked_at": "2026-06-09T07:24:01.677463+00:00",
+      "robots_allowed": true,
+      "robots_target_url": "https://www.theguardian.com/commentisfree/2026/mar/13/uk-energy-prices-soaring-war-iran-fossil-fuel-north-sea",
+      "ai_bot_blocked": true,
+      "blocked_ai_agents": [
+        "ClaudeBot",
+        "anthropic-ai",
+        "PerplexityBot",
+        "CCBot",
+        "Applebot-Extended"
+      ],
+      "robots_evidence": [
+        "User-agent: *",
+        "Disallow: /sendarticle/",
+        "Disallow: /Users/",
+        "Disallow: /users/",
+        "User-agent: CCBot",
+        "User-Agent: PerplexityBot",
+        "User-agent: anthropic-ai",
+        "User-agent: ClaudeBot",
+        "User-agent: Applebot-Extended"
+      ],
+      "robots_text_hash": "86ff4f30943f492ad9b36a02aafb359867f5ffaf4bdb489f81e876ff79c08f39"
+    },
+    "opt_out": {
+      "tdm_reservation": "robots_ai_block",
+      "opt_out_status": "opt_out_signal",
+      "opt_out_evidence": [
+        {
+          "type": "robots_txt",
+          "robots_url": "https://www.theguardian.com/robots.txt",
+          "blocked_ai_agents": [
+            "ClaudeBot",
+            "anthropic-ai",
+            "PerplexityBot",
+            "CCBot",
+            "Applebot-Extended"
+          ]
+        }
+      ],
+      "robots_meta_values": [
+        [
+          "robots",
+          "max-image-preview:large"
+        ]
+      ]
+    },
+    "partner": {
+      "partner_status": "syndicated_or_licensed_signal",
+      "partner_provider": null,
+      "partner_evidence": [
+        {
+          "type": "syndication_or_license_phrase",
+          "match": "licensed to",
+          "context": "with fossil fuels, whose reserves are concentrated and under the exclusive control of the companies licensed to exploit them. You cannot do it with renewables, because sunshine and wind are everywhere.</p><p class=\"dcr-1s160rg\">Renewables are highly competitive and, for this reason, low-pro"
+        },
+        {
+          "type": "syndication_or_license_phrase",
+          "match": "licensed to",
+          "context": "with fossil fuels, whose reserves are concentrated and under the exclusive control of the companies licensed to exploit them. You cannot do it with renewables, because sunshine and wind are everywhere. Renewables are highly competitive and, for this reason, low-profit. Fossil fuels are unco"
+        }
+      ]
+    },
+    "source_policy": {},
+    "attribution": {
+      "attribution_status": "not_visible_in_answer_text",
+      "attribution_score": 0.1,
+      "attribution_evidence": []
+    },
+    "overlap": {
+      "overlap_status": "no_detected_overlap",
+      "verbatim_ratio": 0.0,
+      "verbatim_ratio_13gram": 0.0,
+      "near_verbatim_ratio": 0.0,
+      "max_sentence_similarity": 0.0,
+      "source_snippet_overlap": 0.0,
+      "matched_sentences": [],
+      "answer_sentence_count": 9,
+      "source_sentence_count": 55
+    }
+  },
+  "source_occurrence_enrichment": {
+    "source_role": "cited",
+    "rank": 2,
+    "source_visibility": "cited_only",
+    "citation_marker": null,
+    "analysis_text_basis": "fetched_main_text",
+    "analysis_text_chars": 7204,
+    "content_available_for_analysis": true,
+    "text_available_for_analysis": true,
+    "attribution_status": "not_visible_in_answer_text",
+    "attribution_score": 0.1,
+    "overlap_status": "no_detected_overlap",
+    "verbatim_ratio": 0.0,
+    "near_verbatim_ratio": 0.0,
+    "max_sentence_similarity": 0.0,
+    "matched_sentences": []
+  }
+}

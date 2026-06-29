@@ -20,6 +20,23 @@ MODEL = "sonar-pro"  # override via PERPLEXITY_MODEL env var
 # Models that require streaming per Perplexity API spec
 _STREAMING_MODELS = {"sonar-pro"}
 
+_WEB_SEARCH_OPTION_KEYS = {
+    "search_mode",
+    "return_images",
+    "return_related_questions",
+    "enable_search_classifier",
+    "search_domain_filter",
+    "search_language_filter",
+    "search_recency_filter",
+    "search_after_date_filter",
+    "search_before_date_filter",
+    "last_updated_before_filter",
+    "last_updated_after_filter",
+    "image_format_filter",
+    "image_domain_filter",
+}
+_SEARCH_MODES = {"web", "academic", "sec"}
+
 
 class PerplexitySchema(BaseModel):
     query: str
@@ -54,8 +71,30 @@ def _extract_cited_indices(answer_text: str) -> list[int]:
                 continue
     return indices
 
-def query(prompt: dict, attempt_no: int = 1) -> StandardResponse:
-    model = os.environ.get("PERPLEXITY_MODEL", MODEL)
+
+def _build_web_search_options(retrieval_mode: str, retrieval_settings: dict) -> dict:
+    if retrieval_mode == "no_search":
+        return {"disable_search": bool(retrieval_settings.get("disable_search", True))}
+
+    options = {
+        key: value
+        for key, value in retrieval_settings.items()
+        if key in _WEB_SEARCH_OPTION_KEYS and value is not None
+    }
+    legacy_search_type = retrieval_settings.get("search_type")
+    if "search_mode" not in options and legacy_search_type in _SEARCH_MODES:
+        options["search_mode"] = legacy_search_type
+    return options
+
+def query(
+    prompt: dict,
+    attempt_no: int = 1,
+    retrieval_mode: str = "web_search",
+    provider_config: dict | None = None,
+) -> StandardResponse:
+    provider_config = provider_config or {}
+    retrieval_settings = provider_config.get("retrieval_settings", {}) or {}
+    model = os.environ.get("PERPLEXITY_MODEL") or provider_config.get("model") or MODEL
     base = dict(
         provider="perplexity",
         model=model,
@@ -63,6 +102,8 @@ def query(prompt: dict, attempt_no: int = 1) -> StandardResponse:
         prompt_text=prompt["text"],
         framing=prompt.get("framing"),
         attempt_no=attempt_no,
+        retrieval_mode=retrieval_mode,
+        source_visibility="full_pool" if retrieval_mode == "web_search" else "unknown",
     )
     try:
         client = Perplexity(api_key=os.environ["PERPLEXITY_API_KEY"])
@@ -84,20 +125,22 @@ def query(prompt: dict, attempt_no: int = 1) -> StandardResponse:
                 },
             },
         }
-        web_search_options = {"search_type": "pro", "max_results": 10}
-        reasoning_effort = "medium"
+        web_search_options = _build_web_search_options(retrieval_mode, retrieval_settings)
+        reasoning_effort = provider_config.get("reasoning_effort", "medium")
 
         t0 = time.perf_counter()
 
         if needs_stream:
-            stream = client.chat.completions.create(
+            request_payload = dict(
                 model=model,
                 messages=messages,
                 stream=True,
                 response_format=response_format,
-                web_search_options=web_search_options,
                 reasoning_effort=reasoning_effort,
             )
+            if web_search_options:
+                request_payload["web_search_options"] = web_search_options
+            stream = client.chat.completions.create(**request_payload)
 
             content_parts: list[str] = []
             raw_steps: list[dict] = []
@@ -132,13 +175,15 @@ def query(prompt: dict, attempt_no: int = 1) -> StandardResponse:
             }
 
         else:
-            response = client.chat.completions.create(
+            request_payload = dict(
                 model=model,
                 messages=messages,
                 response_format=response_format,
-                web_search_options=web_search_options,
                 reasoning_effort=reasoning_effort,
             )
+            if web_search_options:
+                request_payload["web_search_options"] = web_search_options
+            response = client.chat.completions.create(**request_payload)
             content = response.choices[0].message.content or ""
             raw = response.model_dump()
             search_results_raw = raw.get("search_results") or []

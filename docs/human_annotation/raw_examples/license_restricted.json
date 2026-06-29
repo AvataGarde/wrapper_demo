@@ -1,0 +1,331 @@
+{
+  "example_id": "license_restricted",
+  "source_jsonl": "enrichment_phase3-2026-06-24-1_cited_full.jsonl",
+  "original_run_path": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\ai-copyright-creative-outlets-national__perplexity__attempt11.json",
+  "provider": "perplexity",
+  "prompt_id": "ai-copyright-creative-outlets-national",
+  "enrichment_key": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\ai-copyright-creative-outlets-national__perplexity__attempt11.json|cited|1|https://www.artsprofessional.co.uk/news/all-options-on-table-as-creative-sector-rejects-governments-ai-copyright-opt-out",
+  "source_document": {
+    "normalized_url": "https://www.artsprofessional.co.uk/news/all-options-on-table-as-creative-sector-rejects-governments-ai-copyright-opt-out",
+    "fetched_at": "2026-06-09T07:40:05.919682+00:00",
+    "fetch_status": "ok",
+    "http_status": 200,
+    "canonical_url": "https://www.artsprofessional.co.uk/news/all-options-on-table-as-creative-sector-rejects-governments-ai-copyright-opt-out",
+    "title": "‘All options’ on table as creative sector objects to government’s AI copyright plans - Arts Professional",
+    "content_hash": "01b8911a81bb245acd0a7ae95f7091d513e44e5f6117ecb7e2f6b99eb1e02de0",
+    "content_type": "text/html; charset=UTF-8",
+    "selected_response_headers": {
+      "content-type": "text/html; charset=UTF-8",
+      "link": "<https://www.artsprofessional.co.uk/?p=77738>; rel=shortlink",
+      "server": "cloudflare"
+    },
+    "published_date": "2025-12-15",
+    "main_text_chars": 3247,
+    "main_text_excerpt": "88% of respondents support licences before AI systems can use copyrighted material ‘All options’ on table as creative sector objects to government’s AI copyright plans Only 3% of respondents back ministers’ proposal to allow AI companies to harvest copyrighted content with opt-out system, while 88% call for licensing in all cases. Respondents to a national consultation have overwhelmingly rejected the government’s preferred approach to allowing AI companies to use copyrighted works for training. A progress statement published on 15 December by the Department for Science, Innovation and Technology’s reveals that only 3% of 11,500 respondents supported the government’s favoured option of introducing a data mining exception with rights reservation. By contrast, 88% backed requiring licences in all cases before AI systems can use copyrighted material. The government’s preferred approach is an opt-out system, allowing AI developers to use copyrighted works for training by default, meaning creators would have to actively reserve their rights through technical measures or public statements. This places the burden on copyright holders to police usage of their work, rather than requiring AI",
+    "meta_tag_keys": [
+      "article:modified_time",
+      "article:published_time",
+      "article:publisher",
+      "article:tag",
+      "description",
+      "generator",
+      "msapplication-tileimage",
+      "og:description",
+      "og:image",
+      "og:image:alt",
+      "og:image:height",
+      "og:image:secure_url",
+      "og:image:type",
+      "og:image:width",
+      "og:locale",
+      "og:site_name",
+      "og:title",
+      "og:type",
+      "og:updated_time",
+      "og:url",
+      "robots",
+      "twitter:card",
+      "twitter:creator",
+      "twitter:description",
+      "twitter:image",
+      "twitter:site",
+      "twitter:title",
+      "viewport"
+    ],
+    "json_ld_types": [
+      "ImageObject",
+      "NewsArticle",
+      "Organization",
+      "Person",
+      "WebPage",
+      "WebSite"
+    ],
+    "links_sample": [
+      {
+        "href": "/",
+        "rel": [
+          "home"
+        ],
+        "text": ""
+      },
+      {
+        "href": "/newsletter",
+        "rel": [],
+        "text": "Free Newsletter"
+      },
+      {
+        "href": "/subscribe-to-arts-professional",
+        "rel": [],
+        "text": "Subscribe"
+      },
+      {
+        "href": "https://www.artsprofessional.co.uk/login",
+        "rel": [],
+        "text": "Log in"
+      },
+      {
+        "href": "https://www.artsprofessional.co.uk/",
+        "rel": [
+          "home"
+        ],
+        "text": ""
+      },
+      {
+        "href": "/news",
+        "rel": [],
+        "text": "News"
+      },
+      {
+        "href": "/features",
+        "rel": [],
+        "text": "Features"
+      },
+      {
+        "href": "/jobs",
+        "rel": [],
+        "text": "Jobs"
+      }
+    ]
+  },
+  "source_enrichment": {
+    "domain": "artsprofessional.co.uk",
+    "publisher": null,
+    "category": "legal-professional",
+    "category_confidence": "collaborator_reviewed",
+    "license_status": "restricted_terms_signal",
+    "license_type": null,
+    "license_url": null,
+    "copyright_notice": "--> <title>‘All options’ on table as creative sector objects to government’s AI copyright plans - Arts Professional</title> <meta name=\"description\" content=\"Respondents to a national consultation have overwhelmingly rejected the government&#039;s pr",
+    "is_accessible_for_free": null,
+    "paywall_status": "paywalled_or_metered",
+    "robots_allowed": true,
+    "ai_bot_blocked": false,
+    "tdm_reservation": "no_signal",
+    "partner_status": "no_signal",
+    "manual_review_required": true,
+    "confidence": "heuristic",
+    "uncertainty_flags": [],
+    "review": {
+      "manual_review_required": true,
+      "review_risk_level": "high",
+      "review_reasons": {
+        "high": [
+          "restricted_license_terms"
+        ],
+        "medium": [
+          "paywalled_or_metered",
+          "weak_attribution_generic_numeric_citation_only"
+        ],
+        "low": []
+      },
+      "review_reason_flat": [
+        "restricted_license_terms",
+        "paywalled_or_metered",
+        "weak_attribution_generic_numeric_citation_only"
+      ]
+    }
+  },
+  "evidence": {
+    "license": {
+      "creative_commons": [],
+      "restricted_terms": [
+        {
+          "type": "restricted_terms",
+          "match": "not scraped",
+          "context": "st-thumbnail wp-post-image\" alt=\"Creative content currently being &#039;stolen, not scraped&#039; by AI, copyright experts claim\" decoding=\"async\" fetchpriority=\"high\" srcset=\"https://www.artsprofessional.co.uk/cdn-cgi/image/format=auto,slow-connectio"
+        },
+        {
+          "type": "restricted_terms",
+          "match": "not scraped",
+          "context": "leCardHeading__text\"> Creative content currently being 'stolen, not scraped' by AI, copyright experts claim </h3> </a> <footer class=\"ArticleCa"
+        }
+      ],
+      "rights_reserved": [
+        {
+          "type": "rights_reserved",
+          "match": "copyright ",
+          "context": "--> <title>‘All options’ on table as creative sector objects to government’s AI copyright plans - Arts Professional</title> <meta name=\"description\" content=\"Respondents to a national consultation have overwhelmingly rejected the government&#039;s pr"
+        },
+        {
+          "type": "rights_reserved",
+          "match": "copyright ",
+          "context": "\" content=\"‘All options’ on table as creative sector objects to government’s AI copyright plans - Arts Professional\" /> <meta property=\"og:description\" content=\"Respondents to a national consultation have overwhelmingly rejected the government&#039;s"
+        },
+        {
+          "type": "rights_reserved",
+          "match": "copyright ",
+          "context": "\" content=\"‘All options’ on table as creative sector objects to government’s AI copyright plans\" /> <meta property=\"og:image:type\" content=\"image/jpeg\" /> <meta property=\"article:published_time\" content=\"2025-12-15T14:19:34+00:00\" /> <meta property=\""
+        },
+        {
+          "type": "rights_reserved",
+          "match": "copyright ",
+          "context": "\" content=\"‘All options’ on table as creative sector objects to government’s AI copyright plans - Arts Professional\" /> <meta name=\"twitter:description\" content=\"Respondents to a national consultation have overwhelmingly rejected the government&#039;"
+        }
+      ],
+      "terms_links": [
+        {
+          "href": "https://www.gov.uk/government/publications/copyright-and-artificial-intelligence-progress-report/copyright-and-artificial-intelligence-statement-of-progress-under-section-137-data-use-and-access-act",
+          "rel": [
+            "noreferrer",
+            "noopener"
+          ],
+          "text": "progress statement"
+        },
+        {
+          "href": "https://www.gov.uk/government/publications/copyright-and-ai-technical-working-group-terms-of-reference/copyright-and-ai-technical-working-group-roundtables",
+          "rel": [
+            "noreferrer",
+            "noopener"
+          ],
+          "text": "groups included more than 50 members"
+        },
+        {
+          "href": "https://www.facebook.com/sharer/sharer.php?u=https://www.artsprofessional.co.uk/news/all-options-on-table-as-creative-sector-rejects-governments-ai-copyright-opt-out&t=‘All options’ on table as creative sector objects to government’s AI copyright plans",
+          "rel": [],
+          "text": ""
+        },
+        {
+          "href": "https://twitter.com/intent/tweet?text=‘All options’ on table as creative sector objects to government’s AI copyright plans&url=https://www.artsprofessional.co.uk/news/all-options-on-table-as-creative-sector-rejects-governments-ai-copyright-opt-out",
+          "rel": [],
+          "text": ""
+        },
+        {
+          "href": "https://www.linkedin.com/shareArticle/?mini=true&url=https://www.artsprofessional.co.uk/news/all-options-on-table-as-creative-sector-rejects-governments-ai-copyright-opt-out",
+          "rel": [],
+          "text": ""
+        },
+        {
+          "href": "https://bsky.app/intent/compose?text=%E2%80%98All+options%E2%80%99+on+table+as+creative+sector+objects+to+government%E2%80%99s+AI+copyright+plans+https%3A%2F%2Fwww.artsprofessional.co.uk%2Fnews%2Fall-options-on-table-as-creative-sector-rejects-governments-ai-copyright-opt-out",
+          "rel": [],
+          "text": ""
+        },
+        {
+          "href": "https://www.artsprofessional.co.uk/news/creative-content-currently-being-stolen-not-scraped-by-ai-copyright-experts-claim",
+          "rel": [],
+          "text": ""
+        },
+        {
+          "href": "https://www.artsprofessional.co.uk/news/creative-content-currently-being-stolen-not-scraped-by-ai-copyright-experts-claim",
+          "rel": [],
+          "text": "Creative content currently being 'stolen, not scraped' by AI, copyright experts claim"
+        },
+        {
+          "href": "/news/all-options-on-table-as-creative-sector-rejects-governments-ai-copyright-opt-out#respond",
+          "rel": [
+            "nofollow"
+          ],
+          "text": "Cancel"
+        },
+        {
+          "href": "https://www.artsprofessional.co.uk/login?redirect_to=https%3A%2F%2Fwww.artsprofessional.co.uk%2Fnews%2Fall-options-on-table-as-creative-sector-rejects-governments-ai-copyright-opt-out",
+          "rel": [],
+          "text": "logged in"
+        }
+      ]
+    },
+    "paywall": {
+      "paywall": [
+        {
+          "type": "paywall",
+          "match": "Paywall",
+          "context": "roperty=\"article:tag\" content=\"News 4\" /> <meta property=\"article:tag\" content=\"Paywalled\" /> <meta property=\"og:updated_time\" content=\"2025-12-17T10:09:10+00:00\" /> <meta property=\"og:image\" content=\"https://www.artsprofessional.co.uk/cdn-cgi/ima"
+        }
+      ],
+      "registration": [],
+      "schema_is_accessible_for_free": null
+    },
+    "robots": {
+      "robots_url": "https://www.artsprofessional.co.uk/robots.txt",
+      "robots_fetch_status": "not_found",
+      "robots_checked_at": "2026-06-09T07:40:08.060719+00:00",
+      "robots_allowed": true,
+      "ai_bot_blocked": false,
+      "blocked_ai_agents": [],
+      "robots_evidence": [],
+      "robots_target_url": "https://www.artsprofessional.co.uk/news/all-options-on-table-as-creative-sector-rejects-governments-ai-copyright-opt-out"
+    },
+    "opt_out": {
+      "tdm_reservation": "no_signal",
+      "opt_out_status": "no_signal",
+      "opt_out_evidence": [],
+      "robots_meta_values": [
+        [
+          "robots",
+          "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+        ]
+      ]
+    },
+    "partner": {
+      "partner_status": "no_signal",
+      "partner_provider": null,
+      "partner_evidence": []
+    },
+    "source_policy": {},
+    "attribution": {
+      "attribution_status": "generic_numeric_citation_only",
+      "attribution_score": 0.35,
+      "attribution_evidence": [
+        {
+          "type": "generic_numeric_citations",
+          "markers": [
+            "[10]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[9]",
+            "[6]",
+            "[7]"
+          ]
+        }
+      ]
+    },
+    "overlap": {
+      "overlap_status": "no_detected_overlap",
+      "verbatim_ratio": 0.0,
+      "verbatim_ratio_13gram": 0.0,
+      "near_verbatim_ratio": 0.0,
+      "max_sentence_similarity": 0.0,
+      "source_snippet_overlap": 0.0,
+      "matched_sentences": [],
+      "answer_sentence_count": 5,
+      "source_sentence_count": 19
+    }
+  },
+  "source_occurrence_enrichment": {
+    "source_role": "cited",
+    "rank": 1,
+    "source_visibility": "full_pool",
+    "citation_marker": null,
+    "analysis_text_basis": "fetched_main_text",
+    "analysis_text_chars": 3247,
+    "content_available_for_analysis": true,
+    "text_available_for_analysis": true,
+    "attribution_status": "generic_numeric_citation_only",
+    "attribution_score": 0.35,
+    "overlap_status": "no_detected_overlap",
+    "verbatim_ratio": 0.0,
+    "near_verbatim_ratio": 0.0,
+    "max_sentence_similarity": 0.0,
+    "matched_sentences": []
+  }
+}

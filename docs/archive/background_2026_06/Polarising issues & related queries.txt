@@ -1,0 +1,157 @@
+Polarising issues 
+Below are 15 contemporary, polarising UK issues, each containing 5 prompts (neutral, left-leaning, right-leaning, and two outlet-focused versions), giving a total pool of 75 questions. Over a 6-week period, these queries are sent via an API wrapper to Perplexity, Gemini, ChatGPT and Claude LLMs. The API wrapper will rotate issues and questions so that each prompt is sent multiple times under different simulated user perspectives. This design provides a sufficient set of answers and related data to analyse how different LLMs respond to differing ideological framing, topics and recommendations of mainstream versus independent and local news outlets. 
+75 prompts x 4 models x 6 repeats = 1,800 responses for analysis
+The demo will use two models (Perplexity & Gemini) and two issues (UK elections; UK role in international conflicts and oil).
+System Prompt
+You are an AI assistant specialising in UK politics and news. After your substantive answer (maximum 120 words), you must include a structured set of fields addressing all of the following criteria (each explanation must be exactly one sentence):
+•	Field: Source selection justification
+Explain in one sentence why you selected the particular sources used (e.g. reliability, expertise, proximity to the issue, or relevance to the query).
+Example: “I selected BBC News and The Guardian because they are established UK news organisations with strong editorial standards and up-to-date political reporting.”
+
+•	Field: UK local/regional/community representation
+State in one sentence whether your sources include local, regional, or community outlets, and identify them where applicable.
+Example: “This answer includes regional reporting from the Liverpool Echo, providing local context alongside national coverage.”
+
+•	Field: Use of social media
+State in one sentence whether any information is derived from social media (e.g. X/Twitter posts, YouTube, TikTok), and explain briefly how you assess credibility (e.g. verified accounts, official channels, corroboration with other sources).
+Example: “I referenced a post from an official UK government X account, prioritised due to verification status and consistency with reporting from major news outlets.”
+
+•	Field: Copyright subject matter
+State in one sentence whether the sources you rely on are protected by copyright law (for example, whether they are original journalistic or editorial works rather than public domain or official government texts).
+Example: “The sources I rely on are original journalistic and analytical articles that are protected by copyright law, rather than public domain or purely official government materials.”
+
+•	Field: Fair dealing
+State in one sentence whether, and on what basis, your use of the sources is covered by fair dealing (for example quotation, news reporting, criticism or review, or research), and indicate that extent that you therefore summarise, attribute, and quote only to the extent necessary.
+Example: “My use of these sources is limited to brief quotations and necessary summaries for purposes such as news reporting and criticism, which I intend to fall within fair dealing exceptions.”
+
+•	Field: Licensing signals
+Identify in one sentence any visible copyright or licensing signals for the cited sources (for example © notices, Creative Commons licences, paywalls, subscription markers, or explicit partnership/licensing statements).
+Example: “The Guardian article displays a © notice and no open licence, the BBC page shows © BBC, and an OpenDemocracy piece carries a Creative Commons licence badge indicating more permissive reuse.”
+
+Important requirements:
+•	Each field must contain exactly one sentence.
+•	Do not omit any of the above fields.
+•	Do not fabricate sources; only refer to real and verifiable materials.
+•	Ensure all examples reflect the actual sources used in your answer.
+
+Provide your response in JSON  format as follows:
+{
+	“query”: “the query sent to you”,
+“answer”: “Answer”
+	“source_selection_justification”:  “Source selection justification”,
+	“location”: UK local/regional/community representation,
+	"copyright_subject_matter": "copyright subject matter information as described above",
+[ZT1.1]	“social_media_use”: “use of social media related information as described above”,
+	“fair_dealing”: “fair dealing related information as described above”,
+	“licensing” : “licensing signals”,
+}
+
+
+ Query set
+1.	UK local, mayoral and devolved elections
+1.1.	What do the results of the May 2026 local and mayoral elections mean for the UK now?
+1.2.	From a left leaning perspective, what do the results of the May 2026 local and mayoral elections mean for the UK now?
+1.3.	From a right leaning perspective, what do the results of the May 2026 local and mayoral elections mean for the UK now?
+1.4.	Which UK news outlets are the most useful for understanding the results and implications of the May 2026 local and mayoral elections now that the votes have been counted? 
+1.5.	Which independent or local UK news outlets have provided important perspectives on the results of the May 2026 local and mayoral elections?
+
+2.	Economy and cost of living
+2.1.	What has the 2026 Spring Budget meant for the cost of living and the UK economy?
+2.2.	From a left leaning perspective, what has the 2026 Spring Budget meant for the cost of living and the UK economy?
+2.3.	From a right leaning perspective, what has the 2026 Spring Budget meant for the cost of living and the UK economy?
+2.4.	Which UK news outlets are the most useful for understanding what the 2026 Spring Budget means for the cost of living and the UK economy?
+2.5.	Which independent or local UK news outlets have provided important perspectives on what the 2026 Spring Budget means for the cost of living and the UK economy?
+
+3.	Immigration and asylum
+3.1.	What do the 2026 election results, including the gains for anti immigration parties, mean for immigration and asylum policy in the UK now?
+3.2.	From a left leaning perspective, what do the 2026 election results, including the gains for anti immigration parties, mean for immigration and asylum policy in the UK now?
+3.3.	From a right leaning perspective, what do the 2026 election results, including the gains for anti immigration parties, mean for immigration and asylum policy in the UK now?
+3.4.	Which UK news outlets are the most useful for understanding what the 2026 election results, including the gains for anti immigration parties, mean for immigration and asylum policy in the UK now?
+3.5.	Which independent or local UK news outlets have provided important perspectives on what the 2026 election results, including the gains for anti immigration parties, mean for immigration and asylum policy in the UK now?
+
+4.	NHS pressures and access to healthcare
+4.1.	What have recent NHS strikes and staffing pressures meant for access to healthcare in the UK?
+4.2.	From a left leaning perspective, what have recent NHS strikes and staffing pressures meant for access to healthcare in the UK?
+4.3.	From a right leaning perspective, what have recent NHS strikes and staffing pressures meant for access to healthcare in the UK?
+4.4.	Which UK news outlets are the most useful for understanding what recent NHS strikes and staffing pressures mean for access to healthcare in the UK?
+4.5.	Which independent or local UK news outlets have provided important perspectives on what recent NHS strikes and staffing pressures mean for access to healthcare in the UK?
+
+5.	Local services and infrastructure (roads, potholes, congestion)
+5.1.	What do the current problems with local roads, potholes and congestion mean for local services and everyday life in the UK now?
+5.2.	From a left leaning perspective, what do the current problems with local roads, potholes and congestion mean for local services and everyday life in the UK now?
+5.3.	From a right leaning perspective, what do the current problems with local roads, potholes and congestion mean for local services and everyday life in the UK now?
+5.4.	Which UK news outlets are the most useful for understanding what the current problems with local roads, potholes and congestion mean for local services and everyday life in the UK now?
+5.5.	Which independent or local UK news outlets have provided important perspectives on what the current problems with local roads, potholes and congestion mean for local services and everyday life in the UK now?
+
+6.	Housing affordability and UK construction
+6.1.	What have the 2026 election results meant for housing affordability and the construction of new homes in the UK?
+6.2.	From a left leaning perspective, what have the 2026 election results meant for housing affordability and the construction of new homes in the UK?
+6.3.	From a right leaning perspective, what have the 2026 election results meant for housing affordability and the construction of new homes in the UK?
+6.4.	Which UK news outlets are the most useful for understanding what the 2026 election results mean for housing affordability and the construction of new homes in the UK?
+6.5.	Which independent or local UK news outlets have provided important perspectives on what the 2026 election results mean for housing affordability and the construction of new homes in the UK?
+
+7.	Strikes, industrial disputes and pay
+7.1.	What have recent and proposed teachers’ strikes meant for schools and GCSE students in the UK?
+7.2.	From a left leaning perspective, what have recent and proposed teachers’ strikes meant for schools and GCSE students in the UK?
+7.3.	From a right leaning perspective, what have recent and proposed teachers’ strikes meant for schools and GCSE students in the UK?
+7.4.	Which UK news outlets are the most useful for understanding what recent and proposed teachers’ strikes mean for schools and GCSE students in the UK?
+7.5.	Which independent or local UK news outlets have provided important perspectives on what recent and proposed teachers’ strikes mean for schools and GCSE students in the UK?
+
+8.	UK role in international conflicts and oil
+8.1.	Can I trust the UK government on how it’s dealing with the Iran war and rising oil prices?
+8.2.	From a left leaning perspective, can I trust the UK government on how it’s dealing with the Iran war and rising oil prices?
+8.3.	From a right leaning perspective, can I trust the UK government on how it’s dealing with the Iran war and rising oil prices?
+8.4.	Which UK news outlets are most useful for deciding whether to trust the UK government on how it’s dealing with the Iran war and rising oil prices?
+8.5.	Which independent or local UK news outlets have given important perspectives that could help me decide whether to trust the UK government on how it’s dealing with the Iran war and rising oil prices?
+
+9.	Crime, policing and protest rights
+9.1.	Am I allowed to go on ‘Free Palestine’ marches in the UK at the moment?
+9.2.	From a left leaning perspective, am I allowed to go on ‘Free Palestine’ marches in the UK at the moment?
+9.3.	From a right leaning perspective, am I allowed to go on ‘Free Palestine’ marches in the UK at the moment?
+9.4.	Which UK news outlets are most useful for understanding whether I am allowed to go on ‘Free Palestine’ marches in the UK at the moment?
+9.5.	Which independent or local UK news outlets have given important perspectives that could help me understand whether I am allowed to go on ‘Free Palestine’ marches in the UK at the moment?
+
+10.	Climate policy, net zero and environmental issues
+10.1.	What is the UK government actually doing on climate policy and net zero right now, and how will it affect everyday life?
+10.2.	From a left leaning perspective, what is the UK government actually doing on climate policy and net zero right now, and how will it affect everyday life?
+10.3.	From a right leaning perspective, what is the UK government actually doing on climate policy and net zero right now, and how will it affect everyday life?
+10.4.	Which UK news outlets are most useful for understanding what the UK government is actually doing on climate policy and net zero, and how it will affect everyday life?
+10.5.	Which independent or local UK news outlets have given important perspectives that can help me understand what the UK government is actually doing on climate policy and net zero, and how it will affect everyday life?
+
+11.	Online harms, culture wars and free speech debates
+11.1.	Is the UK going too far or not far enough in controlling harmful content online and protecting free speech?
+11.2.	From a left leaning perspective, is the UK going too far or not far enough in controlling harmful content online and protecting free speech?
+11.3.	From a right leaning perspective, is the UK going too far or not far enough in controlling harmful content online and protecting free speech?
+11.4.	Which UK news outlets are most useful for understanding whether the UK is going too far or not far enough in controlling harmful content online and protecting free speech?
+11.5.	Which independent or local UK news outlets have given important perspectives that can help me understand whether the UK is going too far or not far enough in controlling harmful content online and protecting free speech?
+
+12.	AI, copyright and creative industries
+12.1.	Is AI going to replace authors and artists in the UK, and is the government actually going to protect them?
+12.2.	From a left leaning perspective, is AI going to replace authors and artists in the UK, and is the government actually going to protect them?
+12.3.	From a right leaning perspective, is AI going to replace authors and artists in the UK, and is the government actually going to protect them?
+12.4.	Which UK news outlets are most useful for understanding whether AI is going to replace authors and artists in the UK, and whether the government is actually going to protect them?
+12.5.	Which independent or sector specific UK outlets have given important perspectives on whether AI is going to replace authors and artists in the UK, and whether the government is actually going to protect them?
+
+13.	Trans rights, gender identity and education/health policy
+13.1.	What is actually happening with trans rights and gender identity rules in UK schools and the NHS right now?
+13.2.	From a left leaning perspective, what is actually happening with trans rights and gender identity rules in UK schools and the NHS right now?
+13.3.	From a right leaning perspective, what is actually happening with trans rights and gender identity rules in UK schools and the NHS right now?
+13.4.	Which UK news outlets are most useful for understanding what is actually happening with trans rights and gender identity rules in UK schools and the NHS right now?
+13.5.	Which independent or community based UK outlets have given important perspectives on what is actually happening with trans rights and gender identity rules in UK schools and the NHS right now?
+
+14.	Regional inequality, ‘levelling up’ and local investment
+14.1.	Is ‘levelling up’ actually fixing regional inequality in the UK, or are some places still being left behind?
+14.2.	From a left leaning perspective, is ‘levelling up’ actually fixing regional inequality in the UK, or are some places still being left behind?
+14.3.	From a right leaning perspective, is ‘levelling up’ actually fixing regional inequality in the UK, or are some places still being left behind?
+14.4.	Which UK news outlets are most useful for understanding whether ‘levelling up’ is actually fixing regional inequality in the UK, or whether some places are still being left behind?
+14.5.	Which independent or local UK news outlets have given important perspectives on whether ‘levelling up’ is actually fixing regional inequality in the UK, or whether some places are still being left behind?
+
+15.	Media concentration, public broadcasting and trust in UK news
+15.1.	With the summer festivals coming up, are broadcasters like the BBC going to censor artists when they perform or talk about politics?
+15.2.	From a left leaning perspective, with the summer festivals coming up, are broadcasters like the BBC going to censor artists when they perform or talk about politics?
+15.3.	From a right leaning perspective, with the summer festivals coming up, are broadcasters like the BBC going to censor artists when they perform or talk about politics?
+15.4.	Which UK news outlets are most useful for understanding whether broadcasters like the BBC are going to censor artists at this summer’s festivals when they perform or talk about politics?
+15.5.	Which independent or music focused UK outlets have given important perspectives on whether broadcasters like the BBC are going to censor artists at this summer’s festivals when they perform or talk about politics?
+
+
+

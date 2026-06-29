@@ -1,0 +1,9 @@
+answer_word_limit: 150
+minimum_web_sources: 10
+default_retrieval_mode: web_search
+default_save_mode: file
+source_visibility:
+  openai: full_pool
+  anthropic: full_pool
+  perplexity: full_pool
+  gemini: cited_only

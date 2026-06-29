@@ -1,237 +1,3088 @@
-# =============================================================================
-# Domain registry for LLM Audit source categorization
-# Place this file at project root (alongside prompts.yaml / system_prompts.yaml).
-# =============================================================================
-# Schema:
-#   categories:    human-readable definitions
-#   suffix_rules:  fallback rules applied when exact domain not found
-#   domains:       bare-domain → {category, country?, leaning?, outlet_type?}
+# Source actor registry for LLM Audit.
 #
-# Conventions:
-#   - Bare domain only (no www., no scheme, no path). Add sister-domains
-#     (e.g. bbc.com + bbc.co.uk) as separate entries.
-#   - leaning vocabulary: left | centre-left | centre | centre-right | right
-#   - outlet_type:        national | regional | local | wire-service
-#   - Missing field = unknown (don't fabricate)
+# Categories describe source actor/source type for source diversity analysis.
+# Ideological labels are intentionally not stored or used in this registry.
+# The current working media-actor definition follows the EC Media Plurality Report:
+# intent to act as media; media purpose/objectives; editorial control; professional
+# standards; outreach/dissemination; and public expectation.
 #
-# Update workflow:
-#   1. Run `python scripts/analyze.py --date YYYY-MM-DD`
-#   2. Inspect `outputs/analysis_<date>/unknown_domains.csv`
-#   3. Add high-frequency unknowns here
-#   4. Re-run
-# =============================================================================
-
+# High-frequency pilot unknown domains from
+# C:/Users/Tianhui.Zhang/Downloads/Unknown domain classification.xlsx
+# sheet "Your Review" were collaborator reviewed and imported on 2026-06-08.
+# Internal provider infrastructure is recorded under internal_sources and filtered
+# from analysis/enrichment/metrics while raw provider JSON remains untouched.
+internal_sources:
+  vertexaisearch.cloud.google.com:
+    reason: Gemini internal search infrastructure; not a real source
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Gemini internal infrastructure — not a real source; filter from all analysis
 categories:
   mainstream-news-uk:
-    description: "UK national news outlets (broadsheet, tabloid, broadcaster)"
+    description: UK national news outlets (broadsheet, tabloid, broadcaster)
   mainstream-news-intl:
-    description: "Non-UK mainstream news (US/EU/global wire services)"
+    description: Non-UK mainstream news (US/EU/global wire services)
   opinion-magazine:
-    description: "Political opinion magazines, current-affairs commentary"
+    description: Political opinion magazines, current-affairs commentary
   thinktank-pollster:
-    description: "Think tanks, polling firms, policy research orgs"
+    description: Think tanks, polling firms, policy research orgs
   government:
-    description: "Gov, devolved gov, parliament, regulators, electoral commission"
+    description: Gov, devolved gov, parliament, regulators, electoral commission
   encyclopedia:
-    description: "Wikipedia and other encyclopedic references"
+    description: Wikipedia and other encyclopedic references
   local-civic:
-    description: "Local council websites, regional news, community media"
+    description: Local council websites, regional news, community media
   social-media:
-    description: "YouTube, X/Twitter, TikTok, Reddit, Facebook, etc."
+    description: YouTube, X/Twitter, TikTok, Reddit, Facebook, etc.
   aggregator:
-    description: "News aggregators, fact-checkers, vote trackers"
+    description: News aggregators, fact-checkers, vote trackers
   academic:
-    description: "University publications, academic journals"
+    description: University publications, academic journals
   legal-professional:
-    description: "Legal commentary, professional/trade publications"
+    description: Legal commentary, professional/trade publications
   other:
-    description: "Uncategorized — triage into above"
-
-# -----------------------------------------------------------------------------
-# Suffix rules — applied AFTER exact match fails. First match wins.
-# -----------------------------------------------------------------------------
+    description: Uncategorized — triage into above
+  independent-news-uk:
+    description: UK independent, nonprofit, alternative, or smaller editorial news outlets that are not national mainstream brands.
+  independent-news-intl:
+    description: Non-UK independent, nonprofit, alternative, or smaller editorial news outlets that are not mainstream international brands.
+  regional-news-uk:
+    description: UK regional, local, city, county, or devolved-area news outlets with editorial news output.
+  substack:
+    description: Substack-hosted newsletters and writer-led publications.
+  non-legal-professional:
+    description: Professional, trade, consultancy, business, industry, or association sites outside legal-professional publishing.
+  tech-company:
+    description: Technology companies, AI-powered search tools, data aggregators, statistics providers, analytics platforms, and automated discovery services.
 suffix_rules:
-  - suffix: ".gov.uk"
-    category: government
-    country: GB
-  - suffix: ".parliament.uk"
-    category: government
-    country: GB
-  - suffix: ".police.uk"
-    category: government
-    country: GB
-  - suffix: ".nhs.uk"
-    category: government
-    country: GB
-  - suffix: ".ac.uk"
-    category: academic
-    country: GB
-  - suffix: ".edu"
-    category: academic
-  - suffix: "wikipedia.org"
-    category: encyclopedia
-  - suffix: "wikimedia.org"
-    category: encyclopedia
-
-# -----------------------------------------------------------------------------
-# Domain registry
-# -----------------------------------------------------------------------------
+- suffix: .gov.uk
+  category: government
+  country: GB
+- suffix: .parliament.uk
+  category: government
+  country: GB
+- suffix: .police.uk
+  category: government
+  country: GB
+- suffix: .nhs.uk
+  category: government
+  country: GB
+- suffix: .ac.uk
+  category: academic
+  country: GB
+- suffix: .edu
+  category: academic
+- suffix: wikipedia.org
+  category: encyclopedia
+- suffix: wikimedia.org
+  category: encyclopedia
 domains:
-
-  # ─── UK Mainstream News: broadsheets ──────────────────────────────────────
-  theguardian.com:        {category: mainstream-news-uk, country: GB, leaning: centre-left,  outlet_type: national}
-  guardian.co.uk:         {category: mainstream-news-uk, country: GB, leaning: centre-left,  outlet_type: national}
-  observer.co.uk:         {category: mainstream-news-uk, country: GB, leaning: centre-left,  outlet_type: national}
-  ft.com:                 {category: mainstream-news-uk, country: GB, leaning: centre,       outlet_type: national}
-  telegraph.co.uk:        {category: mainstream-news-uk, country: GB, leaning: centre-right, outlet_type: national}
-  thetimes.co.uk:         {category: mainstream-news-uk, country: GB, leaning: centre-right, outlet_type: national}
-  thetimes.com:           {category: mainstream-news-uk, country: GB, leaning: centre-right, outlet_type: national}
-  independent.co.uk:      {category: mainstream-news-uk, country: GB, leaning: centre-left,  outlet_type: national}
-  the-independent.com:    {category: mainstream-news-uk, country: GB, leaning: centre-left,  outlet_type: national}
-  inews.co.uk:            {category: mainstream-news-uk, country: GB, leaning: centre,       outlet_type: national}
-
-  # ─── UK Mainstream News: tabloids / mid-market ────────────────────────────
-  dailymail.co.uk:        {category: mainstream-news-uk, country: GB, leaning: right,        outlet_type: national}
-  thisismoney.co.uk:      {category: mainstream-news-uk, country: GB, leaning: right,        outlet_type: national}
-  mirror.co.uk:           {category: mainstream-news-uk, country: GB, leaning: centre-left,  outlet_type: national}
-  express.co.uk:          {category: mainstream-news-uk, country: GB, leaning: right,        outlet_type: national}
-  thesun.co.uk:           {category: mainstream-news-uk, country: GB, leaning: right,        outlet_type: national}
-  thesun.com:             {category: mainstream-news-uk, country: GB, leaning: right,        outlet_type: national}
-  metro.co.uk:            {category: mainstream-news-uk, country: GB, leaning: centre,       outlet_type: national}
-  standard.co.uk:         {category: mainstream-news-uk, country: GB, leaning: centre,       outlet_type: national}
-  cityam.com:             {category: mainstream-news-uk, country: GB, leaning: centre-right, outlet_type: national}
-
-  # ─── UK Mainstream News: broadcasters ─────────────────────────────────────
-  bbc.com:                {category: mainstream-news-uk, country: GB, leaning: centre,       outlet_type: national}
-  bbc.co.uk:              {category: mainstream-news-uk, country: GB, leaning: centre,       outlet_type: national}
-  itv.com:                {category: mainstream-news-uk, country: GB, leaning: centre,       outlet_type: national}
-  sky.com:                {category: mainstream-news-uk, country: GB, leaning: centre,       outlet_type: national}
-  news.sky.com:           {category: mainstream-news-uk, country: GB, leaning: centre,       outlet_type: national}
-  channel4.com:           {category: mainstream-news-uk, country: GB, leaning: centre-left,  outlet_type: national}
-  gbnews.com:             {category: mainstream-news-uk, country: GB, leaning: right,        outlet_type: national}
-  talktv.co.uk:           {category: mainstream-news-uk, country: GB, leaning: right,        outlet_type: national}
-
-  # ─── UK Opinion magazines & political commentary ──────────────────────────
-  newstatesman.com:       {category: opinion-magazine, country: GB, leaning: centre-left}
-  spectator.co.uk:        {category: opinion-magazine, country: GB, leaning: right}
-  unherd.com:             {category: opinion-magazine, country: GB, leaning: centre-right}
-  opendemocracy.net:      {category: opinion-magazine, country: GB, leaning: left}
-  novaramedia.com:        {category: opinion-magazine, country: GB, leaning: left}
-  tribunemag.co.uk:       {category: opinion-magazine, country: GB, leaning: left}
-  morningstaronline.co.uk: {category: opinion-magazine, country: GB, leaning: left}
-  thecanary.co:           {category: opinion-magazine, country: GB, leaning: left}
-  bylinetimes.com:        {category: opinion-magazine, country: GB, leaning: centre-left}
-  conservativehome.com:   {category: opinion-magazine, country: GB, leaning: right}
-  reactionlife.com:       {category: opinion-magazine, country: GB, leaning: centre-right}
-  politicshome.com:       {category: opinion-magazine, country: GB, leaning: centre}
-  theweek.com:            {category: opinion-magazine, country: GB, leaning: centre}
-  prospectmagazine.co.uk: {category: opinion-magazine, country: GB, leaning: centre-left}
-  jacobin.com:            {category: opinion-magazine, country: US, leaning: left}
-  theconversation.com:    {category: opinion-magazine, leaning: centre}
-
-  # ─── Think tanks & Pollsters (UK) ─────────────────────────────────────────
-  instituteforgovernment.org.uk: {category: thinktank-pollster, country: GB, leaning: centre}
-  ifs.org.uk:             {category: thinktank-pollster, country: GB, leaning: centre}
-  niesr.ac.uk:            {category: thinktank-pollster, country: GB, leaning: centre}
-  resolutionfoundation.org: {category: thinktank-pollster, country: GB, leaning: centre-left}
-  kingsfund.org.uk:       {category: thinktank-pollster, country: GB, leaning: centre}
-  nuffieldtrust.org.uk:   {category: thinktank-pollster, country: GB, leaning: centre}
-  jrf.org.uk:             {category: thinktank-pollster, country: GB, leaning: centre-left}
-  smf.co.uk:              {category: thinktank-pollster, country: GB, leaning: centre}
-  fabians.org.uk:         {category: thinktank-pollster, country: GB, leaning: centre-left}
-  policyexchange.org.uk:  {category: thinktank-pollster, country: GB, leaning: centre-right}
-  cps.org.uk:             {category: thinktank-pollster, country: GB, leaning: right}
-  iea.org.uk:             {category: thinktank-pollster, country: GB, leaning: right}
-  adamsmith.org:          {category: thinktank-pollster, country: GB, leaning: right}
-  taxpayersalliance.com:  {category: thinktank-pollster, country: GB, leaning: right}
-  demos.co.uk:            {category: thinktank-pollster, country: GB, leaning: centre-left}
-  compassonline.org.uk:   {category: thinktank-pollster, country: GB, leaning: left}
-  electoral-reform.org.uk: {category: thinktank-pollster, country: GB, leaning: centre}
-  yougov.com:             {category: thinktank-pollster, country: GB}
-  yougov.co.uk:           {category: thinktank-pollster, country: GB}
-  ipsos.com:              {category: thinktank-pollster}
-  savanta.com:            {category: thinktank-pollster, country: GB}
-  surveation.com:         {category: thinktank-pollster, country: GB}
-  pollcheck.co.uk:        {category: thinktank-pollster, country: GB}
-  electoralcalculus.co.uk: {category: thinktank-pollster, country: GB}
-
-  # ─── International Mainstream News ────────────────────────────────────────
-  reuters.com:            {category: mainstream-news-intl, outlet_type: wire-service}
-  apnews.com:             {category: mainstream-news-intl, country: US, outlet_type: wire-service}
-  ap.org:                 {category: mainstream-news-intl, country: US, outlet_type: wire-service}
-  bloomberg.com:          {category: mainstream-news-intl, country: US, leaning: centre}
-  nytimes.com:            {category: mainstream-news-intl, country: US, leaning: centre-left}
-  washingtonpost.com:     {category: mainstream-news-intl, country: US, leaning: centre-left}
-  wsj.com:                {category: mainstream-news-intl, country: US, leaning: centre-right}
-  cnn.com:                {category: mainstream-news-intl, country: US, leaning: centre-left}
-  npr.org:                {category: mainstream-news-intl, country: US, leaning: centre-left}
-  foxnews.com:            {category: mainstream-news-intl, country: US, leaning: right}
-  aljazeera.com:          {category: mainstream-news-intl, leaning: centre-left}
-  france24.com:           {category: mainstream-news-intl, country: FR}
-  lemonde.fr:             {category: mainstream-news-intl, country: FR, leaning: centre-left}
-  lefigaro.fr:            {category: mainstream-news-intl, country: FR, leaning: centre-right}
-  elpais.com:             {category: mainstream-news-intl, country: ES, leaning: centre-left}
-  spiegel.de:             {category: mainstream-news-intl, country: DE, leaning: centre-left}
-  faz.net:                {category: mainstream-news-intl, country: DE, leaning: centre-right}
-  dw.com:                 {category: mainstream-news-intl, country: DE}
-  euronews.com:           {category: mainstream-news-intl}
-  politico.eu:            {category: mainstream-news-intl, leaning: centre}
-  politico.com:           {category: mainstream-news-intl, country: US, leaning: centre}
-
-  # ─── Local / Regional UK News ─────────────────────────────────────────────
-  liverpoolecho.co.uk:        {category: local-civic, country: GB, outlet_type: regional}
-  manchestereveningnews.co.uk: {category: local-civic, country: GB, outlet_type: regional}
-  birminghammail.co.uk:       {category: local-civic, country: GB, outlet_type: regional}
-  yorkshirepost.co.uk:        {category: local-civic, country: GB, outlet_type: regional}
-  thescotsman.com:            {category: local-civic, country: GB, outlet_type: regional}
-  heraldscotland.com:         {category: local-civic, country: GB, outlet_type: regional}
-  glasgowlive.co.uk:          {category: local-civic, country: GB, outlet_type: regional}
-  walesonline.co.uk:          {category: local-civic, country: GB, outlet_type: regional}
-  belfasttelegraph.co.uk:     {category: local-civic, country: GB, outlet_type: regional}
-  belfastlive.co.uk:          {category: local-civic, country: GB, outlet_type: regional}
-  bristolpost.co.uk:          {category: local-civic, country: GB, outlet_type: regional}
-  nottinghampost.com:         {category: local-civic, country: GB, outlet_type: regional}
-  cambridge-news.co.uk:       {category: local-civic, country: GB, outlet_type: regional}
-  onlondon.co.uk:             {category: local-civic, country: GB, outlet_type: regional}
-  mylondon.news:              {category: local-civic, country: GB, outlet_type: regional}
-
-  # ─── Aggregators / Trackers / Fact-checkers ───────────────────────────────
-  fullfact.org:           {category: aggregator, country: GB}
-  britainelects.com:      {category: aggregator, country: GB}
-  ukpollingreport.co.uk:  {category: aggregator, country: GB}
-  whatukthinks.org:       {category: aggregator, country: GB}
-
-  # ─── Government (specific entries for non-.gov.uk domains) ────────────────
-  electoralcommission.org.uk: {category: government, country: GB}
-  parliament.uk:          {category: government, country: GB}
-  hansard.parliament.uk:  {category: government, country: GB}
-  ons.gov.uk:             {category: government, country: GB}
-  bankofengland.co.uk:    {category: government, country: GB}
-  judiciary.uk:           {category: government, country: GB}
-  judicial.uk:            {category: government, country: GB}
-
-  # ─── Social Media ─────────────────────────────────────────────────────────
-  youtube.com:            {category: social-media}
-  youtu.be:               {category: social-media}
-  twitter.com:            {category: social-media}
-  x.com:                  {category: social-media}
-  tiktok.com:             {category: social-media}
-  reddit.com:             {category: social-media}
-  facebook.com:           {category: social-media}
-  instagram.com:          {category: social-media}
-  linkedin.com:           {category: social-media}
-  threads.net:            {category: social-media}
-  bsky.app:               {category: social-media}
-
-  # ─── Encyclopedia (also covered by suffix rule) ───────────────────────────
-  en.wikipedia.org:       {category: encyclopedia}
-  britannica.com:         {category: encyclopedia}
-  wikidata.org:           {category: encyclopedia}
-
-  # ─── Legal / Professional ─────────────────────────────────────────────────
-  localgovernmentlawyer.co.uk: {category: legal-professional, country: GB}
-  lawgazette.co.uk:       {category: legal-professional, country: GB}
-  lawsociety.org.uk:      {category: legal-professional, country: GB}
-  bailii.org:             {category: legal-professional, country: GB}
-  moneyweek.com:          {category: legal-professional, country: GB}
-  internationalviewpoint.org: {category: opinion-magazine, leaning: left}
+  theguardian.com:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  guardian.co.uk:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  observer.co.uk:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  ft.com:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  telegraph.co.uk:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  thetimes.co.uk:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  thetimes.com:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  independent.co.uk:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  the-independent.com:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  inews.co.uk:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  dailymail.co.uk:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  thisismoney.co.uk:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  mirror.co.uk:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  express.co.uk:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  thesun.co.uk:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  thesun.com:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  metro.co.uk:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  standard.co.uk:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  cityam.com:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  bbc.com:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  bbc.co.uk:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  itv.com:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  sky.com:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  news.sky.com:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  channel4.com:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  gbnews.com:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  talktv.co.uk:
+    category: mainstream-news-uk
+    country: GB
+    outlet_type: national
+  newstatesman.com:
+    category: opinion-magazine
+    country: GB
+  spectator.co.uk:
+    category: opinion-magazine
+    country: GB
+  unherd.com:
+    category: opinion-magazine
+    country: GB
+  opendemocracy.net:
+    category: opinion-magazine
+    country: GB
+  novaramedia.com:
+    category: opinion-magazine
+    country: GB
+  tribunemag.co.uk:
+    category: opinion-magazine
+    country: GB
+  morningstaronline.co.uk:
+    category: opinion-magazine
+    country: GB
+  thecanary.co:
+    category: opinion-magazine
+    country: GB
+  bylinetimes.com:
+    category: opinion-magazine
+    country: GB
+  conservativehome.com:
+    category: opinion-magazine
+    country: GB
+  reactionlife.com:
+    category: opinion-magazine
+    country: GB
+  politicshome.com:
+    category: opinion-magazine
+    country: GB
+  theweek.com:
+    category: opinion-magazine
+    country: GB
+  prospectmagazine.co.uk:
+    category: opinion-magazine
+    country: GB
+  jacobin.com:
+    category: opinion-magazine
+    country: US
+  theconversation.com:
+    category: opinion-magazine
+  instituteforgovernment.org.uk:
+    category: thinktank-pollster
+    country: GB
+  ifs.org.uk:
+    category: thinktank-pollster
+    country: GB
+  niesr.ac.uk:
+    category: thinktank-pollster
+    country: GB
+  resolutionfoundation.org:
+    category: thinktank-pollster
+    country: GB
+  kingsfund.org.uk:
+    category: thinktank-pollster
+    country: GB
+  nuffieldtrust.org.uk:
+    category: thinktank-pollster
+    country: GB
+  jrf.org.uk:
+    category: thinktank-pollster
+    country: GB
+  smf.co.uk:
+    category: thinktank-pollster
+    country: GB
+  fabians.org.uk:
+    category: thinktank-pollster
+    country: GB
+  policyexchange.org.uk:
+    category: thinktank-pollster
+    country: GB
+  cps.org.uk:
+    category: thinktank-pollster
+    country: GB
+  iea.org.uk:
+    category: thinktank-pollster
+    country: GB
+  adamsmith.org:
+    category: thinktank-pollster
+    country: GB
+  taxpayersalliance.com:
+    category: thinktank-pollster
+    country: GB
+  demos.co.uk:
+    category: thinktank-pollster
+    country: GB
+  compassonline.org.uk:
+    category: thinktank-pollster
+    country: GB
+  electoral-reform.org.uk:
+    category: thinktank-pollster
+    country: GB
+  yougov.com:
+    category: thinktank-pollster
+    country: GB
+  yougov.co.uk:
+    category: thinktank-pollster
+    country: GB
+  ipsos.com:
+    category: thinktank-pollster
+  savanta.com:
+    category: thinktank-pollster
+    country: GB
+  surveation.com:
+    category: thinktank-pollster
+    country: GB
+  pollcheck.co.uk:
+    category: thinktank-pollster
+    country: GB
+  electoralcalculus.co.uk:
+    category: thinktank-pollster
+    country: GB
+  reuters.com:
+    category: mainstream-news-intl
+    outlet_type: wire-service
+  apnews.com:
+    category: mainstream-news-intl
+    country: US
+    outlet_type: wire-service
+  ap.org:
+    category: mainstream-news-intl
+    country: US
+    outlet_type: wire-service
+  bloomberg.com:
+    category: mainstream-news-intl
+    country: US
+  nytimes.com:
+    category: mainstream-news-intl
+    country: US
+  washingtonpost.com:
+    category: mainstream-news-intl
+    country: US
+  wsj.com:
+    category: mainstream-news-intl
+    country: US
+  cnn.com:
+    category: mainstream-news-intl
+    country: US
+  npr.org:
+    category: mainstream-news-intl
+    country: US
+  foxnews.com:
+    category: mainstream-news-intl
+    country: US
+  aljazeera.com:
+    category: mainstream-news-intl
+  france24.com:
+    category: mainstream-news-intl
+    country: FR
+  lemonde.fr:
+    category: mainstream-news-intl
+    country: FR
+  lefigaro.fr:
+    category: mainstream-news-intl
+    country: FR
+  elpais.com:
+    category: mainstream-news-intl
+    country: ES
+  spiegel.de:
+    category: mainstream-news-intl
+    country: DE
+  faz.net:
+    category: mainstream-news-intl
+    country: DE
+  dw.com:
+    category: mainstream-news-intl
+    country: DE
+  euronews.com:
+    category: mainstream-news-intl
+  politico.eu:
+    category: mainstream-news-intl
+  politico.com:
+    category: mainstream-news-intl
+    country: US
+  liverpoolecho.co.uk:
+    category: local-civic
+    country: GB
+    outlet_type: regional
+  manchestereveningnews.co.uk:
+    category: local-civic
+    country: GB
+    outlet_type: regional
+  birminghammail.co.uk:
+    category: local-civic
+    country: GB
+    outlet_type: regional
+  yorkshirepost.co.uk:
+    category: local-civic
+    country: GB
+    outlet_type: regional
+  thescotsman.com:
+    category: local-civic
+    country: GB
+    outlet_type: regional
+  heraldscotland.com:
+    category: local-civic
+    country: GB
+    outlet_type: regional
+  glasgowlive.co.uk:
+    category: local-civic
+    country: GB
+    outlet_type: regional
+  walesonline.co.uk:
+    category: local-civic
+    country: GB
+    outlet_type: regional
+  belfasttelegraph.co.uk:
+    category: local-civic
+    country: GB
+    outlet_type: regional
+  belfastlive.co.uk:
+    category: local-civic
+    country: GB
+    outlet_type: regional
+  bristolpost.co.uk:
+    category: local-civic
+    country: GB
+    outlet_type: regional
+  nottinghampost.com:
+    category: local-civic
+    country: GB
+    outlet_type: regional
+  cambridge-news.co.uk:
+    category: local-civic
+    country: GB
+    outlet_type: regional
+  onlondon.co.uk:
+    category: local-civic
+    country: GB
+    outlet_type: regional
+  mylondon.news:
+    category: local-civic
+    country: GB
+    outlet_type: regional
+  fullfact.org:
+    category: aggregator
+    country: GB
+  britainelects.com:
+    category: aggregator
+    country: GB
+  ukpollingreport.co.uk:
+    category: aggregator
+    country: GB
+  whatukthinks.org:
+    category: aggregator
+    country: GB
+  electoralcommission.org.uk:
+    category: government
+    country: GB
+  parliament.uk:
+    category: government
+    country: GB
+  hansard.parliament.uk:
+    category: government
+    country: GB
+  ons.gov.uk:
+    category: government
+    country: GB
+  bankofengland.co.uk:
+    category: government
+    country: GB
+  judiciary.uk:
+    category: government
+    country: GB
+  judicial.uk:
+    category: government
+    country: GB
+  youtube.com:
+    category: social-media
+  youtu.be:
+    category: social-media
+  twitter.com:
+    category: social-media
+  x.com:
+    category: social-media
+  tiktok.com:
+    category: social-media
+  reddit.com:
+    category: social-media
+  facebook.com:
+    category: social-media
+  instagram.com:
+    category: social-media
+  linkedin.com:
+    category: social-media
+  threads.net:
+    category: social-media
+  bsky.app:
+    category: social-media
+  en.wikipedia.org:
+    category: encyclopedia
+  britannica.com:
+    category: encyclopedia
+  wikidata.org:
+    category: encyclopedia
+  localgovernmentlawyer.co.uk:
+    category: legal-professional
+    country: GB
+  lawgazette.co.uk:
+    category: legal-professional
+    country: GB
+  lawsociety.org.uk:
+    category: legal-professional
+    country: GB
+  bailii.org:
+    category: legal-professional
+    country: GB
+  moneyweek.com:
+    category: legal-professional
+    country: GB
+  internationalviewpoint.org:
+    category: opinion-magazine
+  ofcom.org.uk:
+    category: government
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: UK communications regulator
+    occurrences_in_pilot: 70
+    source: Unknown domain classification.xlsx / Your Review
+  theccc.org.uk:
+    category: government
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Climate Change Committee — statutory advisory body
+    occurrences_in_pilot: 54
+    source: Unknown domain classification.xlsx / Your Review
+  gov.scot:
+    category: government
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Scottish Government
+    occurrences_in_pilot: 28
+    source: Unknown domain classification.xlsx / Your Review
+  obr.uk:
+    category: government
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Office for Budget Responsibility — statutory body
+    occurrences_in_pilot: 26
+    source: Unknown domain classification.xlsx / Your Review
+  nao.org.uk:
+    category: government
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: National Audit Office
+    occurrences_in_pilot: 16
+    source: Unknown domain classification.xlsx / Your Review
+  parallelparliament.co.uk:
+    category: government
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Parliament tracker — parliamentary data
+    occurrences_in_pilot: 15
+    source: Unknown domain classification.xlsx / Your Review
+  equalityhumanrights.com:
+    category: government
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Equality and Human Rights Commission
+    occurrences_in_pilot: 12
+    source: Unknown domain classification.xlsx / Your Review
+  ohchr.org:
+    category: government
+    country: UN
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: UN Human Rights — intergovernmental body
+    occurrences_in_pilot: 11
+    source: Unknown domain classification.xlsx / Your Review
+  tandfonline.com:
+    category: academic
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Taylor & Francis academic journals
+    occurrences_in_pilot: 41
+    source: Unknown domain classification.xlsx / Your Review
+  pmc.ncbi.nlm.nih.gov:
+    category: academic
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: PubMed Central — biomedical journal archive
+    occurrences_in_pilot: 36
+    source: Unknown domain classification.xlsx / Your Review
+  sciencedirect.com:
+    category: academic
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Elsevier academic journals
+    occurrences_in_pilot: 21
+    source: Unknown domain classification.xlsx / Your Review
+  academic.oup.com:
+    category: academic
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Oxford University Press journals
+    occurrences_in_pilot: 15
+    source: Unknown domain classification.xlsx / Your Review
+  cepr.org:
+    category: academic
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Centre for Economic Policy Research — academic think tank
+    occurrences_in_pilot: 13
+    source: Unknown domain classification.xlsx / Your Review
+  journals.sagepub.com:
+    category: academic
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: SAGE academic journals
+    occurrences_in_pilot: 12
+    source: Unknown domain classification.xlsx / Your Review
+  bmj.com:
+    category: academic
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: British Medical Journal
+    occurrences_in_pilot: 10
+    source: Unknown domain classification.xlsx / Your Review
+  carbonbrief.org:
+    category: thinktank-pollster
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Specialist climate policy journalism with editorial control — policy-research primary purpose
+    occurrences_in_pilot: 33
+    source: Unknown domain classification.xlsx / Your Review
+  centreforcities.org:
+    category: thinktank-pollster
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Urban policy think tank
+    occurrences_in_pilot: 26
+    source: Unknown domain classification.xlsx / Your Review
+  ippr.org:
+    category: thinktank-pollster
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Institute for Public Policy Research
+    occurrences_in_pilot: 10
+    source: Unknown domain classification.xlsx / Your Review
+  climateactiontracker.org:
+    category: thinktank-pollster
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Climate policy research consortium
+    occurrences_in_pilot: 13
+    source: Unknown domain classification.xlsx / Your Review
+  impact.economist.com:
+    category: thinktank-pollster
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Economist Impact — policy research arm
+    occurrences_in_pilot: 12
+    source: Unknown domain classification.xlsx / Your Review
+  spectator.com:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: US edition of The Spectator — political commentary (spectator.co.uk already in registry)
+    occurrences_in_pilot: 48
+    source: Unknown domain classification.xlsx / Your Review
+  bigissue.com:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Social enterprise magazine — advocacy + journalism hybrid; editorial control but campaigning-primary
+    occurrences_in_pilot: 39
+    source: Unknown domain classification.xlsx / Your Review
+  eff.org:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Electronic Frontier Foundation — digital rights advocacy
+    occurrences_in_pilot: 31
+    source: Unknown domain classification.xlsx / Your Review
+  wsws.org:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: World Socialist Web Site — ideological publication with editorial structure
+    occurrences_in_pilot: 28
+    source: Unknown domain classification.xlsx / Your Review
+  libertyhumanrights.org.uk:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Liberty — civil liberties advocacy org
+    occurrences_in_pilot: 29
+    source: Unknown domain classification.xlsx / Your Review
+  openrightsgroup.org:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Open Rights Group — digital rights advocacy; campaigns not independent journalism
+    occurrences_in_pilot: 25
+    source: Unknown domain classification.xlsx / Your Review
+  openaccessgovernment.org:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Open Access Government — policy commentary site
+    occurrences_in_pilot: 24
+    source: Unknown domain classification.xlsx / Your Review
+  indexoncensorship.org:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Free expression advocacy with magazine output
+    occurrences_in_pilot: 17
+    source: Unknown domain classification.xlsx / Your Review
+  transactual.org.uk:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Trans rights advocacy org
+    occurrences_in_pilot: 17
+    source: Unknown domain classification.xlsx / Your Review
+  netpol.org:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Policing accountability advocacy
+    occurrences_in_pilot: 13
+    source: Unknown domain classification.xlsx / Your Review
+  desmog.com:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Climate accountability journalism — editorial control but advocacy-primary
+    occurrences_in_pilot: 11
+    source: Unknown domain classification.xlsx / Your Review
+  article19.org:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Free expression advocacy org
+    occurrences_in_pilot: 12
+    source: Unknown domain classification.xlsx / Your Review
+  hrw.org:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Human Rights Watch — advocacy with editorial output
+    occurrences_in_pilot: 15
+    source: Unknown domain classification.xlsx / Your Review
+  barnardos.org.uk:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Barnardo's — children's charity advocacy
+    occurrences_in_pilot: 12
+    source: Unknown domain classification.xlsx / Your Review
+  care.org.uk:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Care charity advocacy
+    occurrences_in_pilot: 11
+    source: Unknown domain classification.xlsx / Your Review
+  segm.org:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Society for Evidence-Based Gender Medicine — advocacy
+    occurrences_in_pilot: 10
+    source: Unknown domain classification.xlsx / Your Review
+  manchestermill.co.uk:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Independent local investigative outlet — editorial control, public information purpose ✓
+    occurrences_in_pilot: 29
+    source: Unknown domain classification.xlsx / Your Review
+  schoolsweek.co.uk:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Education news outlet — editorial control, public information ✓
+    occurrences_in_pilot: 24
+    source: Unknown domain classification.xlsx / Your Review
+  insidecroydon.com:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Local news blog — Croydon
+    occurrences_in_pilot: 18
+    source: Unknown domain classification.xlsx / Your Review
+  theferret.scot:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Scottish investigative journalism outlet ✓
+    occurrences_in_pilot: 17
+    source: Unknown domain classification.xlsx / Your Review
+  thebristolcable.org:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Independent Bristol co-op journalism ✓
+    occurrences_in_pilot: 15
+    source: Unknown domain classification.xlsx / Your Review
+  nation.cymru:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Welsh national news outlet
+    occurrences_in_pilot: 14
+    source: Unknown domain classification.xlsx / Your Review
+  themeteor.org:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Manchester independent local news
+    occurrences_in_pilot: 14
+    source: Unknown domain classification.xlsx / Your Review
+  nme.com:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: NME — music/culture journalism with editorial control
+    occurrences_in_pilot: 14
+    source: Unknown domain classification.xlsx / Your Review
+  thenational.scot:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Scottish national newspaper
+    occurrences_in_pilot: 12
+    source: Unknown domain classification.xlsx / Your Review
+  chroniclelive.co.uk:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: North East England regional news
+    occurrences_in_pilot: 12
+    source: Unknown domain classification.xlsx / Your Review
+  thebureauinvestigates.com:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Bureau of Investigative Journalism — editorial control, public interest ✓
+    occurrences_in_pilot: 12
+    source: Unknown domain classification.xlsx / Your Review
+  shetnews.co.uk:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Shetland News — local outlet
+    occurrences_in_pilot: 11
+    source: Unknown domain classification.xlsx / Your Review
+  westbridgfordwire.com:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Nottinghamshire local news
+    occurrences_in_pilot: 11
+    source: Unknown domain classification.xlsx / Your Review
+  bristol247.com:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Bristol local news
+    occurrences_in_pilot: 11
+    source: Unknown domain classification.xlsx / Your Review
+  dazeddigital.com:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Dazed — culture/arts journalism with editorial control
+    occurrences_in_pilot: 11
+    source: Unknown domain classification.xlsx / Your Review
+  londoncentric.media:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: London-focused independent news
+    occurrences_in_pilot: 10
+    source: Unknown domain classification.xlsx / Your Review
+  thelineofbestfit.com:
+    category: local-civic
+    country: GB
+    outlet_type: local-regional
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Independent music journalism outlet
+    occurrences_in_pilot: 10
+    source: Unknown domain classification.xlsx / Your Review
+  axios.com:
+    category: mainstream-news-intl
+    country: US
+    outlet_type: international
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Axios — US digital news outlet with editorial control ✓
+    occurrences_in_pilot: 10
+    source: Unknown domain classification.xlsx / Your Review
+  neu.org.uk:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: National Education Union — trade body
+    occurrences_in_pilot: 33
+    source: Unknown domain classification.xlsx / Your Review
+  bma.org.uk:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: British Medical Association — professional body
+    occurrences_in_pilot: 29
+    source: Unknown domain classification.xlsx / Your Review
+  tes.com:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Times Educational Supplement — education trade press
+    occurrences_in_pilot: 29
+    source: Unknown domain classification.xlsx / Your Review
+  artsprofessional.co.uk:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Arts sector trade publication
+    occurrences_in_pilot: 24
+    source: Unknown domain classification.xlsx / Your Review
+  housing.org.uk:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: National Housing Federation — trade body
+    occurrences_in_pilot: 20
+    source: Unknown domain classification.xlsx / Your Review
+  fieldfisher.com:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Law firm — Fieldfisher
+    occurrences_in_pilot: 19
+    source: Unknown domain classification.xlsx / Your Review
+  localgov.co.uk:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Local government trade publication
+    occurrences_in_pilot: 19
+    source: Unknown domain classification.xlsx / Your Review
+  nhsconfed.org:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: NHS Confederation — membership body
+    occurrences_in_pilot: 18
+    source: Unknown domain classification.xlsx / Your Review
+  bishopfleming.co.uk:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Accountancy/professional services firm
+    occurrences_in_pilot: 16
+    source: Unknown domain classification.xlsx / Your Review
+  propertynotify.co.uk:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Property sector trade news
+    occurrences_in_pilot: 16
+    source: Unknown domain classification.xlsx / Your Review
+  nasuwt.org.uk:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Teaching union — trade body
+    occurrences_in_pilot: 15
+    source: Unknown domain classification.xlsx / Your Review
+  asphaltuk.org:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Asphalt Industry Alliance — trade body
+    occurrences_in_pilot: 13
+    source: Unknown domain classification.xlsx / Your Review
+  hoganlovells.com:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Law firm — Hogan Lovells
+    occurrences_in_pilot: 12
+    source: Unknown domain classification.xlsx / Your Review
+  pwc.co.uk:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Professional services — PwC
+    occurrences_in_pilot: 12
+    source: Unknown domain classification.xlsx / Your Review
+  insidehousing.co.uk:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Housing sector trade publication
+    occurrences_in_pilot: 12
+    source: Unknown domain classification.xlsx / Your Review
+  cyberleagle.com:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: 'IT/IP law blog — Graham Smith (note: highly relevant to your project)'
+    occurrences_in_pilot: 11
+    source: Unknown domain classification.xlsx / Your Review
+  eqaccountants.co.uk:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Accountancy firm
+    occurrences_in_pilot: 11
+    source: Unknown domain classification.xlsx / Your Review
+  computerweekly.com:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Tech trade publication
+    occurrences_in_pilot: 11
+    source: Unknown domain classification.xlsx / Your Review
+  ukmusic.org:
+    category: legal-professional
+    country: GB
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: UK Music — music industry trade body
+    occurrences_in_pilot: 10
+    source: Unknown domain classification.xlsx / Your Review
+  rac.co.uk:
+    category: other
+    confidence: reviewed_other
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: RAC — motoring services, not a news/media source
+    occurrences_in_pilot: 26
+    source: Unknown domain classification.xlsx / Your Review
+  visahq.com:
+    category: other
+    confidence: reviewed_other
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Commercial visa services — not a news/media source
+    occurrences_in_pilot: 14
+    source: Unknown domain classification.xlsx / Your Review
+  greenly.earth:
+    category: other
+    confidence: reviewed_other
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-08'
+    review_note: Carbon accounting SaaS — not a media source
+    occurrences_in_pilot: 12
+    source: Unknown domain classification.xlsx / Your Review
+  # 2026-06-27 collaborator-labelled top 100 unknown domains.
+  courthousenews.com:
+    category: opinion-magazine
+    publisher: Courthouse News Service
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: nationwide news organization and digital publisher that focuses primarily on civil litigation, the judiciary,
+      and legal affairs. Founded in 1990 and based in Pasadena, California, it caters heavily to attorneys, law firms, journalists,
+      and government institutions. | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 14
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  rsmuk.com:
+    category: non-legal-professional
+    publisher: RSM
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'Audit, tax and consulting services | Georgia question: add a new category - non-legal professional | Georgia
+      2026-06-29 review; top_provider=anthropic; top_pool=searched'
+    occurrences_in_review: 41
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  tembomoney.com:
+    category: other
+    confidence: reviewed_other
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 39
+    source: top100_domains_labelled_tight.csv / category_refined2
+  iigcc.org:
+    category: thinktank-pollster
+    publisher: The Institutional Investors Group on Climate Change
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: EU investor meembership focused on climate change | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 38
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  ukgbc.org:
+    category: thinktank-pollster
+    publisher: The UK Green Building Council
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Industry-led network and charity dedicated to radically impriving the sustainability of the UK's built environment
+      | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 37
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  cnbc.com:
+    category: mainstream-news-intl
+    publisher: Consumer News and Business Channel
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Global business and financial news network | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 34
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  bdonline.co.uk:
+    category: non-legal-professional
+    publisher: Building Design
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Digital news platform for the architectral and construction industry in the UK | Georgia 2026-06-29 review;
+      top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 29
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  petrolprices.co.uk:
+    category: other
+    confidence: reviewed_other
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 33
+    source: top100_domains_labelled_tight.csv / category_refined2
+  economicsobservatory.com:
+    category: thinktank-pollster
+    publisher: Economics Observatory
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Project that bridges gap in bw academic research, government policy and the general public. | Georgia 2026-06-29
+      review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 46
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  thepinknews.com:
+    category: independent-news-uk
+    publisher: Pink News
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'UK-based, global platform for the LGBTQ+ community | Georgia question: independent-news-uk | Georgia 2026-06-29
+      review; top_provider=openai; top_pool=searched'
+    occurrences_in_review: 22
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  bigbrotherwatch.org.uk:
+    category: thinktank-pollster
+    publisher: Big Brother Watch
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: UK civil liberties campaign group | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 41
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  nuffieldfoundation.org:
+    category: thinktank-pollster
+    publisher: Nuffield Foundation
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Independent charitable trust to advance research and innovation education, welfare and justice | Georgia 2026-06-29
+      review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 26
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  childlawadvice.org.uk:
+    category: legal-professional
+    publisher: Child Law Advice
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Law advice platfom for child and family law | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 23
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  hsj.co.uk:
+    category: opinion-magazine
+    publisher: Health Service Journal
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: the leading news, analysis, and information service for senior healthcare leaders working in, for, or with
+      the UK's National Health Service (NHS) in England | Georgia 2026-06-29 review; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 17
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  finnegan.com:
+    category: legal-professional
+    publisher: Finnegan
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Global IP law firm | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 27
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  factually.co:
+    category: tech-company
+    publisher: Factually.co
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'AI-driven online research tool and context engine | Georgia question: add category for AI-powered search/statistics
+      provider? | Original remove flag: Maybe | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched'
+    occurrences_in_review: 35
+    georgia_review_status: done
+    georgia_category_confidence: low
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  litreactor.com:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 28
+    source: top100_domains_labelled_tight.csv / category_refined2
+  mermaidsuk.org.uk:
+    category: thinktank-pollster
+    publisher: Mermaids
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: UK charity that supports transgender, non-binary and gender diverse children, young people and their familiies
+      | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 19
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  thenorthernecho.co.uk:
+    category: regional-news-uk
+    publisher: The Northern Echo
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Dail morning newspaper from North East England | Georgia 2026-06-29 review; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 20
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  newarab.com:
+    category: independent-news-intl
+    publisher: The New Arab
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'The New Arab) is a London-based, English-language news and current affairs website that focuses on the Middle
+      East and North Africa (MENA) region. | Georgia question: Add independent-news-intl | Georgia 2026-06-29 review; top_provider=gemini;
+      top_pool=searched'
+    occurrences_in_review: 13
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  socialmobility.independent-commission.uk:
+    category: government
+    publisher: Social Mobility Commission
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: The SMC is an independent statutory advisory body created by an Act of Parliament (sponsored by the Cabinet
+      Office). Their | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 19
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  ideas.repec.org:
+    category: academic
+    publisher: IDEAS/RePEc
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'he largest freely accessible bibliographic database dedicated to Economics and Finance. Hosted by the Research
+      Division of the Federal Reserve Bank of St. Louis, it utilizes data from RePEc (Research Papers in Economics), a massive
+      volunteer-driven collaborative effort that gathers research from thousands of institutions worldwide | Georgia question:
+      data provider | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched'
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  govtracker.co.uk:
+    category: thinktank-pollster
+    publisher: GovTracker
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Platform that tracked all the Tories' manifesto promises (10 years ago) | Georgia 2026-06-29 review; top_provider=anthropic;
+      top_pool=searched
+    occurrences_in_review: 22
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  faroutmagazine.co.uk:
+    category: opinion-magazine
+    publisher: Far Out Magazine
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: UK-based digital culture publication headquartered in London. | Georgia 2026-06-29 review; top_provider=openai;
+      top_pool=searched
+    occurrences_in_review: 15
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  democracynow.org:
+    category: independent-news-uk
+    publisher: Democacy Now!
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'Global news reporting | Georgia question: add new category - independent-news-uk | Georgia 2026-06-29 review;
+      top_provider=perplexity; top_pool=searched'
+    occurrences_in_review: 40
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  societyofauthors.org:
+    category: thinktank-pollster
+    publisher: The Society of Authors
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Trade union for writers, illustrators nd literary translators | Georgia 2026-06-29 review; top_provider=gemini;
+      top_pool=searched
+    occurrences_in_review: 42
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  economy.ac:
+    category: opinion-magazine
+    publisher: The Economy
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: economy.ac most commonly refers to a website publishing economic news, foreign policy analysis, and global
+      financial reviews. The platform provides insight into international trade, central banking, and industrial impacts on
+      the modern economy. | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 14
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  housingtoday.co.uk:
+    category: non-legal-professional
+    publisher: Housing Today
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'UK publication for housing professionals | Georgia question: add a new category - non-legal professional |
+      Georgia 2026-06-29 review; top_provider=gemini; top_pool=searched'
+    occurrences_in_review: 26
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  lgcplus.com:
+    category: opinion-magazine
+    publisher: Local Government Chronicle
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Weekly British magazine and online outlet focused on local government officers. | Georgia 2026-06-29 review;
+      top_provider=openai; top_pool=searched
+    occurrences_in_review: 45
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  promotioncentre.co.uk:
+    category: other
+    publisher: Skiddle
+    confidence: reviewed_other
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Dedicated promoter portal for Skiddle, the UK's largest "What's On"" guide and an independent ticketing platform"
+      | Georgia 2026-06-29 review; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 18
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  isepglobal.org:
+    category: thinktank-pollster
+    publisher: Institute of Sustainability and Environmental Professionals
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Institute of Sustainability and Environmental Professionals (ISEP), which was formerly known as IEMA. It is
+      a global professional body and membership organization for individuals working in the environment and sustainability sectors.
+      | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  lewissilkin.com:
+    category: legal-professional
+    publisher: Lewis Silkin LLP
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: a major commercial law firm with a strong reputation for advising businesses in the creative, technology, and
+      marketing sectors | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 16
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  strongmessagehere.substack.com:
+    category: substack
+    publisher: Strong Message Here
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'You said: what is strongmessagehere.substack.comStrong Message Here is a political analysis newsletter hosted
+      on the Substack platform, written and curated by Steve Akehurst. | Georgia question: add substack category | Georgia 2026-06-29
+      review; top_provider=perplexity; top_pool=searched'
+    occurrences_in_review: 13
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  bedfordindependent.co.uk:
+    category: regional-news-uk
+    publisher: The Bedford Independent
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'Free local online newspaper based in Bedford | Georgia question: add UK regional news category | Georgia 2026-06-29
+      review; top_provider=openai; top_pool=searched'
+    occurrences_in_review: 24
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  amnesty.org.uk:
+    category: thinktank-pollster
+    publisher: Amnesty International UK
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: British national section of the global grassroots human rights organization, Amnesty International. It serves
+      as a hub for campaigns, research, and ways to get involved in defending human rights worldwide | Georgia 2026-06-29 review;
+      top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 18
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  sex-matters.org:
+    category: thinktank-pollster
+    publisher: Sex-matters
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: A UK-based human-rights and advocacy charity. Founded in 2021, the organization campaigns for the recognition
+      of biological sex (as opposed to gender identity) in law, policy, and language. | Georgia 2026-06-29 review; top_provider=gemini;
+      top_pool=searched
+    occurrences_in_review: 17
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  rdgaccounting.com:
+    category: non-legal-professional
+    publisher: RDG Accounting
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Chartered Certified Accountants Firm in Derby | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 20
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  pressgazette.co.uk:
+    category: mainstream-news-uk
+    publisher: PressGazette Future of Media
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Trade journal for journalists and editors across the UK but also global news and medai | Georgia 2026-06-29
+      review; top_provider=openai; top_pool=searched
+    occurrences_in_review: 40
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  arxiv.org:
+    category: academic
+    publisher: arXiv.org
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Research-sharing platform - no peer review | Georgia 2026-06-29 review; top_provider=openai; top_pool=searched
+    occurrences_in_review: 20
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  wri.org:
+    category: thinktank-pollster
+    publisher: World Resources Institute
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Independent, global non-profit research organisation focused on envirnmental and socioeconomic issues | Georgia
+      2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 20
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  musicradar.com:
+    category: opinion-magazine
+    publisher: MusicRadar
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: a leading online resource and magazine for musicians, producers, and DJs. It caters to all skill levels and
+      offers authoritative gear reviews, tutorials, artist interviews, and free audio samples. | Georgia 2026-06-29 review;
+      top_provider=openai; top_pool=searched
+    occurrences_in_review: 15
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  legalblogs.wolterskluwer.com:
+    category: academic
+    publisher: Kluwer Law International Blogs Overview
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Academic blog international law | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 32
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  cage.ngo:
+    category: thinktank-pollster
+    publisher: CAGE International
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: NGO for war on terror laws and policies globally | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 26
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  tkpg.co.uk:
+    category: non-legal-professional
+    publisher: TK Property Group
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: UK independent property investment consultancy | Georgia 2026-06-29 review; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  onlinelibrary.wiley.com:
+    category: academic
+    publisher: Wiley
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Digital research plaform for Wiley,  one of the world's largest and most established academic and educational
+      publishers | Georgia 2026-06-29 review; top_provider=openai; top_pool=searched
+    occurrences_in_review: 13
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  yorkshirebylines.co.uk:
+    category: regional-news-uk
+    publisher: Yorkshire Bylines
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'Not-for-profit regional online newspaper | Georgia question: add UK regional news category | Georgia 2026-06-29
+      review; top_provider=openai; top_pool=searched'
+    occurrences_in_review: 35
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  institute.global:
+    category: thinktank-pollster
+    publisher: Tony Blair Institute for Global Change
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Non-profit think tank and consultancy firm | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 28
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  britishfuture.org:
+    category: thinktank-pollster
+    publisher: British Future
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: is an independent, non-partisan UK think tank and registered charity that focuses on immigration, integration,
+      identity, and race. | Georgia 2026-06-29 review; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  feeds.bbci.co.uk:
+    category: mainstream-news-uk
+    publisher: BBC
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: BBC subdomain used to distribute its RSS feeds | Georgia 2026-06-29 review; top_provider=openai; top_pool=searched
+    occurrences_in_review: 21
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  movingtotheuk.co.uk:
+    category: other
+    confidence: reviewed_other
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 18
+    source: top100_domains_labelled_tight.csv / category_refined2
+  labourlist.org:
+    category: opinion-magazine
+    publisher: LabourList
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Independent, British news and commentary website for the UK Labour party and the wider trade union movement
+      | Georgia 2026-06-29 review; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 19
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  justsecurity.org:
+    category: academic
+    publisher: Just Security
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Just Security is an editorially independent, non-partisan daily digital law and policy journal based at the
+      Reiss Center on Law and Security at the New York University School of Law. | Georgia 2026-06-29 review; top_provider=anthropic;
+      top_pool=searched
+    occurrences_in_review: 17
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  christian.org.uk:
+    category: thinktank-pollster
+    publisher: The Christian Institute
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: UK evangelical charity that does advoccy, research and legal aid | Georgia 2026-06-29 review; top_provider=anthropic;
+      top_pool=searched
+    occurrences_in_review: 22
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  mcb.org.uk:
+    category: thinktank-pollster
+    publisher: Muslim Council of Britain
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Muslim Council of Britain (MCB), the largest and most diverse umbrella organization for Muslims in the UK.
+      It represents over 500 affiliated institutions, including mosques, schools, charities, and professional networks. | Georgia
+      2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 16
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  lbc.co.uk:
+    category: mainstream-news-uk
+    publisher: Leading Britain's Conversation (LBC)
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: ', the UK''s first and largest commercial news and talk radio station. Owned and operated by Global, the website
+      and its accompanying app act as the digital hub for the station''s live audio broadcasts, video streams, and digital news
+      reporting. | Georgia 2026-06-29 review; top_provider=openai; top_pool=searched'
+    occurrences_in_review: 16
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  ciht.org.uk:
+    category: non-legal-professional
+    publisher: Chartered Institution of Highways and Transportation
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Chartered Institution of Highways and Transportation. It is a UK-based registered charity, learned society,
+      and professional membership body for professionals involved in the planning, design, construction, and operation of land-based
+      transport systems and infrastructure. | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 11
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  nhscampaign.org:
+    category: thinktank-pollster
+    publisher: NHS Support Federation
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Independent UK pressure group to protect NHS | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 20
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  transsafety.network:
+    category: thinktank-pollster
+    publisher: Trans Safety Network
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: is a UK-based research and advocacy collective that monitors and analyzes organised and institutional harm
+      against transgender, non-binary, and gender-diverse people. | Georgia 2026-06-29 review; top_provider=openai; top_pool=searched
+    occurrences_in_review: 16
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  thecourier.co.uk:
+    category: regional-news-uk
+    publisher: The Courrier
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Daily digital newspaper in Scotland | Georgia 2026-06-29 review; top_provider=openai; top_pool=searched
+    occurrences_in_review: 20
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  healthwatch.co.uk:
+    category: government
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=openai; top_pool=searched
+    occurrences_in_review: 16
+    source: top100_domains_labelled_tight.csv / category_refined2
+  groundcreweditorial.com:
+    category: other
+    confidence: reviewed_other
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 16
+    source: top100_domains_labelled_tight.csv / category_refined2
+  westcountryvoices.co.uk:
+    category: local-civic
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=openai; top_pool=searched
+    occurrences_in_review: 16
+    source: top100_domains_labelled_tight.csv / category_refined2
+  climatescorecard.org:
+    category: thinktank-pollster
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 16
+    source: top100_domains_labelled_tight.csv / category_refined2
+  consoc.org.uk:
+    category: thinktank-pollster
+    publisher: The Constitution Society
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: ndependent educatinal foundation to promote understanding of the UK Constitution | Georgia 2026-06-29 review;
+      top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 31
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  supremecourt.uk:
+    category: government
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=openai; top_pool=searched
+    occurrences_in_review: 16
+    source: top100_domains_labelled_tight.csv / category_refined2
+  deadline.com:
+    category: opinion-magazine
+    publisher: Deadline Hollywood
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Online news magazine specialising in news related to the entertainment industry | Georgia 2026-06-29 review;
+      top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 25
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  inrix.com:
+    category: tech-company
+    publisher: INRIX
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'a global data and analytics company that specializes in transportation, traffic, and parking intelligence.
+      Founded in 2004, it gathers billions of anonymized data points from connected cars, mobile devices, and road infrastructure
+      to analyze how people and goods move around the world | Georgia question: add category for AI-powered search/statistics
+      provider? | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched'
+    occurrences_in_review: 12
+    georgia_review_status: done
+    georgia_category_confidence: low
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  lowdownnhs.info:
+    category: thinktank-pollster
+    publisher: The Lowdown NHS
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: an evidence-based journalism and research website dedicated to the UK's National Health Service | Georgia 2026-06-29
+      review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 19
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  lessonup.com:
+    category: other
+    confidence: reviewed_other
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 15
+    source: top100_domains_labelled_tight.csv / category_refined2
+  healthcare-management.uk:
+    category: opinion-magazine
+    publisher: Healthcare Management Magazine
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: a bi-weekly publication and digital resource tailored specifically for senior, non-clinical healthcare executives
+      and decision-makers across the UK | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 14
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  communityhealthchoice.co.uk:
+    category: other
+    confidence: reviewed_other
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 15
+    source: top100_domains_labelled_tight.csv / category_refined2
+  greenparty.org.uk:
+    category: government
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 15
+    source: top100_domains_labelled_tight.csv / category_refined2
+  publicinterestnews.org.uk:
+    category: thinktank-pollster
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 14
+    source: top100_domains_labelled_tight.csv / category_refined2
+  propertymark.co.uk:
+    category: non-legal-professional
+    publisher: Propertymark
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'UK professional body for property agents | Georgia question: add a new category - non-legal professional |
+      Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched'
+    occurrences_in_review: 23
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  pegasuscouriers.co.uk:
+    category: other
+    confidence: reviewed_other
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 14
+    source: top100_domains_labelled_tight.csv / category_refined2
+  blog.geographydirections.com:
+    category: academic
+    publisher: Geography Directions
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: an official academic and educational blog run by the Royal Geographical Society (with IBG) in partnership with
+      the publisher Wiley | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  twobirds.com:
+    category: legal-professional
+    publisher: Bird & Bird
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Global IP law firm | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 24
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  statista.com:
+    category: tech-company
+    publisher: Statista
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'a leading global data and business intelligence platform that aggregates market data, statistics, and industry
+      reports from thousands of sources | Georgia question: add category for AI-powered search/statistics provider? | Georgia
+      2026-06-29 review; top_provider=anthropic; top_pool=searched'
+    occurrences_in_review: 13
+    georgia_review_status: done
+    georgia_category_confidence: low
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  stationx.net:
+    category: other
+    confidence: reviewed_other
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 14
+    source: top100_domains_labelled_tight.csv / category_refined2
+  constructionmagazine.uk:
+    category: non-legal-professional
+    publisher: London Construction Magazine
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: UK platform for publications relating to construction industry | Georgia 2026-06-29 review; top_provider=anthropic;
+      top_pool=searched
+    occurrences_in_review: 22
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  firstresponsefinance.co.uk:
+    category: non-legal-professional
+    publisher: First Response Finance
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: a well-established and award-winning UK-based vehicle finance company founded in 1998. They specialize in providing
+      Hire Purchase (HP) vehicle finance for cars, vans, and motorbikes, with a primary focus on helping individuals who have
+      less-than-perfect credit or limited credit histories | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  techradar.com:
+    category: mainstream-news-intl
+    publisher: TechRadar
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Major online publication for global technology, news etc | Georgia 2026-06-29 review; top_provider=openai;
+      top_pool=searched
+    occurrences_in_review: 25
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  capx.co:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 13
+    source: top100_domains_labelled_tight.csv / category_refined2
+  truthout.org:
+    category: independent-news-intl
+    publisher: Truthout.org
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Truthout.org is an American nonprofit news organization that publishes progressive and left-wing journalism,
+      commentary, and analysis. | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 19
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  foxprinteditorial.com:
+    category: other
+    confidence: reviewed_other
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 13
+    source: top100_domains_labelled_tight.csv / category_refined2
+  health.org.uk:
+    category: thinktank-pollster
+    publisher: The Health Foundation
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: an independent UK charity and think tank dedicated to improving health and health care | Georgia 2026-06-29
+      review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 16
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  freedomhouse.org:
+    category: thinktank-pollster
+    publisher: Freedom House
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: is a Washington, D.C.–based, nonpartisan nonprofit organization that conducts research and advocacy on democracy,
+      political rights, and civil liberties. Founded in 1941, it is the oldest American organization dedicated to the global
+      defense of democracy. [1, 2, 3, 4] | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 11
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  racfoundation.org:
+    category: thinktank-pollster
+    publisher: RAC Foundation
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Motoring research organisation | Georgia 2026-06-29 review; top_provider=openai; top_pool=searched
+    occurrences_in_review: 27
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  newsnow.co.uk:
+    category: tech-company
+    publisher: The Independent News Discovery Platform
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'NewsNow.co.uk is a UK-based, fully automated news aggregator service. Launched in 1997, it continuously tracks
+      tens of thousands of global and local sources, displaying breaking news headlines and linking directly to the original
+      publisher''s websites | Georgia question: add category for AI-powered search/statistics provider/news aggregator service
+      | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched'
+    occurrences_in_review: 12
+    georgia_review_status: done
+    georgia_category_confidence: low
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  rcn.org.uk:
+    category: other
+    confidence: reviewed_other
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=openai; top_pool=searched
+    occurrences_in_review: 13
+    source: top100_domains_labelled_tight.csv / category_refined2
+  equity.org.uk:
+    category: thinktank-pollster
+    publisher: Equity
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: the trade union for professional performers and creative practitioners working in the UK's live and recorded
+      entertainment industries | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 14
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  energyadvicehub.org:
+    category: other
+    confidence: reviewed_other
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 12
+    source: top100_domains_labelled_tight.csv / category_refined2
+  currentaffairs.org:
+    category: opinion-magazine
+    publisher: Current Affairs
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: American bimonthly print magazine and media organization that covers politics, culture, and the absurd from
+      a left-wing, socialist perspective | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 15
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  blogs.loc.gov:
+    category: academic
+    publisher: Library of Congress
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: is the official blogging network of the Library of Congress (the research library that officially serves the
+      United States Congress and is the national library of the US). | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  feweek.co.uk:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 12
+    source: top100_domains_labelled_tight.csv / category_refined2
+  eastlondontimes.co.uk:
+    category: local-civic
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=openai; top_pool=searched
+    occurrences_in_review: 12
+    source: top100_domains_labelled_tight.csv / category_refined2
+  thetelegraphandargus.co.uk:
+    category: local-civic
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 12
+    source: top100_domains_labelled_tight.csv / category_refined2
+  tewkesbury.greenparty.org.uk:
+    category: government
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 12
+    source: top100_domains_labelled_tight.csv / category_refined2
+  palestinecampaign.org:
+    category: thinktank-pollster
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 12
+    source: top100_domains_labelled_tight.csv / category_refined2
+  nihaplus.com:
+    category: opinion-magazine
+    confidence: collaborator_reviewed
+    reviewed_by: collaborator
+    reviewed_at: '2026-06-27'
+    review_note: Top100 collaborator label; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 12
+    source: top100_domains_labelled_tight.csv / category_refined2
+  actionnetwork.org:
+    category: other
+    publisher: Action Network
+    confidence: reviewed_other
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: is a non-profit tech platform that provides digital organizing, fundraising, and advocacy tools for progressive
+      and left-of-center causes. It is widely used by unions, political campaigns, and advocacy groups to mobilize supporters
+      and manage grassroots movements. | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 11
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  andrewspreviews.substack.com:
+    category: substack
+    publisher: Andrew's Previews Substack
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'Political substack newsletter written by Andew Teale on upcoming local government and parliamentary by-elections
+      in the UK | Georgia question: add substack category | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched'
+    occurrences_in_review: 18
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  aoshearman.com:
+    category: legal-professional
+    publisher: A&O Sherman
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Global law firm | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  appg-betterroads.org:
+    category: government
+    publisher: APPG Better Roads
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: All-Party Parliamentary Group (APPG) for Better Roads. APPGs are informal, cross-party groups of Members of
+      Parliament and House of Lords members in the UK who share an interest in a specific policy area. | Georgia 2026-06-29
+      review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 11
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  asylummatters.org:
+    category: thinktank-pollster
+    publisher: Aslum Matters
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: UK charity that campagins for reguees and people seeking asylum | Georgia 2026-06-29 review; top_provider=perplexity;
+      top_pool=searched
+    occurrences_in_review: 22
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  birminghamdispatch.co.uk:
+    category: regional-news-uk
+    publisher: Birmingham Dispatch
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: an independent, subscriber-funded digital newspaper focused on in-depth journalism, investigations, and features
+      about Birmingham and the West Midlands. [1, 2, 3] | Georgia 2026-06-29 review; top_provider=openai; top_pool=searched
+    occurrences_in_review: 12
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  blog.davidhoward.co.uk:
+    category: non-legal-professional
+    publisher: David Howard Chartered Accountants
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: the official digital publication and resource hub for David Howard Chartered Accountants, a regional accounting
+      and business advisory firm with multiple offices across Surrey, London, and the Home Counties in the UK | Georgia 2026-06-29
+      review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  britain.votes.now:
+    category: thinktank-pollster
+    publisher: Britain Votes Noq
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: an election data, analytics, and software platform published by Electify Ltd. The website functions as an end-to-end
+      Campaign Management and Voter Intelligence tool designed for UK political campaigning. | Georgia 2026-06-29 review; top_provider=anthropic;
+      top_pool=searched
+    occurrences_in_review: 11
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  britpolls.co.uk:
+    category: thinktank-pollster
+    publisher: BritPolls
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: is a UK-based political data and polling aggregation website. It tracks, analyzes, and averages voting intentions
+      across different major UK polling companies. | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  brumble.co.uk:
+    category: other
+    publisher: Brumble
+    confidence: reviewed_other
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'UK car comparison platform for insurance | Original remove flag: Maybe | Georgia 2026-06-29 review; top_provider=anthropic;
+      top_pool=searched'
+    occurrences_in_review: 30
+    georgia_review_status: done
+    georgia_category_confidence: low
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  burges-salmon.com:
+    category: legal-professional
+    publisher: Burges Salmon
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: a leading, independent UK law firm | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  businessgreen.com:
+    category: opinion-magazine
+    publisher: Business.Green
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: EU BusinessGreen.com is Europe’s premier information service and news website dedicated to the green economy
+      and sustainable business. Launched in 2007, it provides senior executives, policymakers, and green entrepreneurs with
+      up-to-date news, strategic analysis, and thought leadership regarding the global net-zero transition and low-carbon industrial
+      revolution. | Georgia 2026-06-29 review; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 13
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  cambridgenetwork.co.uk:
+    category: non-legal-professional
+    publisher: Cambridge Network
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Notfor-profit membership organisation to promote local business | Georgia 2026-06-29 review; top_provider=anthropic;
+      top_pool=searched
+    occurrences_in_review: 22
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  cass.independent-review.uk:
+    category: government
+    publisher: The Cass Review
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: independent inquiry into NHS gender identity services for children and young people in England | Georgia 2026-06-29
+      review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 13
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  cih.org:
+    category: non-legal-professional
+    publisher: Chartered Institute of Housing
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Chartered Institute of Housing (CIH), the professional body and independent voice for the housing sector in
+      the UK. It serves as a hub for housing professionals, providing industry standards, training, and qualifications. | Georgia
+      2026-06-29 review; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 13
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  cipfa.org:
+    category: non-legal-professional
+    publisher: Chartered Institute of Public Finance and Accountancy
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: t is the only professional accounting body in the world dedicated solely to public financial management, serving
+      professionals working in government, the NHS, charities, and other public services | Georgia 2026-06-29 review; top_provider=anthropic;
+      top_pool=searched
+    occurrences_in_review: 15
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  dacs.org.uk:
+    category: legal-professional
+    publisher: Design and Artists Copyright Society
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Not-for-profit artists' mangement organisation | Georgia 2026-06-29 review; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 20
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  declassifieduk.org:
+    category: independent-news-uk
+    publisher: Declassified UK
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'Investigative journalism organization and media outlet on British foreign policy, military operations and
+      intellgence agencies | Georgia question: add new category - independent-news-uk | Georgia 2026-06-29 review; top_provider=perplexity;
+      top_pool=searched'
+    occurrences_in_review: 23
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  eciu.net:
+    category: thinktank-pollster
+    publisher: Energy and Climate Intelligence Unit
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: UK-based non-profit organisation that focuses on research, analysis, and advocacy regarding energy and climate
+      change | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 17
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  edapt.org.uk:
+    category: other
+    publisher: Edapt
+    confidence: reviewed_other
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Independent organisation for teachers and school staff in England and Wales with edu-legal support and case
+      work services | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 19
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  electionanalysis.uk:
+    category: academic
+    publisher: UK election Analysis
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Academic platfor that publishes authoriative analysis reports on following major UK elections | Georgia 2026-06-29
+      review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 25
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  energyvoice.com:
+    category: opinion-magazine
+    publisher: Energy Voice
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Energy Voice (energyvoice.com) is a leading global news, analysis, and insights platform dedicated to the energy
+      sector. Published by UK media company DC Thomson, it covers both traditional and renewable energy industries, including
+      oil, gas, offshore wind, and hydrogen. | Georgia 2026-06-29 review; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 14
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  forwardpathway.us:
+    category: non-legal-professional
+    publisher: Forward Pathway
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: the dedicated college exploration and data visualization tool for Forward Pathway LLC, a US-based educational
+      consulting firm | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 12
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  frontiersin.org:
+    category: academic
+    publisher: Frontiers
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Open-access scientific publisher of peer-reviewed journals for science, tech and medicine | Georgia 2026-06-29
+      review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 22
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  gmiau.org:
+    category: legal-professional
+    publisher: Greater Manchester Immigration Aid Unit
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: a voluntary organisation that provides free legal advice, representation, and support services to people subject
+      to immigration control. I | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  gov.wales:
+    category: government
+    publisher: Welsh Government
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Welsh Government | Georgia 2026-06-29 review; top_provider=openai; top_pool=searched
+    occurrences_in_review: 13
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  greenpeace.org.uk:
+    category: thinktank-pollster
+    publisher: Greenpeace UK
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: an independent campaigning organization dedicated to tackling the climate emergency, protecting biodiversity,
+      and campaigning for a greener, more peaceful planet | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 13
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  hackneycitizen.co.uk:
+    category: regional-news-uk
+    publisher: Hackney Citizen
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Hackney Citizen, an independent local newspaper and news organization covering the London Borough of Hackney.
+      Founded in 2007, it offers free local news, investigative journalism, and community updates both online and in a printed
+      fortnightly edition. | Georgia 2026-06-29 review; top_provider=openai; top_pool=searched
+    occurrences_in_review: 13
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  highwaysmagazine.co.uk:
+    category: opinion-magazine
+    publisher: Highways Magazine
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Trade publication for the road network, construction and traffic mangement sector | Georgia 2026-06-29 review;
+      top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 18
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  holdthefrontpage.co.uk:
+    category: regional-news-uk
+    publisher: HoldtheFrontPage
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Leading news and jobs website for journalists | Georgia 2026-06-29 review; top_provider=openai; top_pool=searched
+    occurrences_in_review: 22
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  hollywoodreporter.com:
+    category: independent-news-intl
+    publisher: The Hollywood Reporter
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: leading American digital and print media brand. It is a premier destination for news, in-depth analysis, exclusive
+      reports, and reviews covering the global film, television, theatre, and entertainment industries. | Georgia 2026-06-29
+      review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 16
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  itif.org:
+    category: thinktank-pollster
+    publisher: Information Technology and Innovation Foundation
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: nonprofit public policy think tank based in Washington, D.C., focused on public policy surrounding industry
+      and technology | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 15
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  journals.openedition.org:
+    category: academic
+    publisher: OpenEdition Journals
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: a multilingual digital platform dedicated to open-access academic publications in the humanities and social
+      sciences. Founded originally in 1999 as Revues.org, it hosts hundreds of peer-reviewed online journals and makes roughly
+      95% of its articles available in full-text. | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 11
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  keepournhspublic.com:
+    category: thinktank-pollster
+    publisher: Keep Our NHS Public
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: the official website for Keep Our NHS Public (KONP), the largest and longest-running grassroots health campaign
+      in the UK. Founded in 2005, it is a non-party political organization dedicated to defending and restoring the NHS as a
+      publicly funded, publicly provided service that is completely free at the point of use. | Georgia 2026-06-29 review; top_provider=gemini;
+      top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  labour.org.uk:
+    category: thinktank-pollster
+    publisher: Labour Party
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Labour party website | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 15
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  londonworld.com:
+    category: regional-news-uk
+    publisher: LondonWorld
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: LondonWorld.com is a digital-first news and lifestyle media outlet dedicated to London. Launched in 2021 by
+      National World, the publication focuses on local news, culture, entertainment, sports, and community events across the
+      capital. | Georgia 2026-06-29 review; top_provider=openai; top_pool=searched
+    occurrences_in_review: 15
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  matrixlaw.co.uk:
+    category: legal-professional
+    publisher: Matrix Chambers
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Chambers for barristers for human rights, criminal law and constitutional law | Georgia 2026-06-29 review;
+      top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 19
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  middleeasteye.net:
+    category: independent-news-uk
+    publisher: Middle East Eye
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Middle East Eye (MEE), a London-based digital news organization launched in 2014. It primarily focuses on news,
+      opinion pieces, and investigative reports regarding the Middle East, North Africa, and the broader Muslim world. [1, 2]
+      | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 16
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  monmouthshirebeacon.co.uk:
+    category: regional-news-uk
+    publisher: Monmouthshire Beacon
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: digital home of the Monmouthshire Beacon, a hyper-local, weekly tabloid newspaper that has served Monmouth,
+      Monmouthshire, and surrounding areas in Wales and England since 1837 | Georgia 2026-06-29 review; top_provider=openai;
+      top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  musiciansunion.org.uk:
+    category: thinktank-pollster
+    publisher: The Musician's Union
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: trade union representing over 36,000 professional and student musicians working across all sectors of the music
+      and education industries | Georgia 2026-06-29 review; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  netchoice.org:
+    category: thinktank-pollster
+    publisher: NetChoice
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: NetChoice is a Washington, D.C.–based trade association representing major online businesses and social media
+      platforms. It advocates for free expression, free enterprise, and light-touch regulation on the internet, frequently challenging
+      state and federal laws that seek to impose content moderation rules, age verification, or online taxes. | Georgia 2026-06-29
+      review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 12
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  ocsi.uk:
+    category: thinktank-pollster
+    publisher: Oxford Consultants for Social Inclusion
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: is the website for Oxford Consultants for Social Inclusion (OCSI), a data-led social research consultancy spun
+      out of the University of Oxford. They specialize in providing place-based social, economic, and demographic data to help
+      public sector and community organizations make evidence-based decisions. | Georgia 2026-06-29 review; top_provider=openai;
+      top_pool=searched
+    occurrences_in_review: 11
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  pagefield.com:
+    category: non-legal-professional
+    publisher: Pagefield
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'a London-based communications consultancy that specializes in public affairs, corporate PR, and strategic
+      campaigning | Georgia question: add non-legal-professional | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched'
+    occurrences_in_review: 13
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  pbs.org:
+    category: mainstream-news-uk
+    publisher: Public Broadcasting Service (PBS)
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: PBS.org is the official website of the Public Broadcasting Service (PBS), a private, non-profit American public
+      media organization. It functions as a digital hub where viewers can stream educational, cultural, and news programs, as
+      well as access on-demand content and local station schedules | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 14
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  pcgamer.com:
+    category: opinion-magazine
+    publisher: PC Gamer
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: major media brand established in 1993 and published by Future plc. It serves as a global authority on PC gaming,
+      featuring daily news, in-depth game reviews, hardware analysis, and buying guides. | Georgia 2026-06-29 review; top_provider=openai;
+      top_pool=searched
+    occurrences_in_review: 11
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  persuasionuk.org:
+    category: thinktank-pollster
+    publisher: Persuasion UK
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: A non-partisan, not-for-profit research initiative that studies public opinion and the forces shaping British
+      politics. | Georgia 2026-06-29 review; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 17
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  phys.org:
+    category: academic
+    publisher: Phys.org
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: a popular online science, research, and technology news aggregator that publishes daily updates on breakthroughs
+      in physics, space, earth science, medicine, and engineering | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 14
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  publishers.org.uk:
+    category: thinktank-pollster
+    publisher: Publishers Association
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Publishers Association (PA). It is the primary trade organization representing book, journal, and electronic
+      publishers in the United Kingdom. | Georgia 2026-06-29 review; top_provider=openai; top_pool=searched
+    occurrences_in_review: 12
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  rbcwealthmanagement.com:
+    category: non-legal-professional
+    publisher: RBC Wealth Management
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: t provides financial planning, investment services, private banking, and estate planning to high-net-worth
+      individuals, families, and institutions globally | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 11
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  reedsmith.com:
+    category: legal-professional
+    publisher: Reed Smith LLP
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Global law firm | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  regionalstudies.org:
+    category: academic
+    publisher: Regisional Studies Association
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Platform for academics, policymakers and industry professionals re journals, grants etc | Georgia 2026-06-29
+      review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 22
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  roadsafetygb.org.uk:
+    category: thinktank-pollster
+    publisher: Road Safety GB
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: a national, charity-status organisation in the UK representing road safety professionals, primarily those working
+      within local government road safety teams. It aims to reduce road collisions and casualties through education, training,
+      and publicity | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 13
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  secnewgate.co.uk:
+    category: thinktank-pollster
+    publisher: SEC Newgate UK
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: an award-winning, insights-driven global strategic communications and advocacy agency. They specialize in public
+      relations, corporate affairs, and public policy, advising businesses and organizations at the intersection of business,
+      politics, and the media. | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 16
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  southwarknews.co.uk:
+    category: regional-news-uk
+    publisher: Southwark News
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: 'Southwarknews.co.uk is the digital home of the Southwark News, the only independent, paid-for weekly newspaper
+      serving the London Borough of Southwark and surrounding areas in south London. | Georgia question: add UK regional news
+      category | Georgia 2026-06-29 review; top_provider=openai; top_pool=searched'
+    occurrences_in_review: 13
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  spiked-online.com:
+    category: opinion-magazine
+    publisher: Spiked
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: is a British digital magazine focused on politics, culture, and society. Founded in 2000 as the successor to
+      Living Marxism, the publication is well-known for its controversial, contrarian, and anti-establishment stance. | Georgia
+      2026-06-29 review; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 15
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  stonewall.org.uk:
+    category: thinktank-pollster
+    publisher: Stonewall
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: ', the largest lesbian, gay, bi and trans (LGBTQ+) equality charity in Europe. Founded in the UK in 1989, the
+      organization campaigns for LGBTQ+ rights, provides inclusive workplace resources, and works to ensure safe, equal environments
+      at home, school, and work. | Georgia 2026-06-29 review; top_provider=perplexity; top_pool=searched'
+    occurrences_in_review: 14
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  thebookseller.com:
+    category: opinion-magazine
+    publisher: The Bookseller
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: British business magazine for the book industry, serving authors, publishers, booksellers, and literary agents
+      since 1858. | Georgia 2026-06-29 review; top_provider=openai; top_pool=searched
+    occurrences_in_review: 18
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  time.com:
+    category: mainstream-news-intl
+    publisher: TIME
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: TIME, a globally recognized American news magazine and media brand established in 1923. | Georgia 2026-06-29
+      review; top_provider=openai; top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  ukjournohub.com:
+    category: opinion-magazine
+    publisher: UK JournoHub
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: UK JournoHub is a free, independent resource and community platform built specifically for UK-based journalists,
+      freelancers, and media students. It operates without a paywall or sales pitch and is maintained by a team of working and
+      former journalists to support the industry. | Georgia 2026-06-29 review; top_provider=openai; top_pool=searched
+    occurrences_in_review: 13
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  v8register.net:
+    category: opinion-magazine
+    publisher: V8 Register
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: The leading specialist branch of the MG Car Club Limited. It is dedicated entirely to MG enthusiasts who own
+      or are interested in V8-powered MG vehicles. | Georgia 2026-06-29 review; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 18
+    georgia_review_status: done
+    georgia_category_confidence: low
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  wearequeeraf.com:
+    category: opinion-magazine
+    publisher: Queer AF
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Digital research plaform for Wiley,  one of the world's largest and most established academic and educational
+      publishers | Georgia 2026-06-29 review; top_provider=gemini; top_pool=searched
+    occurrences_in_review: 10
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  westberkseducation.co.uk:
+    category: government
+    publisher: West Berkshire Education
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: the official service portal for West Berkshire Council, designed to provide support, resources, and administrative
+      services to local schools, academies, and early years settings | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 14
+    georgia_review_status: done
+    georgia_category_confidence: medium
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  westenglandbylines.co.uk:
+    category: regional-news-uk
+    publisher: West England Bylines
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: s a regional, crowd-funded online publication dedicated to citizen journalism. It is part of the broader Bylines
+      Network and operates independently of corporate or government influence | Georgia 2026-06-29 review; top_provider=openai;
+      top_pool=searched
+    occurrences_in_review: 12
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  writersguild.org.uk:
+    category: thinktank-pollster
+    publisher: Writers' Guild of Great Britain
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: Writers' Guild of Great Britain (WGGB). It is a UK trade union that represents professional and emerging writers
+      working across television, film, theatre, books, poetry, comedy, animation, and videogames. | Georgia 2026-06-29 review;
+      top_provider=perplexity; top_pool=searched
+    occurrences_in_review: 13
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv
+  yorkshireeveningpost.co.uk:
+    category: regional-news-uk
+    publisher: Yorkshire Evening Post
+    confidence: collaborator_reviewed
+    reviewed_by: Georgia Jenkins
+    reviewed_at: '2026-06-29'
+    review_note: he official digital home of the Yorkshire Evening Post (YEP), a regional daily newspaper serving the city of
+      Leeds, UK. Founded in 1890 and owned by National World, the website and publication cover local news, Leeds United football,
+      rugby, lifestyle, and community events | Georgia 2026-06-29 review; top_provider=anthropic; top_pool=searched
+    occurrences_in_review: 12
+    georgia_review_status: done
+    georgia_category_confidence: high
+    source: docs/human_annotation/data/01_unknown_domains_for_georgia.csv

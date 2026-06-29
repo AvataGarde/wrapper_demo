@@ -9,5 +9,7 @@ build/
 .pytest_cache/
 *.out
 llmaudit/
-docs/
-
+tmp/
+.codex-remote-attachments/
+domains.yaml.bak.*
+docs/NLP3_GEORGIA_MAINTENANCE_MANUAL.pdf

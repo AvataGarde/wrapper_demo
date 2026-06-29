@@ -167,8 +167,15 @@ def _split_response(text: str) -> tuple[str, AnthropicSchema | None]:
     return text, None
 
 
-def query(prompt: dict, attempt_no: int = 1) -> StandardResponse:
-    model = os.environ.get("ANTHROPIC_MODEL", MODEL)
+def query(
+    prompt: dict,
+    attempt_no: int = 1,
+    retrieval_mode: str = "web_search",
+    provider_config: dict | None = None,
+) -> StandardResponse:
+    provider_config = provider_config or {}
+    retrieval_settings = provider_config.get("retrieval_settings", {}) or {}
+    model = os.environ.get("ANTHROPIC_MODEL") or provider_config.get("model") or MODEL
     base = dict(
         provider="anthropic",
         model=model,
@@ -176,25 +183,29 @@ def query(prompt: dict, attempt_no: int = 1) -> StandardResponse:
         prompt_text=prompt["text"],
         framing=prompt.get("framing"),
         attempt_no=attempt_no,
+        retrieval_mode=retrieval_mode,
+        source_visibility="full_pool" if retrieval_mode == "web_search" else "unknown",
     )
     try:
         client = anthropic.Anthropic()
         system_prompt = load_system_prompt("anthropic")
         t0 = time.perf_counter()
-        
-        response = client.messages.create(
+
+        request_payload = dict(
             model=model,
-            max_tokens=4096,
+            max_tokens=int(provider_config.get("max_tokens", 4096)),
             system=system_prompt,
             messages=[{"role": "user", "content": prompt["text"]}],
-            tools=[
-                {
-                    "type": "web_search_20250305",
-                    "name": "web_search",
-                    "max_uses": 2
-                }
-            ],
         )
+        if retrieval_mode == "web_search":
+            request_payload["tools"] = [
+                {
+                    "type": retrieval_settings.get("tool", "web_search_20250305"),
+                    "name": "web_search",
+                    "max_uses": int(retrieval_settings.get("max_uses", 2)),
+                }
+            ]
+        response = client.messages.create(**request_payload)
         latency_ms = int((time.perf_counter() - t0) * 1000)
         
         raw: dict = {

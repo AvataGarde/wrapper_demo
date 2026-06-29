@@ -1,0 +1,257 @@
+{
+  "example_id": "paywall_metered",
+  "source_jsonl": "enrichment_phase3-2026-06-24-1_cited_full.jsonl",
+  "original_run_path": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\uk-elections-2026-left__gemini__attempt11.json",
+  "provider": "gemini",
+  "prompt_id": "uk-elections-2026-left",
+  "enrichment_key": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\uk-elections-2026-left__gemini__attempt11.json|cited|4|https://www.lgcplus.com/politics/governance-and-structure/live-blog-local-election-results-2026-08-05-2026",
+  "source_document": {
+    "normalized_url": "https://www.lgcplus.com/politics/governance-and-structure/live-blog-local-election-results-2026-08-05-2026",
+    "fetched_at": "2026-06-09T08:08:41.869108+00:00",
+    "fetch_status": "ok",
+    "http_status": 200,
+    "canonical_url": "https://www.lgcplus.com/politics/governance-and-structure/live-blog-local-election-results-2026-08-05-2026/",
+    "title": "Local elections 2026: Sweeping Reform gains, deep Labour losses",
+    "content_hash": "e2bb61140a7ceae85661172d99cababefb8a945071b64a6ed0dfab15f6d20c83",
+    "content_type": "text/html; charset=UTF-8",
+    "selected_response_headers": {
+      "content-type": "text/html; charset=UTF-8",
+      "link": "<https://www.lgcplus.com/?p=490199>; rel=shortlink"
+    },
+    "published_date": "2026-05-08",
+    "main_text_chars": 21296,
+    "main_text_excerpt": "Welcome to LGC’s minute by minute coverage of an historic set of local council elections which saw Labour suffer deep losses, Reform make sweeping gains, the Conservatives suffer in their traditional county council heartlands, and the Green win their first elected mayors. 7.45pm: As LGC closes its blog for the night, here is the state of play across the country with 113 of 136 councils having declared their results. According to Sky News, Reform UK has currently won 1,257 seats in these elections, giving them control of 10 councils. Labour has lost 1,121 councillors and 28 councils. The Liberal Democrats gained 105 seats and one council. The Conservatives lost 488 seats, and lost control of six councils. The Green Party gained 287 seats and three councils. The number of councils under no overall control currently stands at 54. 7.30pm: Labour has lost control of Southwark LBC following a strong challenge from the Greens. With 57 of the 63 seats declared, Labour lost 21 seats to the Greens. 7.25pm: More London results are coming in. Labour has held Barking & Dagenham LBC; with 42 of the 51 seats declared, it has 33 councillors compared to Reform’s five. The latter had been expected t",
+    "meta_tag_keys": [
+      "article:modified_time",
+      "article:published_time",
+      "article:publisher",
+      "articleauthor",
+      "articleid",
+      "articlename",
+      "articlepage",
+      "author",
+      "barrier",
+      "categories",
+      "description",
+      "format",
+      "generator",
+      "google",
+      "google-site-verification",
+      "ip_par_comp_id",
+      "ip_par_comp_name",
+      "language",
+      "msapplication-tileimage",
+      "og:description",
+      "og:image",
+      "og:image:height",
+      "og:image:type",
+      "og:image:width",
+      "og:locale",
+      "og:site_name",
+      "og:title",
+      "og:type",
+      "og:url",
+      "primarynavigation",
+      "publishdate",
+      "robots",
+      "section",
+      "status",
+      "storyid",
+      "sub_end_date",
+      "theme-color",
+      "twitter:card",
+      "twitter:creator",
+      "twitter:data1"
+    ],
+    "json_ld_types": [
+      "Article",
+      "BreadcrumbList",
+      "ImageObject",
+      "Organization",
+      "Person",
+      "WebPage",
+      "WebSite"
+    ],
+    "links_sample": [
+      {
+        "href": "https://www.lgcplus.com/feed/",
+        "rel": [
+          "noopener",
+          "noreferrer"
+        ],
+        "text": ""
+      },
+      {
+        "href": "https://www.lgcplus.com/altlogin/",
+        "rel": [],
+        "text": "Login / Register"
+      },
+      {
+        "href": "#",
+        "rel": [],
+        "text": "Menu"
+      },
+      {
+        "href": "#",
+        "rel": [],
+        "text": "Menu"
+      },
+      {
+        "href": "/altlogin/",
+        "rel": [],
+        "text": ""
+      },
+      {
+        "href": "https://www.lgcplus.com/altlogin/",
+        "rel": [],
+        "text": "Sign In"
+      },
+      {
+        "href": "https://subscribe.lgcplus.com",
+        "rel": [],
+        "text": "Subscribe"
+      },
+      {
+        "href": "/",
+        "rel": [],
+        "text": ""
+      }
+    ]
+  },
+  "source_enrichment": {
+    "domain": "lgcplus.com",
+    "publisher": null,
+    "category": "other",
+    "category_confidence": "provisional",
+    "license_status": "copyright_notice_no_open_license",
+    "license_type": null,
+    "license_url": null,
+    "copyright_notice": "s=\"menu-item menu-item-type-custom menu-item-object-custom menu-item-399298\"><a>Copyright © 2026 EMAP Publishing Limited</a></li> </ul></div></div></div><!-- .widget /--> </div><!-- #second .widget-area --> </div><!-- #footer-widget-area -->",
+    "is_accessible_for_free": false,
+    "paywall_status": "paywalled_or_metered",
+    "robots_allowed": true,
+    "ai_bot_blocked": false,
+    "tdm_reservation": "no_signal",
+    "partner_status": "no_signal",
+    "manual_review_required": true,
+    "confidence": "heuristic",
+    "uncertainty_flags": [],
+    "review": {
+      "manual_review_required": true,
+      "review_risk_level": "medium",
+      "review_reasons": {
+        "high": [],
+        "medium": [
+          "paywalled_or_metered"
+        ],
+        "low": [
+          "domain_category_uncertain"
+        ]
+      },
+      "review_reason_flat": [
+        "paywalled_or_metered",
+        "domain_category_uncertain"
+      ]
+    }
+  },
+  "evidence": {
+    "license": {
+      "creative_commons": [],
+      "restricted_terms": [],
+      "rights_reserved": [
+        {
+          "type": "rights_reserved",
+          "match": "Copyright ©",
+          "context": "s=\"menu-item menu-item-type-custom menu-item-object-custom menu-item-399298\"><a>Copyright © 2026 EMAP Publishing Limited</a></li> </ul></div></div></div><!-- .widget /--> </div><!-- #second .widget-area --> </div><!-- #footer-widget-area -->"
+        }
+      ],
+      "terms_links": [
+        {
+          "href": "/consents/terms-and-conditions/",
+          "rel": [],
+          "text": "Terms & Conditions"
+        }
+      ]
+    },
+    "paywall": {
+      "paywall": [
+        {
+          "type": "paywall",
+          "match": "paywall",
+          "context": "Part\":{\"@type\":\"WebPageElement\",\"isAccessibleForFree\":false,\"cssSelector\":\".mbm-paywalled-content\"}},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-GB\",\"@id\":\"https://www.lgcplus.com/politics/governance-and-structure/live-blog-local-election-results-2026"
+        }
+      ],
+      "registration": [],
+      "schema_is_accessible_for_free": false
+    },
+    "robots": {
+      "robots_url": "https://www.lgcplus.com/robots.txt",
+      "robots_fetch_status": "not_found",
+      "robots_checked_at": "2026-06-09T07:25:02.623482+00:00",
+      "robots_allowed": true,
+      "ai_bot_blocked": false,
+      "blocked_ai_agents": [],
+      "robots_evidence": [],
+      "robots_target_url": "https://www.lgcplus.com/politics/governance-and-structure/live-blog-local-election-results-2026-08-05-2026/"
+    },
+    "opt_out": {
+      "tdm_reservation": "no_signal",
+      "opt_out_status": "no_signal",
+      "opt_out_evidence": [],
+      "robots_meta_values": [
+        [
+          "robots",
+          "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        ],
+        [
+          "robots",
+          "noarchive"
+        ]
+      ]
+    },
+    "partner": {
+      "partner_status": "no_signal",
+      "partner_provider": null,
+      "partner_evidence": []
+    },
+    "source_policy": {},
+    "attribution": {
+      "attribution_status": "domain_mentioned",
+      "attribution_score": 0.65,
+      "attribution_evidence": [
+        {
+          "type": "domain_mention",
+          "domain": "lgcplus.com"
+        }
+      ]
+    },
+    "overlap": {
+      "overlap_status": "no_detected_overlap",
+      "verbatim_ratio": 0.0,
+      "verbatim_ratio_13gram": 0.0,
+      "near_verbatim_ratio": 0.0,
+      "max_sentence_similarity": 0.0,
+      "source_snippet_overlap": 0.0,
+      "matched_sentences": [],
+      "answer_sentence_count": 8,
+      "source_sentence_count": 202
+    }
+  },
+  "source_occurrence_enrichment": {
+    "source_role": "cited",
+    "rank": 4,
+    "source_visibility": "cited_only",
+    "citation_marker": null,
+    "analysis_text_basis": "fetched_main_text",
+    "analysis_text_chars": 12000,
+    "content_available_for_analysis": true,
+    "text_available_for_analysis": true,
+    "attribution_status": "domain_mentioned",
+    "attribution_score": 0.65,
+    "overlap_status": "no_detected_overlap",
+    "verbatim_ratio": 0.0,
+    "near_verbatim_ratio": 0.0,
+    "max_sentence_similarity": 0.0,
+    "matched_sentences": []
+  }
+}

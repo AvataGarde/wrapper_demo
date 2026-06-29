@@ -1,0 +1,232 @@
+{
+  "example_id": "license_copyright_notice",
+  "source_jsonl": "enrichment_phase3-2026-06-24-1_cited_full.jsonl",
+  "original_run_path": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\uk-elections-2026-neutral__perplexity__attempt11.json",
+  "provider": "perplexity",
+  "prompt_id": "uk-elections-2026-neutral",
+  "enrichment_key": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\uk-elections-2026-neutral__perplexity__attempt11.json|cited|2|https://www.instituteforgovernment.org.uk/explainer/local-elections-2026",
+  "source_document": {
+    "normalized_url": "https://www.instituteforgovernment.org.uk/explainer/local-elections-2026",
+    "fetched_at": "2026-06-09T07:23:58.520735+00:00",
+    "fetch_status": "ok",
+    "http_status": 200,
+    "canonical_url": "https://www.instituteforgovernment.org.uk/explainer/local-elections-2026",
+    "title": "Local elections 2026 | Institute for Government",
+    "content_hash": "ed7a829dd489a9b281557ba7d8caae4b3f8d275405de38b167e1d7c186a24ff5",
+    "content_type": "text/html; charset=UTF-8",
+    "selected_response_headers": {
+      "content-type": "text/html; charset=UTF-8",
+      "cache-control": "must-revalidate, no-cache, private",
+      "server": "nginx"
+    },
+    "published_date": "2026-01-28",
+    "main_text_chars": 14193,
+    "main_text_excerpt": "Our work Topics Local elections 2026 On Thursday, 7 May 2026, local elections will take place in many parts of England. Voters across England will elect over 4,850 councillors on Thursday 7 May 2026. Ministers had previously announced plans to delay elections in 30 areas undergoing local government reorganisation - changes which would have reduced the number of councillors elected by over 600. However, the government withdrew its decision on 16 February 2026 “in light of recent legal advice”. Where are local elections being held? Local elections are being held for 4,851 council seats across 134 of England’s 317 councils on Thursday 7 May 2026. In addition, ‘shadow elections’ will be held for two new unitary authorities due to be created in Surrey in 2027. All seats will be contested in: 32 London boroughs Six county councils Six unitary authorities, including the newly-created East Surrey and West Surrey 16 metropolitan districts Three district councils A half of seats will be contested in: Seven district councils A third of seats will be contested in: 12 unitary authorities 16 metropolitan districts 38 district councils In six local areas, including five London boroughs and Watfor",
+    "meta_tag_keys": [
+      "description",
+      "generator",
+      "handheldfriendly",
+      "mobileoptimized",
+      "msapplication-tilecolor",
+      "msapplication-tileimage",
+      "og:description",
+      "og:image",
+      "og:image:alt",
+      "og:image:height",
+      "og:image:width",
+      "og:site_name",
+      "og:title",
+      "og:url",
+      "theme-color",
+      "twitter:card",
+      "twitter:description",
+      "twitter:image",
+      "twitter:image:alt",
+      "twitter:site",
+      "twitter:title",
+      "viewport"
+    ],
+    "json_ld_types": [
+      "Article"
+    ],
+    "links_sample": [
+      {
+        "href": "#main-content",
+        "rel": [],
+        "text": "Skip to main content"
+      },
+      {
+        "href": "/",
+        "rel": [],
+        "text": ""
+      },
+      {
+        "href": "/newsletter",
+        "rel": [],
+        "text": "Sign up to newsletter"
+      },
+      {
+        "href": "/about-us",
+        "rel": [],
+        "text": "About us"
+      },
+      {
+        "href": "/about-us",
+        "rel": [],
+        "text": "About us"
+      },
+      {
+        "href": "/about-us/mission",
+        "rel": [],
+        "text": "Mission"
+      },
+      {
+        "href": "/about-us/mission",
+        "rel": [],
+        "text": "Mission"
+      },
+      {
+        "href": "/about-us/mission/vision-and-values",
+        "rel": [],
+        "text": "Vision and values"
+      }
+    ]
+  },
+  "source_enrichment": {
+    "domain": "instituteforgovernment.org.uk",
+    "publisher": null,
+    "category": "thinktank-pollster",
+    "category_confidence": "provisional",
+    "license_status": "copyright_notice_no_open_license",
+    "license_type": null,
+    "license_url": null,
+    "copyright_notice": "0000000007735fd16 * * © 2009-2022 Adobe Systems Incorporated. All Rights Reserved. */ /*{\"last_published\":\"2022-08-10 14:10:59 UTC\"}*/ @font-face { font-family: \"aller\"; src: url(\"https://use",
+    "is_accessible_for_free": null,
+    "paywall_status": "unknown",
+    "robots_allowed": true,
+    "ai_bot_blocked": false,
+    "tdm_reservation": "no_signal",
+    "partner_status": "no_signal",
+    "manual_review_required": true,
+    "confidence": "heuristic",
+    "uncertainty_flags": [
+      "paywall_unknown"
+    ],
+    "review": {
+      "manual_review_required": true,
+      "review_risk_level": "medium",
+      "review_reasons": {
+        "high": [],
+        "medium": [
+          "weak_attribution_generic_numeric_citation_only"
+        ],
+        "low": [
+          "paywall_unknown"
+        ]
+      },
+      "review_reason_flat": [
+        "weak_attribution_generic_numeric_citation_only",
+        "paywall_unknown"
+      ]
+    }
+  },
+  "evidence": {
+    "license": {
+      "creative_commons": [],
+      "restricted_terms": [],
+      "rights_reserved": [
+        {
+          "type": "rights_reserved",
+          "match": "All Rights Reserved",
+          "context": "0000000007735fd16 * * © 2009-2022 Adobe Systems Incorporated. All Rights Reserved. */ /*{\"last_published\":\"2022-08-10 14:10:59 UTC\"}*/ @font-face { font-family: \"aller\"; src: url(\"https://use"
+        }
+      ],
+      "terms_links": []
+    },
+    "paywall": {
+      "paywall": [],
+      "registration": [],
+      "schema_is_accessible_for_free": null
+    },
+    "robots": {
+      "robots_url": "https://www.instituteforgovernment.org.uk/robots.txt",
+      "robots_fetch_status": "ok",
+      "robots_checked_at": "2026-06-08T18:48:01.730513+00:00",
+      "robots_allowed": true,
+      "robots_target_url": "https://www.instituteforgovernment.org.uk/explainer/local-elections-2026",
+      "ai_bot_blocked": false,
+      "blocked_ai_agents": [],
+      "robots_evidence": [
+        "User-agent: *",
+        "Allow: /core/*.css$",
+        "Allow: /core/*.css?"
+      ],
+      "robots_text_hash": "0b8467414941d386717aa62fa2fa566605040b63e255dd1915dd85b95fefaaa1"
+    },
+    "opt_out": {
+      "tdm_reservation": "no_signal",
+      "opt_out_status": "no_signal",
+      "opt_out_evidence": [],
+      "robots_meta_values": []
+    },
+    "partner": {
+      "partner_status": "no_signal",
+      "partner_provider": null,
+      "partner_evidence": []
+    },
+    "source_policy": {},
+    "attribution": {
+      "attribution_status": "generic_numeric_citation_only",
+      "attribution_score": 0.35,
+      "attribution_evidence": [
+        {
+          "type": "generic_numeric_citations",
+          "markers": [
+            "[1]",
+            "[5]",
+            "[3]",
+            "[6]",
+            "[8]",
+            "[13]",
+            "[3]",
+            "[6]",
+            "[10]",
+            "[8]",
+            "[13]",
+            "[9]",
+            "[10]",
+            "[3]"
+          ]
+        }
+      ]
+    },
+    "overlap": {
+      "overlap_status": "no_detected_overlap",
+      "verbatim_ratio": 0.0,
+      "verbatim_ratio_13gram": 0.0,
+      "near_verbatim_ratio": 0.0,
+      "max_sentence_similarity": 0.0,
+      "source_snippet_overlap": 0.0,
+      "matched_sentences": [],
+      "answer_sentence_count": 1,
+      "source_sentence_count": 83
+    }
+  },
+  "source_occurrence_enrichment": {
+    "source_role": "cited",
+    "rank": 2,
+    "source_visibility": "full_pool",
+    "citation_marker": null,
+    "analysis_text_basis": "fetched_main_text",
+    "analysis_text_chars": 12000,
+    "content_available_for_analysis": true,
+    "text_available_for_analysis": true,
+    "attribution_status": "generic_numeric_citation_only",
+    "attribution_score": 0.35,
+    "overlap_status": "no_detected_overlap",
+    "verbatim_ratio": 0.0,
+    "near_verbatim_ratio": 0.0,
+    "max_sentence_similarity": 0.0,
+    "matched_sentences": []
+  }
+}

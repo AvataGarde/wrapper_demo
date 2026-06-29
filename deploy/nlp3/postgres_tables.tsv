@@ -1,0 +1,24 @@
+BASE TABLE	answers
+BASE TABLE	batches
+BASE TABLE	cited_sources
+BASE TABLE	embedding_cache
+BASE TABLE	metrics_run
+BASE TABLE	metrics_weekly
+BASE TABLE	queries
+BASE TABLE	raw_responses
+BASE TABLE	reasoning_steps
+BASE TABLE	run_configs
+BASE TABLE	runs
+BASE TABLE	searched_sources
+BASE TABLE	source_documents
+BASE TABLE	source_embedding_2d
+BASE TABLE	source_enrichments
+BASE TABLE	source_metrics
+BASE TABLE	source_occurrence_enrichments
+BASE TABLE	source_occurrences
+BASE TABLE	source_pool_metrics
+BASE TABLE	source_relevance_metrics
+BASE TABLE	source_selection_metrics
+VIEW	v_run_qa
+VIEW	v_run_sources
+VIEW	v_source_enrichments

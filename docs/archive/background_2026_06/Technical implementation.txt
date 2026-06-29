@@ -1,0 +1,45 @@
+Technical implementation:
+Define the scope of the API wrapper so that the technical implementation (logging, fields captured, sourced vs no-source modes) exactly matches what is promised in the methodology section.
+Start building the API wrapper and logging data.
+Preparation
+PostgreSQL (store the embedding for calculating query vs source vs answer)
+Streamlit + Plotly (building a dashboard)
+Demo
+Define and realise the API wrapper first. Each LLM has an own adapter because they have different response format. 
+
+Then map the different formats into a standard response. Then we need a wrapper as the unified entry, responsible for concurrent calls, retries, and failure handling.
+Use SQLite to store the raw results from their APIs and then design the schema and database.
+Prompts are in another file (like prompts.yaml)
+Designed Structure
+Layer 1: Data layer, store the schema, an initial schema design could be:
+Queries: prompt + topic + framing[neutral/left/right/intersectional]
+Runs: Metadata (model, timestamp, attempt_no) for a single instance of "calling a model once for a certain prompt".
+Raw responses: the original JSON from API
+Answers: Final answers based on the query
+Reasoning Steps: Chain-of-thought based on the query
+Citations:  Which URLs (including anchor text and their locations) were referenced in this run?
+Sources: daily/weekly metrics
+Layer 2: Collection layer
+The API wrapper we realised in the demo, but we need to add additional prompt modules.  Each prompt includes a topic and framing field to facilitate following the neutral/left/right alignment as required in the brief. Current 4 models provide web search models
+OPENAI: gpt-5-search-api, the annotations from the response api contain both url_citation (used), sources (all), we can get the reasoning chains but need additional application.
+Anthropic: claude-opus-4-7/ claude-sonnet-4-6, The response.content contains a list of citations within the text block of the answer. Each entry includes cited_text, title, url.
+gemini-3.1-pro or gemini-3.1-flash-lite, but Gemini has very restricted request time per day limitation. It has grounding_chunks (URL + title) and grounding_supports (the chunk corresponding to which part of the answer)
+Perplexity: sonar-pro or sonar-reasoning-pro (with reasoning steps). Sonar Pro responds citation metadata (title、snippet、publication dates), which is broader than other 3 APIs.
+Layer 3: Enrichment layer
+The API returns only URLs as citations, but the copyright/licensing indicators in the brief (license, paywall, partner status, verbatim ratio, attribute clarity) all require a separate pipeline to fetch and parse the URLs. For example, slice the answer into an n-gram and match it with the retrieved document, then calculate the verbatim/near-verbatim ratio.
+Layer 4: Analysis layer
+Apply embedding models to calculate three cosine similarity: query↔answer, query↔retrieved doc, answer↔retrieved doc.
+Use UMAP/t-SNE to reduce the source embedding to 2D and then draw the scatter.
+Layer 5: Presentation layer
+Design a multi-page app where each page corresponds to a view required in the brief.
+Query comparison: Select a prompt and view the answers, reasoning, and citations from four different models' side-by-side.
+Similarity heatmap: A similarity matrix between queries and sources.
+7-day tracker: Select a seed topic and see how the source mix changes weekly.
+Source 2D scatter: UMAP projection + outlet type shading
+Copyright indicators: licensed/partner/unlicensed scale, verbatim scale, attribute integrity
+Also, we need design a scheduler to ask the pipeline run one time per week.
+
+ 
+
+
+

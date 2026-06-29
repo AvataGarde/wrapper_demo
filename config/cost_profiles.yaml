@@ -1,0 +1,85 @@
+profiles:
+  official_week1_2026_06_09:
+    description: "Official billing/dashboard costs for Week-1 four-repeat scope (phase3-2026-06-08 repeats 1-3 plus phase3-2026-06-09-r4 repeat 4)."
+    history_dates:
+      - "2026-06-08"
+      - "2026-06-09"
+    calls_per_provider: 300
+    cost_basis: official_billing
+    prefer_profile_costs: true
+    notes:
+      - "OpenAI and Claude values are from researcher-exported billing CSVs for 2026-06-08 and 2026-06-09 UTC."
+      - "Perplexity value is from researcher-provided billing breakdown: request charge plus input/output token charges."
+      - "Gemini value is from researcher-provided Google billing dashboard total in GBP and converted for USD comparison using GBP/USD 1.3395 on 2026-06-09."
+      - "Official billing includes provider request/search/cache/surcharge items that response token fields do not fully expose."
+    exchange_rates:
+      GBP_USD:
+        rate: 1.3395
+        date: "2026-06-09"
+        source: "eurochange GBP/USD interbank rate observed 2026-06-09"
+    providers:
+      perplexity:
+        model: sonar-pro
+        planned_calls: 300
+        billed_requests: 374
+        input_tokens: 263805
+        output_tokens: 190459
+        request_cost_usd: 2.24
+        input_cost_usd: 0.79
+        output_cost_usd: 2.86
+        total_cost_usd: 5.89
+        cost_basis: official_billing
+      openai:
+        model: gpt-5.4-2026-03-05
+        planned_calls: 300
+        billed_requests: 315
+        input_tokens: 3675283
+        output_tokens: 226313
+        input_cached_tokens: 1697920
+        input_uncached_tokens: 1977363
+        total_cost_usd: 13.0125825
+        cost_basis: official_billing
+      anthropic:
+        model: claude-sonnet-4-6
+        planned_calls: 300
+        web_search_count: 618
+        input_tokens: 6973919
+        output_tokens: 478057
+        token_cost_usd: 28.08
+        web_search_cost_usd: 6.18
+        total_cost_usd: 34.26
+        cost_basis: official_billing
+      gemini:
+        model: gemini-3.1-pro-preview
+        planned_calls: 300
+        billed_requests: 300
+        total_cost_native: 7.79
+        native_currency: GBP
+        exchange_rate_gbp_usd: 1.3395
+        total_cost_usd: 10.434705
+        cost_basis: official_billing_converted
+  observed_2026_05_27:
+    description: "Empirical costs from the 75-prompt x 4-provider run shared by the researcher."
+    history_date: "2026-05-27"
+    calls_per_provider: 75
+    providers:
+      perplexity:
+        model: sonar-pro
+        calls: 75
+        tokens: 124597
+        total_cost: 2.28
+      openai:
+        model: gpt-5.4-2026-03-05
+        calls: 75
+        tokens: 1108494
+        total_cost: 4.23
+      anthropic:
+        model: claude-sonnet-4-6
+        calls: 75
+        tokens: 1905873
+        total_cost: 7.51
+      gemini:
+        model: gemini-3.1-pro-preview
+        calls: 75
+        tokens: 137009
+        total_cost: 5.13

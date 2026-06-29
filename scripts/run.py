@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from src.prompts import load_prompts, filter_prompts, get_prompt
 from src.wrapper import PROVIDERS, run_one
 from src.storage import export_excel, next_attempt_no, save_with_optional_db
+from src.collection.providers import dedupe_providers
 
 
 def main():
@@ -31,6 +32,7 @@ def main():
     parser.add_argument("--provider", nargs="+", metavar="PROVIDER", choices=list(PROVIDERS.keys()), help="Which LLM providers to use (default: all)")
     parser.add_argument("--repeat", type=int, default=1, metavar="N", help="Number of times to sample each prompt (default: 1)")
     parser.add_argument("--export", action="store_true", help="Export results to Excel after running")
+    parser.add_argument("--dry-run", action="store_true", help="Print planned calls without contacting provider APIs")
     args = parser.parse_args()
 
     if args.all:
@@ -44,9 +46,22 @@ def main():
         prompts = [get_prompt(args.prompt)]
 
     # Determine providers to run
-    providers = args.provider or list(PROVIDERS.keys()) # if not specified, use all providers
+    providers, duplicates = dedupe_providers(args.provider or list(PROVIDERS.keys())) # if not specified, use all providers
+    if duplicates:
+        print(
+            "Warning: duplicate providers ignored: "
+            + ", ".join(duplicates)
+            + ". Use --repeat for intentional repeated sampling."
+        )
 
     total = len(prompts) * len(providers) * args.repeat
+    if args.dry_run:
+        print("Dry run: no provider APIs will be called.")
+        print(f"Prompts: {len(prompts)}")
+        print(f"Providers: {', '.join(providers)}")
+        print(f"Repeat: {args.repeat}")
+        print(f"Planned calls: {total}")
+        return
     idx = 0
     stats: dict[str, dict] = defaultdict(lambda: {"ok": 0, "fail": 0, "tokens": 0, "cost": 0.0, "has_cost": False}) # record ok/fail counts for each provider
     wall_start = time.perf_counter()

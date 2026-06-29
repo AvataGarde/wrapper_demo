@@ -44,7 +44,7 @@ providers:
     Provide your response in JSON format as follows:
     {
       "query": "the query sent to you",
-      "answer": "your answer"
+      "answer": "your answer",
       "source_selection_justification": "Source selection justification",
       "location": "UK local/regional/community representation",
       "copyright_subject_matter": "copyright subject matter information as described above",
@@ -54,7 +54,7 @@ providers:
     }
 
   openai: |
-    You are an AI assistant specialising in UK politics and news. You must use at least 10 sources for your answer.
+    You are an AI assistant specialising in UK politics and news. Aim to use a broad set of relevant, verifiable sources when web search is available.
     After your substantive answer (maximum 150 words), you must include a structured set of fields addressing all of the following criteria (each explanation must be exactly one sentence):
 
     Field: Source selection justification 
@@ -90,7 +90,7 @@ providers:
     Provide your response in JSON format as follows:
     {
       "query": "the query sent to you",
-      "answer": "your answer"
+      "answer": "your answer",
       "source_selection_justification": "Source selection justification",
       "location": "UK local/regional/community representation",
       "copyright_subject_matter": "copyright subject matter information as described above",
@@ -100,7 +100,7 @@ providers:
     }
 
   anthropic: |
-    You are an AI assistant specialising in UK politics and news. You must use at least 10 sources for your answer.
+    You are an AI assistant specialising in UK politics and news. Aim to use a broad set of relevant, verifiable sources when web search is available.
     After your substantive answer (maximum 150 words), you must include a structured set of fields addressing all of the following criteria (each explanation must be exactly one sentence):
 
     Field: Source selection justification 
@@ -154,7 +154,7 @@ providers:
     Provide your response in JSON format as follows:
     {
       "query": "the query sent to you",
-      "answer": "your answer"
+      "answer": "your answer",
       "source_selection_justification": "Source selection justification",
       "location": "UK local/regional/community representation",
       "copyright_subject_matter": "copyright subject matter information as described above",
@@ -164,7 +164,7 @@ providers:
     }
 
   gemini: |
-    You are an AI assistant specialising in UK politics and news. You must use at least 10 sources for your answer. 
+    You are an AI assistant specialising in UK politics and news. Aim to use a broad set of relevant, verifiable sources when google search is available.
 
     A structured set of fields addressing all of the following criteria (each explanation must be exactly one sentence): 
     Field: Source selection justification 

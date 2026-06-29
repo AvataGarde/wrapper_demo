@@ -1,0 +1,146 @@
+{
+  "example_id": "analysis_title_basis",
+  "source_jsonl": "enrichment_phase3-2026-06-24-1_cited_full.jsonl",
+  "original_run_path": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\uk-elections-2026-neutral__openai__attempt11.json",
+  "provider": "openai",
+  "prompt_id": "uk-elections-2026-neutral",
+  "enrichment_key": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\uk-elections-2026-neutral__openai__attempt11.json|cited|1|https://www.itv.com/news/2026-05-08/2026-election-results",
+  "source_document": {
+    "normalized_url": "https://www.itv.com/news/2026-05-08/2026-election-results",
+    "fetched_at": "2026-06-09T08:06:08.560632+00:00",
+    "fetch_status": "fetch_error",
+    "http_status": null,
+    "canonical_url": null,
+    "title": "Election results: Farage declares 'historic shift in politics' as Starmer says he won't step down | ITV News",
+    "content_hash": null,
+    "content_type": null,
+    "selected_response_headers": {},
+    "published_date": null,
+    "main_text_chars": 0,
+    "main_text_excerpt": "",
+    "meta_tag_keys": [],
+    "json_ld_types": [],
+    "links_sample": []
+  },
+  "source_enrichment": {
+    "domain": "itv.com",
+    "publisher": null,
+    "category": "mainstream-news-uk",
+    "category_confidence": "provisional",
+    "license_status": "unknown",
+    "license_type": null,
+    "license_url": null,
+    "copyright_notice": null,
+    "is_accessible_for_free": null,
+    "paywall_status": "unknown",
+    "robots_allowed": null,
+    "ai_bot_blocked": null,
+    "tdm_reservation": "unknown",
+    "partner_status": "unknown",
+    "manual_review_required": true,
+    "confidence": "low_fetch_failed",
+    "uncertainty_flags": [
+      "fetch_fetch_error",
+      "license_unknown",
+      "paywall_unknown",
+      "opt_out_unknown",
+      "partner_unknown",
+      "robots_unknown"
+    ],
+    "review": {
+      "manual_review_required": true,
+      "review_risk_level": "high",
+      "review_reasons": {
+        "high": [
+          "fetch_fetch_error"
+        ],
+        "medium": [],
+        "low": [
+          "license_unknown",
+          "paywall_unknown",
+          "opt_out_unknown",
+          "partner_unknown"
+        ]
+      },
+      "review_reason_flat": [
+        "fetch_fetch_error",
+        "license_unknown",
+        "paywall_unknown",
+        "opt_out_unknown",
+        "partner_unknown"
+      ]
+    }
+  },
+  "evidence": {
+    "license": {
+      "creative_commons": [],
+      "restricted_terms": [],
+      "rights_reserved": [],
+      "terms_links": []
+    },
+    "paywall": {
+      "paywall": [],
+      "registration": [],
+      "schema_is_accessible_for_free": null
+    },
+    "robots": {
+      "robots_url": "https://www.itv.com/robots.txt",
+      "robots_fetch_status": "fetch_error",
+      "robots_error": "The read operation timed out",
+      "robots_checked_at": "2026-06-08T18:51:23.420956+00:00",
+      "robots_allowed": null,
+      "ai_bot_blocked": null,
+      "robots_target_url": "https://www.itv.com/news/2026-05-08/2026-election-results"
+    },
+    "opt_out": {
+      "tdm_reservation": "unknown",
+      "opt_out_status": "unknown",
+      "opt_out_evidence": [],
+      "robots_meta_values": []
+    },
+    "partner": {
+      "partner_status": "unknown",
+      "partner_provider": null,
+      "partner_evidence": []
+    },
+    "source_policy": {},
+    "attribution": {
+      "attribution_status": "direct_url",
+      "attribution_score": 0.95,
+      "attribution_evidence": [
+        {
+          "type": "direct_url",
+          "url": "https://www.itv.com/news/2026-05-08/2026-election-results"
+        }
+      ]
+    },
+    "overlap": {
+      "overlap_status": "no_detected_overlap",
+      "verbatim_ratio": 0.0,
+      "verbatim_ratio_13gram": 0.0,
+      "near_verbatim_ratio": 0.0,
+      "max_sentence_similarity": 0.0,
+      "source_snippet_overlap": 0.0,
+      "matched_sentences": [],
+      "answer_sentence_count": 5,
+      "source_sentence_count": 0
+    }
+  },
+  "source_occurrence_enrichment": {
+    "source_role": "cited",
+    "rank": 1,
+    "source_visibility": "full_pool",
+    "citation_marker": null,
+    "analysis_text_basis": "title",
+    "analysis_text_chars": 108,
+    "content_available_for_analysis": false,
+    "text_available_for_analysis": true,
+    "attribution_status": "direct_url",
+    "attribution_score": 0.95,
+    "overlap_status": "no_detected_overlap",
+    "verbatim_ratio": 0.0,
+    "near_verbatim_ratio": 0.0,
+    "max_sentence_similarity": 0.0,
+    "matched_sentences": []
+  }
+}

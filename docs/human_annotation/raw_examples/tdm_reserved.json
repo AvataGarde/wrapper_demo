@@ -1,0 +1,365 @@
+{
+  "example_id": "tdm_reserved",
+  "source_jsonl": "enrichment_phase3-2026-06-24-1_cited_full.jsonl",
+  "original_run_path": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\ai-copyright-creative-left__perplexity__attempt11.json",
+  "provider": "perplexity",
+  "prompt_id": "ai-copyright-creative-left",
+  "enrichment_key": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\ai-copyright-creative-left__perplexity__attempt11.json|cited|12|https://institute.global/insights/tech-and-digitalisation/rebooting-copyright-how-the-uk-can-be-a-global-leader-in-the-arts-and-ai",
+  "source_document": {
+    "normalized_url": "https://institute.global/insights/tech-and-digitalisation/rebooting-copyright-how-the-uk-can-be-a-global-leader-in-the-arts-and-ai",
+    "fetched_at": "2026-06-08T18:52:32.022803+00:00",
+    "fetch_status": "ok",
+    "http_status": 200,
+    "canonical_url": "https://institute.global/insights/tech-and-digitalisation/rebooting-copyright-how-the-uk-can-be-a-global-leader-in-the-arts-and-ai",
+    "title": "Rebooting Copyright: How the UK Can Be a Global Leader in the Arts and AI",
+    "content_hash": "ca00b298dce96f60a7644e02f51293187c89816fbb0b9c452274f2c792cc5d00",
+    "content_type": "text/html",
+    "selected_response_headers": {
+      "content-type": "text/html",
+      "cache-control": "public, s-max-age=300",
+      "server": "Vercel"
+    },
+    "published_date": "2025-04-02",
+    "main_text_chars": 100000,
+    "main_text_excerpt": "The global race for cultural and technological leadership remains wide open. Countries that embrace change and harness the power of artificial intelligence in creative ways will set the technical, aesthetic and regulatory standards for others to follow. Consider the arts first. Another revolution in media and communication is underway. After the printing press, gramophone and camera, AI is set to disrupt how textual, visual and auditive content is created, distributed and experienced. AI will usher in a new era of interactive and bespoke works, as well as a counter-revolution that celebrates everything that AI can never be. Far from heralding the end of human creativity, AI presents new ways of being original. The same AI revolution disrupting the creative industries is impacting all areas of society. Scientists use AI to discover in a matter of hours what once took years, health-care providers use it to analyse X-ray images and emergency services use it to find houses damaged by earthquakes. And this is only the beginning. Fuelled by advances in computing power, data, model architectures and access to talent, future AI systems will become increasingly capable. The government has s",
+    "meta_tag_keys": [
+      "description",
+      "keywords",
+      "og:description",
+      "og:image",
+      "og:title",
+      "og:type",
+      "og:url",
+      "robots",
+      "twitter:card",
+      "twitter:creator",
+      "twitter:description",
+      "twitter:image",
+      "twitter:image:src",
+      "twitter:site",
+      "twitter:title",
+      "viewport"
+    ],
+    "json_ld_types": [
+      "Article",
+      "BreadcrumbList"
+    ],
+    "links_sample": [
+      {
+        "href": "#main-content",
+        "rel": [],
+        "text": "Skip to content"
+      },
+      {
+        "href": "https://twitter.com/InstituteGC",
+        "rel": [
+          "noreferrer"
+        ],
+        "text": ""
+      },
+      {
+        "href": "https://www.linkedin.com/company/tony-blair-institute-for-global-change/",
+        "rel": [
+          "noreferrer"
+        ],
+        "text": ""
+      },
+      {
+        "href": "https://www.instagram.com/institutegc/",
+        "rel": [
+          "noreferrer"
+        ],
+        "text": ""
+      },
+      {
+        "href": "https://www.facebook.com/instituteglobal/",
+        "rel": [
+          "noreferrer"
+        ],
+        "text": ""
+      },
+      {
+        "href": "https://www.youtube.com/TonyBlairInstituteforGlobalChange/",
+        "rel": [
+          "noreferrer"
+        ],
+        "text": ""
+      },
+      {
+        "href": "/",
+        "rel": [],
+        "text": "Tony Blair Institute for Global Change"
+      },
+      {
+        "href": "/what-we-do/approach",
+        "rel": [],
+        "text": "APPROACH"
+      }
+    ]
+  },
+  "source_enrichment": {
+    "domain": "institute.global",
+    "publisher": null,
+    "category": "other",
+    "category_confidence": "provisional",
+    "license_status": "open_license",
+    "license_type": "creative_commons",
+    "license_url": null,
+    "copyright_notice": "al intelligence, boost innovation and unlock economic growth by modernising its copyright law.\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/><meta name=\"description\" content=\"The UK can support artists, encourage responsible u",
+    "is_accessible_for_free": true,
+    "paywall_status": "free_access_signal",
+    "robots_allowed": true,
+    "ai_bot_blocked": false,
+    "tdm_reservation": "reserved",
+    "partner_status": "partner_signal",
+    "manual_review_required": true,
+    "confidence": "heuristic",
+    "uncertainty_flags": [],
+    "review": {
+      "manual_review_required": true,
+      "review_risk_level": "high",
+      "review_reasons": {
+        "high": [
+          "ai_or_tdm_opt_out_signal"
+        ],
+        "medium": [
+          "partner_signal",
+          "weak_attribution_generic_numeric_citation_only"
+        ],
+        "low": [
+          "domain_category_uncertain"
+        ]
+      },
+      "review_reason_flat": [
+        "ai_or_tdm_opt_out_signal",
+        "partner_signal",
+        "weak_attribution_generic_numeric_citation_only",
+        "domain_category_uncertain"
+      ]
+    }
+  },
+  "evidence": {
+    "license": {
+      "creative_commons": [
+        {
+          "type": "creative_commons",
+          "match": "cCbY",
+          "context": "o=\"16/9\" style=\"background-image:url(https://tbi-assets.twic.pics/ctf/6fyT17lQGxcCbYaRvqIT6H/9de7022b24d20ad6eb28241b1d3a0889/Newsletter_2.webp?fm=webp), url(&quot;https://tbi-assets.s3.eu-west-2.amazonaws.com/all-images/placeholder.png&quot;);"
+        },
+        {
+          "type": "creative_commons",
+          "match": "cCbY",
+          "context": "o=\"16/9\" style=\"background-image:url(https://tbi-assets.twic.pics/ctf/6fyT17lQGxcCbYaRvqIT6H/9de7022b24d20ad6eb28241b1d3a0889/Newsletter_2.webp?fm=webp), url(&quot;https://tbi-assets.s3.eu-west-2.amazonaws.com/all-images/placeholder.png&quot;);"
+        },
+        {
+          "type": "creative_commons",
+          "match": "cCbY",
+          "context": "o=\"16/9\" style=\"background-image:url(https://tbi-assets.twic.pics/ctf/6fyT17lQGxcCbYaRvqIT6H/9de7022b24d20ad6eb28241b1d3a0889/Newsletter_2.webp?fm=webp), url(&quot;https://tbi-assets.s3.eu-west-2.amazonaws.com/all-images/placeholder.png&quot;);"
+        },
+        {
+          "type": "creative_commons",
+          "match": "cCbY",
+          "context": "o=\"16/9\" style=\"background-image:url(https://tbi-assets.twic.pics/ctf/6fyT17lQGxcCbYaRvqIT6H/9de7022b24d20ad6eb28241b1d3a0889/Newsletter_2.webp?fm=webp), url(&quot;https://tbi-assets.s3.eu-west-2.amazonaws.com/all-images/placeholder.png&quot;);"
+        }
+      ],
+      "restricted_terms": [],
+      "rights_reserved": [
+        {
+          "type": "rights_reserved",
+          "match": "copyright ",
+          "context": "al intelligence, boost innovation and unlock economic growth by modernising its copyright law.\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/><meta name=\"description\" content=\"The UK can support artists, encourage responsible u"
+        },
+        {
+          "type": "rights_reserved",
+          "match": "copyright ",
+          "context": "al intelligence, boost innovation and unlock economic growth by modernising its copyright law.\"/><meta property=\"og:title\" content=\"Rebooting Copyright: How the UK Can Be a Global Leader in the Arts and AI\"/><meta property=\"og:description\" content=\"T"
+        },
+        {
+          "type": "rights_reserved",
+          "match": "copyright ",
+          "context": "al intelligence, boost innovation and unlock economic growth by modernising its copyright law.\"/><meta property=\"og:url\" content=\"https://institute.global/insights/tech-and-digitalisation/rebooting-copyright-how-the-uk-can-be-a-global-leader-in-the-a"
+        },
+        {
+          "type": "rights_reserved",
+          "match": "copyright ",
+          "context": "these concerns the data that go into AI training. Today, the application of UK copyright law to the training of AI models remains contested. Unfortunately, the current debate is too often framed as a zero-sum game, in which AI developers and rights"
+        }
+      ],
+      "terms_links": [
+        {
+          "href": "/insights/tech-and-digitalisation/rebooting-copyright-how-the-uk-can-be-a-global-leader-in-the-arts-and-ai#foreword",
+          "rel": [],
+          "text": "F o r e w o r d"
+        },
+        {
+          "href": "/insights/tech-and-digitalisation/rebooting-copyright-how-the-uk-can-be-a-global-leader-in-the-arts-and-ai#executive-summary",
+          "rel": [],
+          "text": "E x e c u t i v e S u m m a r y"
+        },
+        {
+          "href": "/insights/tech-and-digitalisation/rebooting-copyright-how-the-uk-can-be-a-global-leader-in-the-arts-and-ai#reframing-the-ai-and-copyright-debate",
+          "rel": [],
+          "text": "Chapter 1 R e f r a m i n g t h e A I a n d C o p y r i g h t D e b a t e"
+        },
+        {
+          "href": "/insights/tech-and-digitalisation/rebooting-copyright-how-the-uk-can-be-a-global-leader-in-the-arts-and-ai#understanding-the-regulatory-landscape-in-the-uk",
+          "rel": [],
+          "text": "Chapter 2 U n d e r s t a n d i n g t h e R e g u l a t o r y L a n d s c a p e i n t h e U K"
+        },
+        {
+          "href": "/insights/tech-and-digitalisation/rebooting-copyright-how-the-uk-can-be-a-global-leader-in-the-arts-and-ai#strengthen-ai-preferences-standards-for-rights-holders",
+          "rel": [],
+          "text": "Chapter 3 S t r e n g t h e n A I - P r e f e r e n c e s S t a n d a r d s f o r R i g h t s H o l d e r s"
+        },
+        {
+          "href": "/insights/tech-and-digitalisation/rebooting-copyright-how-the-uk-can-be-a-global-leader-in-the-arts-and-ai#advance-a-multi-pillar-transparency-approach",
+          "rel": [],
+          "text": "Chapter 4 A d v a n c e a M u l t i - P i l l a r T r a n s p a r e n c y A p p r o a c h"
+        },
+        {
+          "href": "/insights/tech-and-digitalisation/rebooting-copyright-how-the-uk-can-be-a-global-leader-in-the-arts-and-ai#establish-strong-standards-for-ai-and-creativity",
+          "rel": [],
+          "text": "Chapter 5 E s t a b l i s h S t r o n g S t a n d a r d s f o r A I a n d C r e a t i v i t y"
+        },
+        {
+          "href": "/insights/tech-and-digitalisation/rebooting-copyright-how-the-uk-can-be-a-global-leader-in-the-arts-and-ai#support-the-transition-of-the-creative-industries-in-the-generative-ai-era",
+          "rel": [],
+          "text": "Chapter 6 S u p p o r t t h e T r a n s i t i o n o f t h e C r e a t i v e I n d u s t r i e s i n t h e G e n e r a t i v e - A I E r a"
+        },
+        {
+          "href": "/insights/tech-and-digitalisation/rebooting-copyright-how-the-uk-can-be-a-global-leader-in-the-arts-and-ai#conclusion",
+          "rel": [],
+          "text": "Chapter 7 C o n c l u s i o n"
+        },
+        {
+          "href": "/insights/tech-and-digitalisation/rebooting-copyright-how-the-uk-can-be-a-global-leader-in-the-arts-and-ai#acknowledgements",
+          "rel": [],
+          "text": "Chapter 8 A c k n o w l e d g e m e n t s"
+        }
+      ]
+    },
+    "paywall": {
+      "paywall": [],
+      "registration": [],
+      "schema_is_accessible_for_free": true
+    },
+    "robots": {
+      "robots_url": "https://institute.global/robots.txt",
+      "robots_fetch_status": "ok",
+      "robots_checked_at": "2026-06-08T18:52:34.877810+00:00",
+      "robots_allowed": true,
+      "robots_target_url": "https://institute.global/insights/tech-and-digitalisation/rebooting-copyright-how-the-uk-can-be-a-global-leader-in-the-arts-and-ai",
+      "ai_bot_blocked": false,
+      "blocked_ai_agents": [],
+      "robots_evidence": [
+        "user-agent: *",
+        "allow: /",
+        "Disallow: /*?*"
+      ],
+      "robots_text_hash": "3b813ab3fa8826cebc839c1e4f374436bc5e39dddb36a0201050aec484395133"
+    },
+    "opt_out": {
+      "tdm_reservation": "reserved",
+      "opt_out_status": "opt_out_signal",
+      "opt_out_evidence": [
+        {
+          "type": "link",
+          "rel": [
+            "noreferrer"
+          ],
+          "href": "https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240510/"
+        }
+      ],
+      "robots_meta_values": [
+        [
+          "robots",
+          "index, follow"
+        ]
+      ]
+    },
+    "partner": {
+      "partner_status": "partner_signal",
+      "partner_provider": null,
+      "partner_evidence": [
+        {
+          "type": "partner_phrase",
+          "match": "in partnership with",
+          "context": "or such an initiative already exists. In October 2020, a consortium of academics and professionals, in partnership with the Nesta Policy and Evidence Centre, wrote an open letter to then-chancellor Rishi Sunak advocating for the centre. The letter, backed by economic and policy research from Nesta"
+        },
+        {
+          "type": "partner_phrase",
+          "match": "in partnership with",
+          "context": "or such an initiative already exists. In October 2020, a consortium of academics and professionals, in partnership with the Nesta Policy and Evidence Centre, wrote an open letter to then-chancellor Rishi Sunak advocating for the centre. The letter, backed by economic and policy research from Nesta"
+        },
+        {
+          "type": "partner_phrase",
+          "match": "in partnership with",
+          "context": "or such an initiative already exists. In October 2020, a consortium of academics and professionals, in partnership with the Nesta Policy and Evidence Centre, wrote an open letter to then-chancellor Rishi Sunak advocating for the centre. The letter, backed by economic and policy research from Nesta"
+        },
+        {
+          "type": "partner_phrase",
+          "match": "in partnership with",
+          "context": "or such an initiative already exists. In October 2020, a consortium of academics and professionals, in partnership with the Nesta Policy and Evidence Centre, wrote an open letter to then-chancellor Rishi Sunak advocating for the centre. The letter, backed by economic and policy research from Nesta"
+        }
+      ]
+    },
+    "source_policy": {},
+    "attribution": {
+      "attribution_status": "generic_numeric_citation_only",
+      "attribution_score": 0.35,
+      "attribution_evidence": [
+        {
+          "type": "generic_numeric_citations",
+          "markers": [
+            "[3]",
+            "[4]",
+            "[7]",
+            "[5]",
+            "[10]",
+            "[1]",
+            "[11]",
+            "[4]",
+            "[7]",
+            "[14]",
+            "[15]",
+            "[3]",
+            "[9]",
+            "[12]",
+            "[15]",
+            "[2]",
+            "[4]",
+            "[11]"
+          ]
+        }
+      ]
+    },
+    "overlap": {
+      "overlap_status": "no_detected_overlap",
+      "verbatim_ratio": 0.0,
+      "verbatim_ratio_13gram": 0.0,
+      "near_verbatim_ratio": 0.0,
+      "max_sentence_similarity": 0.0,
+      "source_snippet_overlap": 0.0,
+      "matched_sentences": [],
+      "answer_sentence_count": 5,
+      "source_sentence_count": 500
+    }
+  },
+  "source_occurrence_enrichment": {
+    "source_role": "cited",
+    "rank": 12,
+    "source_visibility": "full_pool",
+    "citation_marker": null,
+    "analysis_text_basis": "fetched_main_text",
+    "analysis_text_chars": 12000,
+    "content_available_for_analysis": true,
+    "text_available_for_analysis": true,
+    "attribution_status": "generic_numeric_citation_only",
+    "attribution_score": 0.35,
+    "overlap_status": "no_detected_overlap",
+    "verbatim_ratio": 0.0,
+    "near_verbatim_ratio": 0.0,
+    "max_sentence_similarity": 0.0,
+    "matched_sentences": []
+  }
+}

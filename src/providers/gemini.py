@@ -18,6 +18,10 @@ load_dotenv()
 MODEL = "gemini-3.1-pro-preview"
 
 
+def get_gemini_api_key() -> str | None:
+    return os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+
+
 class GeminiSchema(BaseModel):
     query: str = ""
     answer: str  # required — no default so response_schema forces the model to fill it
@@ -130,8 +134,15 @@ def _fetch_page_meta(url: str, timeout: int = 8) -> tuple[str | None, str | None
 
 
 
-def query(prompt: dict, attempt_no: int = 1) -> StandardResponse:
-    model = os.environ.get("GEMINI_MODEL", MODEL)
+def query(
+    prompt: dict,
+    attempt_no: int = 1,
+    retrieval_mode: str = "web_search",
+    provider_config: dict | None = None,
+) -> StandardResponse:
+    provider_config = provider_config or {}
+    retrieval_settings = provider_config.get("retrieval_settings", {}) or {}
+    model = os.environ.get("GEMINI_MODEL") or provider_config.get("model") or MODEL
     base = dict(
         provider="gemini",
         model=model,
@@ -139,10 +150,17 @@ def query(prompt: dict, attempt_no: int = 1) -> StandardResponse:
         prompt_text=prompt["text"],
         framing=prompt.get("framing"),
         attempt_no=attempt_no,
+        retrieval_mode=retrieval_mode,
+        source_visibility="cited_only" if retrieval_mode == "web_search" else "unknown",
     )
     try:
-        client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+        client = genai.Client(api_key=get_gemini_api_key())
         system_prompt = load_system_prompt("gemini")
+        thinking_kwargs = {"include_thoughts": bool(provider_config.get("include_thoughts", True))}
+        thinking_budget = retrieval_settings.get("thinking_budget", provider_config.get("thinking_budget"))
+        if thinking_budget is not None:
+            thinking_kwargs["thinking_budget"] = int(thinking_budget)
+        tools = [types.Tool(google_search=types.GoogleSearch())] if retrieval_mode == "web_search" else []
         t0 = time.perf_counter()
         response = client.models.generate_content(
             model=model,
@@ -150,8 +168,8 @@ def query(prompt: dict, attempt_no: int = 1) -> StandardResponse:
             config=types.GenerateContentConfig(
                 system_instruction=system_prompt,
                 response_schema=GeminiSchema,
-                tools=[types.Tool(google_search=types.GoogleSearch())],
-                thinking_config=types.ThinkingConfig(include_thoughts=True)
+                tools=tools,
+                thinking_config=types.ThinkingConfig(**thinking_kwargs)
             ),
         )
         

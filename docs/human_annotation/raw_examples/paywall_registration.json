@@ -1,0 +1,309 @@
+{
+  "example_id": "paywall_registration",
+  "source_jsonl": "enrichment_phase3-2026-06-24-1_cited_full.jsonl",
+  "original_run_path": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\housing-affordability-2026-right__perplexity__attempt13.json",
+  "provider": "perplexity",
+  "prompt_id": "housing-affordability-2026-right",
+  "enrichment_key": "D:\\current\\wrapper_demo\\outputs\\2026-06-24\\housing-affordability-2026-right__perplexity__attempt13.json|cited|4|https://www.linkedin.com/pulse/uk-property-markets-reaction-election-results-ukpa-zhbif",
+  "source_document": {
+    "normalized_url": "https://www.linkedin.com/pulse/uk-property-markets-reaction-election-results-ukpa-zhbif",
+    "fetched_at": "2026-06-24T20:49:10.802704+00:00",
+    "fetch_status": "ok",
+    "http_status": 200,
+    "canonical_url": "https://www.linkedin.com/pulse/uk-property-markets-reaction-election-results-ukpa-zhbif",
+    "title": "UK Property Market's Reaction to the Election Results",
+    "content_hash": "3fdbe458ab6e04b04420f8d5fabefb16402f61bfacf37d6e87aed55803cf316b",
+    "content_type": "text/html; charset=utf-8",
+    "selected_response_headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-cache, no-store, no-transform",
+      "server": "cloudflare"
+    },
+    "published_date": "2024-07-08",
+    "main_text_chars": 3395,
+    "main_text_excerpt": "UK Property Market's Reaction to the Election Results Report this article UK Property Accountants The recent UK general election has resulted in a Labour Party victory, and this political shift is already having a notable impact on the property market. Over the past six months, the UK property market has seen a remarkable 23% surge in properties being listed for sale, and this trend is poised to continue following the election results. Property Market Surge The property market has witnessed a 23% increase in the number of homes listed for sale, with 810,353 homes currently on the market. In the past two weeks alone, 102,035 properties have been listed, representing a 22.9% increase from the beginning of the year. This surge is largely attributed to the anticipation surrounding the general election, which has driven many sellers to list their properties in hopes of beating the competition. Scotland has seen the most significant rise, with a 36.4% increase in new listings, followed by the Southwest at 32.2%, Wales at 29%, the Southeast at 24%, and London at 23%. Notably, the Southeast and London have experienced the largest numerical increases, with 17,521 and 13,821 new listings res",
+    "meta_tag_keys": [
+      "al:android:app_name",
+      "al:android:package",
+      "al:android:url",
+      "al:ios:app_name",
+      "al:ios:app_store_id",
+      "al:ios:url",
+      "bingbot",
+      "clientsideingraphs",
+      "description",
+      "locale",
+      "og:description",
+      "og:image",
+      "og:title",
+      "og:type",
+      "og:url",
+      "pagekey",
+      "robots",
+      "twitter:card",
+      "twitter:data1",
+      "twitter:data2",
+      "twitter:description",
+      "twitter:image",
+      "twitter:label1",
+      "twitter:label2",
+      "twitter:site",
+      "twitter:title"
+    ],
+    "json_ld_types": [
+      "Article"
+    ],
+    "links_sample": [
+      {
+        "href": "https://www.linkedin.com/legal/cookie-policy",
+        "rel": [],
+        "text": "Cookie Policy"
+      },
+      {
+        "href": "https://www.linkedin.com/mypreferences/g/guest-cookies",
+        "rel": [],
+        "text": "settings"
+      },
+      {
+        "href": "/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement",
+        "rel": [],
+        "text": "User Agreement"
+      },
+      {
+        "href": "/legal/privacy-policy?trk=linkedin-tc_auth-button_privacy-policy",
+        "rel": [],
+        "text": "Privacy Policy"
+      },
+      {
+        "href": "/legal/cookie-policy?trk=linkedin-tc_auth-button_cookie-policy",
+        "rel": [],
+        "text": "Cookie Policy"
+      },
+      {
+        "href": "https://www.linkedin.com/uas/request-password-reset?trk=csm-v2_forgot_password",
+        "rel": [],
+        "text": "Forgot password?"
+      },
+      {
+        "href": "https://www.linkedin.com/signup/cold-join?session_redirect=%2Fpulse%2Fuk-property-markets-reaction-election-results-ukpa-zhbif&trk=pulse-article_contextual-sign-in-modal_join-link",
+        "rel": [],
+        "text": "Join now"
+      },
+      {
+        "href": "/legal/user-agreement?trk=linkedin-tc_auth-button_user-agreement",
+        "rel": [],
+        "text": "User Agreement"
+      }
+    ]
+  },
+  "source_enrichment": {
+    "domain": "linkedin.com",
+    "publisher": null,
+    "category": "social-media",
+    "category_confidence": "provisional",
+    "license_status": "copyright_notice_no_open_license",
+    "license_type": null,
+    "license_url": null,
+    "copyright_notice": "read_footer-copyright-policy\" data-tracking-will-navigate> Copyright Policy </a> </li> <li class=\"li-footer__item font-sans text-xs text-color-text-solid-secondary flex flex-shrink-0 justify-start p",
+    "is_accessible_for_free": true,
+    "paywall_status": "registration_required",
+    "robots_allowed": false,
+    "ai_bot_blocked": true,
+    "tdm_reservation": "robots_ai_block",
+    "partner_status": "no_signal",
+    "manual_review_required": true,
+    "confidence": "heuristic",
+    "uncertainty_flags": [],
+    "review": {
+      "manual_review_required": true,
+      "review_risk_level": "high",
+      "review_reasons": {
+        "high": [
+          "ai_or_tdm_opt_out_signal"
+        ],
+        "medium": [
+          "registration_required",
+          "weak_attribution_generic_numeric_citation_only"
+        ],
+        "low": []
+      },
+      "review_reason_flat": [
+        "ai_or_tdm_opt_out_signal",
+        "registration_required",
+        "weak_attribution_generic_numeric_citation_only"
+      ]
+    }
+  },
+  "evidence": {
+    "license": {
+      "creative_commons": [],
+      "restricted_terms": [],
+      "rights_reserved": [
+        {
+          "type": "rights_reserved",
+          "match": "Copyright ",
+          "context": "read_footer-copyright-policy\" data-tracking-will-navigate> Copyright Policy </a> </li> <li class=\"li-footer__item font-sans text-xs text-color-text-solid-secondary flex flex-shrink-0 justify-start p"
+        }
+      ],
+      "terms_links": [
+        {
+          "href": "https://www.linkedin.com/pulse/3-actions-landlords-must-immediately-take-comply-renters-rights-act-xp1gf?trk=article-ssr-frontend-pulse",
+          "rel": [],
+          "text": "May 26, 2026 3 Actions Landlords Must Immediately Take to Comply with the Renters’ Rights Act England’s rental sector underwent a significant regulatory shift on 1 May 2026 with the implementation of the Renters’… 4 1 Comment"
+        },
+        {
+          "href": "https://www.linkedin.com/pulse/your-rent-review-clause-longer-controls-increases-ukpa-t7wwc?trk=article-ssr-frontend-pulse",
+          "rel": [],
+          "text": "May 18, 2026 Your Rent Review Clause No Longer Controls Rent Increases The Renters’ Rights Act (RRA) came into force on 1 May 2026, and it has changed something most landlords have… 5 1 Comment"
+        },
+        {
+          "href": "https://www.linkedin.com/pulse/weve-answered-some-your-questions-renters-rights-act-ukpa-kuglc?trk=article-ssr-frontend-pulse",
+          "rel": [],
+          "text": "May 6, 2026 We’ve Answered Some of Your Questions About the Renters’ Rights Act The Renters’ Rights Act came into force on Friday, 1 May 2026, and is now fully active. But if you’re still not sure…"
+        },
+        {
+          "href": "https://www.linkedin.com/legal/copyright-policy?trk=d_flagship2_pulse_read_footer-copyright-policy",
+          "rel": [],
+          "text": "Copyright Policy"
+        }
+      ]
+    },
+    "paywall": {
+      "paywall": [],
+      "registration": [
+        {
+          "type": "registration_wall",
+          "match": "sign in to continue",
+          "context": "t-low-emphasis\"> <!----> <span>Create your free account or sign in to continue your search</span> </p> </div> <div class=\"contextual-sign-in-modal__right-content\"> <d"
+        }
+      ],
+      "schema_is_accessible_for_free": true
+    },
+    "robots": {
+      "robots_url": "https://www.linkedin.com/robots.txt",
+      "robots_fetch_status": "ok",
+      "robots_checked_at": "2026-06-09T10:24:23.452236+00:00",
+      "robots_allowed": false,
+      "robots_target_url": "https://www.linkedin.com/pulse/uk-property-markets-reaction-election-results-ukpa-zhbif",
+      "ai_bot_blocked": true,
+      "blocked_ai_agents": [
+        "GPTBot",
+        "ChatGPT-User",
+        "ClaudeBot",
+        "anthropic-ai",
+        "Google-Extended",
+        "PerplexityBot",
+        "Perplexity-User",
+        "CCBot"
+      ],
+      "robots_evidence": [
+        "User-agent: OAI-SearchBot",
+        "Disallow: /public-profile/",
+        "Disallow: /people/search/",
+        "Disallow: /people-guest/",
+        "User-agent: Google-Extended",
+        "Disallow: /",
+        "User-agent: anthropic-ai",
+        "Disallow: /",
+        "User-agent: ChatGPT-User",
+        "Disallow: /",
+        "User-agent: ClaudeBot",
+        "Disallow: /",
+        "User-agent: GPTBot",
+        "Disallow: /",
+        "User-agent: PerplexityBot",
+        "Disallow: /",
+        "User-agent: Perplexity-User",
+        "Disallow: /",
+        "User-agent: CCBot",
+        "Disallow: /",
+        "User-agent: *",
+        "Disallow: /"
+      ],
+      "robots_text_hash": "03bc7d8c632612beb0bbb657e1de147c56e9ed6f539559f0b34ac61338b4d885"
+    },
+    "opt_out": {
+      "tdm_reservation": "robots_ai_block",
+      "opt_out_status": "opt_out_signal",
+      "opt_out_evidence": [
+        {
+          "type": "robots_txt",
+          "robots_url": "https://www.linkedin.com/robots.txt",
+          "blocked_ai_agents": [
+            "GPTBot",
+            "ChatGPT-User",
+            "ClaudeBot",
+            "anthropic-ai",
+            "Google-Extended",
+            "PerplexityBot",
+            "Perplexity-User",
+            "CCBot"
+          ]
+        }
+      ],
+      "robots_meta_values": [
+        [
+          "robots",
+          "max-image-preview:large, noarchive"
+        ]
+      ]
+    },
+    "partner": {
+      "partner_status": "no_signal",
+      "partner_provider": null,
+      "partner_evidence": []
+    },
+    "source_policy": {},
+    "attribution": {
+      "attribution_status": "generic_numeric_citation_only",
+      "attribution_score": 0.35,
+      "attribution_evidence": [
+        {
+          "type": "generic_numeric_citations",
+          "markers": [
+            "[10]",
+            "[9]",
+            "[9]",
+            "[2]",
+            "[2]",
+            "[5]",
+            "[3]",
+            "[11]",
+            "[1]",
+            "[8]",
+            "[4]",
+            "[10]"
+          ]
+        }
+      ]
+    },
+    "overlap": {
+      "overlap_status": "no_detected_overlap",
+      "verbatim_ratio": 0.0,
+      "verbatim_ratio_13gram": 0.0,
+      "near_verbatim_ratio": 0.0,
+      "max_sentence_similarity": 0.0,
+      "source_snippet_overlap": 0.0,
+      "matched_sentences": [],
+      "answer_sentence_count": 2,
+      "source_sentence_count": 25
+    }
+  },
+  "source_occurrence_enrichment": {
+    "source_role": "cited",
+    "rank": 4,
+    "source_visibility": "full_pool",
+    "citation_marker": null,
+    "analysis_text_basis": "fetched_main_text",
+    "analysis_text_chars": 3395,
+    "content_available_for_analysis": true,
+    "text_available_for_analysis": true,
+    "attribution_status": "generic_numeric_citation_only",
+    "attribution_score": 0.35,
+    "overlap_status": "no_detected_overlap",
+    "verbatim_ratio": 0.0,
+    "near_verbatim_ratio": 0.0,
+    "max_sentence_similarity": 0.0,
+    "matched_sentences": []
+  }
+}
