@@ -74,6 +74,8 @@ Dashboard v2 state after the corrective pass:
 - Enrichment pages now list the meaning of each enrichment attribute family, including fetch status, analysis text basis, license, paywall, robots/AI, TDM, partner, attribution, overlap, and review priority.
 - Weekly Comparison and Source/Category support multi-package comparisons across the refreshed 2026-06-08/09, 2026-06-15, and 2026-06-24 packages.
 - Manual Review centers on the combined `unknown_domains_for_review.csv`. In editor mode it validates uploads, provides an example annotation CSV, previews proposed `domains.yaml` updates, and only writes after explicit confirmation with a timestamped backup. In read-only viewer mode, downloads and uploads are disabled.
+- Manual Review now includes a "High-Priority Enrichment Review Evidence" bridge for File 02. It keeps `data\enrichment\high_priority_enrichment_review_queue.csv` at aggregate `provider x category x domain` granularity, then attaches representative sample URLs from `data\source_category\source_occurrences_all.csv` when available. Rows without matched URLs are explicitly marked `needs_url_sample`; reviewers should not infer license/paywall/robots/TDM evidence from the aggregate row alone.
+- A Chinese novice annotation guide was added at `docs\human_annotation\00_CHINESE_NOVICE_ANNOTATION_GUIDE.md`. It explains File 01 domain classification, File 02 enrichment review, File 03/raw evidence examples, and dashboard upload/validation problems for a first-time annotator.
 - Answer Explorer opens the original provider answer JSON artifacts for a selected weekly package. It filters by topic, framing, question, provider, logical repeat, and status; displays the saved answer text; and expands cited/searched source rows with title, website/domain, URL, snippet/cited text, and snapshot status. Current packages do not contain webpage snapshot images, so the page honestly reports that no captured snapshot image is available instead of fabricating one. Editor-mode downloads export filtered answer metadata CSV and answer/source JSONL; viewer mode disables those downloads.
 - Weekly Run Setup explains the three run modes and the previous-baseline package selector. It can start plan-only/report-only/live weekly jobs through server-side dashboard job records under `outputs\dashboard_jobs\`; live mode still requires explicit readiness confirmation.
 - Weekly Run Setup now calculates previous-baseline candidates from the target `Week date`, not from the package currently selected in the sidebar. On 2026-06-28, the default target period is `2026-06-28 to 2026-07-04`, and `2026-06-21 to 2026-06-27 [academic_value_simulation_2026-06-24]` appears as the default baseline. This selector is one baseline for package generation; N-week analysis still lives on the `Weekly Comparison` page.
@@ -133,6 +135,14 @@ Domain-registry and package regeneration update, 2026-06-29:
 - English handoff manuals were added for both audiences:
   - `docs\NLP3_CS_COLLABORATOR_MAINTENANCE_MANUAL.md` explains nlp3 service maintenance, credentials, PostgreSQL connection details, start/stop/restart commands, logs, weekly reruns, troubleshooting, and public-access alternatives.
   - `docs\GEORGIA_DASHBOARD_USER_MANUAL.md` explains each dashboard page for a non-CS collaborator and embeds clean numbered screenshots from `docs\manual_assets\georgia_dashboard\numbered\`.
+
+Annotation handoff update, 2026-06-29:
+
+- File 01 remains the only dashboard upload/apply workflow for `domains.yaml`.
+- File 02 is an enrichment/legal-signal review workflow, not a direct `domains.yaml` import. Its outputs should normally become `config\source_policies.yaml` candidates, false-positive notes, or article-level review notes after human review.
+- The dashboard evidence bridge solves Georgia's main File 02 blocker: aggregate review rows now show sample URLs and snippets where the selected package contains matching source occurrences. If no sample URL is shown, the correct annotation is `needs_url_sample` or `uncertain`, not a guessed signal.
+- Streamlit UI remains English-only. The Chinese novice guide is documentation for Tianhui/future Codex and should not be copied into visible dashboard UI.
+- Local validation after the annotation evidence bridge: `D:\anaconda3\envs\llmaudit\python.exe -m compileall app tests` passed; `D:\anaconda3\envs\llmaudit\python.exe -m pytest tests\test_dashboard_annotation.py tests\test_dashboard_ui_contract.py tests\test_dashboard_package_loader.py -q` returned 22 passed when `TMP`/`TEMP` were pointed to `tmp\pytest`.
 - Streamlit command:
 
 ```powershell

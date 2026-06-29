@@ -45,8 +45,9 @@ PAGE_DESCRIPTIONS: dict[str, str] = {
     "manual_review": (
         "This page supports human domain annotation. The primary file is the combined unknown-domain CSV. "
         "In editor mode, uploads are validated, converted into proposed domains.yaml updates, previewed, "
-        "and applied only after explicit confirmation with a timestamped backup. In viewer mode, uploads "
-        "and downloads are disabled."
+        "and applied only after explicit confirmation with a timestamped backup. It also shows representative "
+        "URL samples for aggregate high-priority enrichment review rows when the selected package contains them. "
+        "In viewer mode, uploads and downloads are disabled."
     ),
     "answer_explorer": (
         "This page opens the original provider answer JSON files for the selected weekly package. It lets users "
@@ -155,6 +156,7 @@ SECTION_CAPTIONS: dict[str, str] = {
     "multiweek_source": "This comparison uses selected weekly packages to show how source category and domain mix changes over time.",
     "enrichment": "Enrichment attributes are machine-visible source signals for triage and evidence quality review.",
     "review_queue": "High-priority rows are review workload, not legal-risk findings.",
+    "manual_enrichment_evidence": "File 02 aggregate enrichment rows are shown with representative URL samples where the selected package contains matching source occurrences.",
     "faithful_relevance": "Relevance summarizes semantic alignment between answer text and searched or cited source text.",
     "faithful_diversity": "Diversity summarizes concentration and semantic repetition in searched or cited source pools.",
     "faithful_coverage": "Coverage summarizes how much answer text can be linked to available source evidence.",
@@ -205,6 +207,17 @@ COLUMN_DEFINITIONS: dict[str, str] = {
     "charts": "Number of generated chart image artifacts listed in manifest.json.",
     "data_files": "Number of generated CSV/data artifacts listed in manifest.json.",
     "review_inputs": "Number of review input files listed in manifest.json.",
+    "occurrences": "Number of source occurrences represented by an aggregate review row.",
+    "evidence_status": "Whether the dashboard found representative URL samples for an aggregate review row.",
+    "suggested_georgia_review_status": "Suggested annotation status for the reviewer; needs_url_sample means do not infer evidence from the aggregate row alone.",
+    "match_level": "How the evidence sample was matched: provider+domain+category is strongest, domain-only is weakest.",
+    "sample_count": "Number of representative URL samples attached to the aggregate row.",
+    "sample_urls": "Representative source URLs found for the aggregate review row.",
+    "sample_titles": "Titles for the representative source URLs, when available.",
+    "sample_source_roles": "Whether the sample URLs appeared as cited or searched sources.",
+    "sample_prompts": "Prompt IDs where the sample URLs appeared.",
+    "sample_repeats": "Logical repeat indices where the sample URLs appeared.",
+    "sample_evidence_excerpt": "Provider snippet or captured source excerpt for the sample URL; it is a starting point, not the full legal evidence.",
     "batch_name": "Physical collection or enrichment batch manifest name.",
     "logical_repeats": "The logical repeat indices represented by this batch.",
     "repeat_start": "First logical repeat represented by this batch.",
@@ -338,7 +351,7 @@ PAGE_COLUMN_GROUPS: dict[str, tuple[str, ...]] = {
     "enrichment": ("source_role", "attribute", "provider", "value", "count", "share", "analysis_text_basis", "license_status", "paywall_status", "robots_ai_status", "tdm_reservation", "partner_status", "attribution_status", "overlap_status", "review_risk_level"),
     "faithful_diversity": ("repeat_index", "provider", "source_role", "runs", "mean_relevance", "mean_importance", "strong_or_moderate_support_share", "covered_sentence_share", "mean_semantic_diversity_score", "mean_redundancy_score", "mean_effective_domains", "claim_support_label", "best_cited_support_score", "best_searched_support_score"),
     "weekly_comparison": ("week", "provider", "source_role", "category", "domain", "count", "share", "transition", "new_domains", "dropped_domains", "mean_semantic_diversity_score", "mean_redundancy_score", "mean_effective_domains"),
-    "manual_review": ("domain", "total_occurrences", "searched_occurrences", "cited_occurrences", "unique_urls", "unique_prompts", "suggested_category", "collaborator_category", "collaborator_publisher", "collaborator_notes", "remove"),
+    "manual_review": ("domain", "total_occurrences", "searched_occurrences", "cited_occurrences", "unique_urls", "unique_prompts", "suggested_category", "collaborator_category", "collaborator_publisher", "collaborator_notes", "remove", "review_risk_level", "occurrences", "evidence_status", "suggested_georgia_review_status", "match_level", "sample_count", "sample_urls", "sample_evidence_excerpt"),
     "answer_explorer": ("week", "collection", "batch_name", "provider", "topic", "framing", "prompt_id", "prompt_text", "repeat_index", "attempt_no", "status", "model", "timestamp", "retrieval_mode", "n_cited", "n_searched", "answer_preview", "answer_chars", "source_role", "rank", "title", "website", "url", "snippet", "citation_marker", "cited_text", "snapshot_path", "snapshot_available"),
 }
 

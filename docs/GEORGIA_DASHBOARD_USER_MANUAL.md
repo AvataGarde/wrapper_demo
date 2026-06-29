@@ -1245,6 +1245,32 @@ where each row is a `provider x category x domain` combination. The same domain
 can appear more than once because different providers, source roles, categories,
 or evidence signals may have produced different review contexts.
 
+### How to use the enrichment evidence bridge:
+
+The Manual Review page now includes a `High-Priority Enrichment Review Evidence`
+section. It starts from File 02, the aggregate enrichment queue, and adds
+representative sample URLs from the selected weekly package when the dashboard
+can match them by provider, domain, and category.
+
+Use this section before annotating File 02. The important fields are:
+
+- `evidence_status`: whether a URL sample was found.
+- `sample_urls`: representative pages to inspect.
+- `sample_titles`: titles for those pages when available.
+- `sample_source_roles`: whether the page appeared as a searched or cited
+  source.
+- `sample_evidence_excerpt`: a short snippet or source excerpt to help identify
+  the page.
+
+If `evidence_status` is `sample_url_available`, open the sample URL and annotate
+what you can observe. If `evidence_status` is `no_matching_url`, do not infer a
+licence, paywall, robots/TDM, partner, attribution, or overlap signal from the
+aggregate row alone. Mark the row as `needs_url_sample` or `uncertain`, and add
+a note such as `Need URL sample for this aggregate row`.
+
+The sample URLs are representative examples, not an exhaustive list of every
+URL behind the aggregate row.
+
 For `02_high_priority_enrichment_review_queue_for_georgia.csv`, keep one
 annotation per existing row unless there is a strong reason to split it. If a
 domain-level signal is the same across repeated rows, write the full evidence

@@ -23,8 +23,10 @@ Dashboard v2 has been implemented:
 - `app\dashboard_lib\ui.py` also hides the default Streamlit top header/toolbar/status widgets and reduces the top page padding. This is the shared fix for the large blank white strip that appeared above every page.
 - `app\dashboard_lib\ui.py` renders a custom sticky mobile `Pages` navigation row for narrow screens. Keep it visible on phone-sized public views because the default Streamlit mobile menu is hidden with the framework chrome.
 - `app\dashboard_lib\access_mode.py` now controls read-only viewer mode and per-session Admin unlock. The public read-only service can expose editor controls only after the admin password succeeds in the sidebar, and that unlock is not persisted beyond the browser session.
+- `app\dashboard_lib\annotation.py` also owns Manual Review evidence helpers. `build_enrichment_review_evidence_table()` attaches representative package source-occurrence URLs to aggregate File 02 rows without changing File 02's `provider x category x domain` row unit. It must mark missing URL evidence as `needs_url_sample` rather than fabricating or inferring a URL.
 - `deploy\nlp3\current_tunnel_url.sh`, `start_tunnel.sh`, `restart_tunnel.sh`, and `notify_tunnel_url.sh` keep the current Cloudflare quick-tunnel URL discoverable and email the current public URL to Georgia and Tianhui when the tunnel starts or restarts.
 - Georgia's manual uses clean numbered screenshot assets only. Avoid adding diagonal connector lines or hand-drawn arrows unless they are verified visually after regeneration.
+- `docs\human_annotation\00_CHINESE_NOVICE_ANNOTATION_GUIDE.md` is the Chinese beginner annotation guide for Tianhui/future Codex. It may contain Chinese text because it is documentation, but visible Streamlit UI remains English-only.
 
 The refreshed package directories currently visible to the dashboard are:
 
@@ -196,6 +198,9 @@ Domain-registry refresh state, 2026-06-29:
 - Provide a visible example table and an editor-mode downloadable example annotation CSV near the upload validator.
 - Explain that the upload can be a completed copy of `unknown_domains_for_review.csv` or a CSV matching the example format.
 - Provider-specific or other review files are optional references, not required upload inputs; downloading them is editor-mode only.
+- Add a high-priority enrichment review evidence bridge for File 02. The page must load `data\enrichment\high_priority_enrichment_review_queue.csv` and attach representative URL samples from `data\source_category\source_occurrences_all.csv` by provider, domain, and category where possible.
+- File 02 remains aggregate-level (`provider x category x domain`). Do not collapse it to one row per domain, and do not present attached sample URLs as exhaustive evidence.
+- If no matching sample URL is available, the evidence table must show `evidence_status=no_matching_url` and `suggested_georgia_review_status=needs_url_sample`; the page text must tell reviewers not to guess.
 - Uploaded CSV must be validated, previewed, and summarized before apply. Uploads are editor-mode only.
 - Applying changes must create a timestamped backup of `domains.yaml`.
 - Applying changes must update only explicit reviewed domain rows and must not change raw provider JSON.
@@ -223,7 +228,7 @@ Prefer helpers under `app\dashboard_lib\`:
 - `week_metadata.py`: package names, weekly periods, collection labels, display labels.
 - `metric_dictionary.py`: metric definitions, captions, attribute definitions, caveats.
 - `comparison.py`: normalized multi-package CSV loading and comparison tables.
-- `annotation.py`: upload validation, proposed domain update preview, backup, and safe apply.
+- `annotation.py`: upload validation, proposed domain update preview, backup, safe apply, and File 02 aggregate-to-sample evidence matching.
 - `answer_explorer.py`: raw answer JSON loading, batch manifest mapping, portable run-path resolution, logical repeat mapping, source-card rows, and answer metadata/JSONL export generation.
 - `job_runner.py` or expanded `pipeline_runner.py`: command specs, background job records, status, logs, and progress.
 - `scripts/import_raw_runs_to_db.py`: PostgreSQL backfill for provider response JSON. It imports only `*__*__attempt*.json` raw response files and skips report/summary JSON in date folders.
@@ -436,6 +441,7 @@ Answer Explorer 2026-06-28 local smoke on 2026-06-29 -> `load_answer_records()` 
 NLP3 Streamlit restart after domain-aware regeneration on 2026-06-29 -> owner PID `1781930`, read-only PID `1781943`, health ok; Cloudflared PID `1370525` and PostgreSQL PID `913310` unchanged.
 Dashboard package-cache/source-artifact repair on 2026-06-29 -> nlp3 job `20260628_165237_aa674552` was verified as `succeeded` and generated `outputs/academic_value_simulation_2026-06-28`; `cached_packages()` now keys on `package_manifest_signature()` so new/updated package manifests appear after page rerun/refresh; PNG explanation cards now show chart-specific source-artifact slice notes. Local and nlp3 `pytest tests/test_dashboard_package_loader.py tests/test_dashboard_ui_contract.py -q` returned 15 passed; local and nlp3 `compileall app tests` passed; nlp3 Streamlit restarted to owner PID `1860097` and read-only PID `1860109`; public tunnel returned HTTP 200 and local read-only health returned `ok`.
 Full-CSV download and Field Guide repair on 2026-06-29 -> `app/dashboard_lib/ui.py` now centralizes full-CSV download notes and controls; `csv_preview()` annotates artifact-backed DataFrames so `bounded_dataframe()` downloads the complete source CSV even when the screen preview is bounded; chart explanation cards expose full source CSV downloads; Plotly image export buttons are removed; each page now has a top `Field guide` popover plus the bottom full dictionary. Local and nlp3 `pytest tests/test_dashboard_ui_contract.py tests/test_dashboard_package_loader.py -q` returned 17 passed; local and nlp3 `compileall app tests` passed; local and nlp3 AppTest rendered Home plus pages 1-8 with zero exceptions; nlp3 Streamlit restarted to owner PID `1923442` and read-only PID `1923453`, both health checks ok.
+Annotation evidence bridge on 2026-06-29 -> `app/dashboard_lib/annotation.py` added `build_enrichment_review_evidence_table()`; Manual Review now shows "High-Priority Enrichment Review Evidence" with File 02 aggregate rows linked to representative package source-occurrence URLs where available. `compileall app tests` passed; targeted dashboard tests returned 22 passed with `TMP`/`TEMP` set to `tmp\pytest`.
 ```
 
 Local/server parity validation, 2026-06-27:

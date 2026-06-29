@@ -5,8 +5,12 @@ from pathlib import Path
 import pandas as pd
 
 from app.dashboard_lib.access_mode import dashboard_read_only, read_only_message
-from app.dashboard_lib.annotation import apply_domain_updates, validate_annotation_dataframe
-from app.dashboard_lib.package_loader import PROJECT_ROOT, safe_artifact_path
+from app.dashboard_lib.annotation import (
+    apply_domain_updates,
+    build_enrichment_review_evidence_table,
+    validate_annotation_dataframe,
+)
+from app.dashboard_lib.package_loader import PROJECT_ROOT, load_csv_artifact, safe_artifact_path
 from app.dashboard_lib.ui import (
     bounded_dataframe,
     chart_explainer_columns,
@@ -139,8 +143,55 @@ for item in package.review_inputs:
         with cols[2]:
             render_download_button("Download", data=path.read_bytes(), file_name=path.name, key=f"download-{rel}")
 
-annotation_root = PROJECT_ROOT / "outputs" / "human_annotation"
+st.subheader("High-Priority Enrichment Review Evidence")
+section_note("manual_enrichment_evidence")
+st.caption(
+    "File 02 is an aggregate provider/category/domain queue. This table keeps each aggregate row intact and adds representative sample URLs from the selected package when available."
+)
+try:
+    enrichment_queue = load_csv_artifact(package, "data/enrichment/high_priority_enrichment_review_queue.csv", nrows=None)
+except Exception as exc:
+    st.warning(f"Could not load high-priority enrichment queue: {exc}")
+    enrichment_queue = pd.DataFrame()
+try:
+    occurrence_samples = load_csv_artifact(package, "data/source_category/source_occurrences_all.csv", nrows=None)
+except Exception as exc:
+    st.warning(f"Could not load source occurrence samples: {exc}")
+    occurrence_samples = pd.DataFrame()
+
+enrichment_evidence = build_enrichment_review_evidence_table(enrichment_queue, occurrence_samples)
+table_col, info_col = chart_explainer_columns()
+with table_col:
+    bounded_dataframe(enrichment_evidence, max_rows=100)
+with info_col:
+    render_context_panel(
+        "File 02 evidence bridge",
+        summary=(
+            "Use this table to decide which page examples to inspect for high-priority enrichment review rows. "
+            "Rows without sample URLs are explicitly marked needs_url_sample; do not guess from the aggregate row alone."
+        ),
+        fields=(
+            "review_risk_level",
+            "provider",
+            "category",
+            "domain",
+            "occurrences",
+            "evidence_status",
+            "sample_urls",
+            "sample_evidence_excerpt",
+        ),
+        source="data/enrichment/high_priority_enrichment_review_queue.csv",
+        source_detail="Sample URLs are matched from data/source_category/source_occurrences_all.csv by provider, domain, and category where possible.",
+        notes=(
+            "Review priority is workload triage, not legal risk.",
+            "File 02 remains aggregate-level; repeated domains can still need separate row-level notes.",
+            "If evidence_status is no_matching_url, mark the row needs_url_sample or uncertain.",
+        ),
+    )
+
+annotation_root = PROJECT_ROOT / "docs" / "human_annotation"
 guide_files = [
+    "00_CHINESE_NOVICE_ANNOTATION_GUIDE.md",
     "01_README.md",
     "02_GEORGIA_ANNOTATION_GUIDE.md",
     "03_FIELD_BY_FIELD_ANNOTATION_INSTRUCTIONS.md",

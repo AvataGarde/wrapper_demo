@@ -35,6 +35,7 @@ def test_metric_dictionary_covers_required_dashboard_sections():
         "provider_preferences",
         "weekly_domain_churn",
         "weekly_diversity",
+        "manual_enrichment_evidence",
         "manual_upload",
         "job_runner",
     }
@@ -183,3 +184,12 @@ def test_enrichment_chart_source_artifact_note_explains_shared_csv_slice():
     assert "not that the charts are duplicates" in note
     assert "attribute" in chart_context_fields(chart)
     assert "value" in chart_context_fields(chart)
+
+
+def test_manual_review_file02_evidence_section_is_present():
+    source = Path("app/pages/7_Manual_Review.py").read_text(encoding="utf-8")
+
+    assert "High-Priority Enrichment Review Evidence" in source
+    assert "build_enrichment_review_evidence_table" in source
+    assert "needs_url_sample" in source
+    assert "data/source_category/source_occurrences_all.csv" in source
